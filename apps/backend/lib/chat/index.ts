@@ -464,6 +464,8 @@ export class ChatAssistant {
           ...(env.chat.disableParallelToolCalls ? { parallelToolCalls: false } : {}),
           ...(modelSupportsReasoning(this.llmModel)
             ? {
+                // The SDK does not recognize GPT-6 IDs, including provider-prefixed IDs.
+                ...(this.llmModel.model.startsWith('gpt-6') ? { forceReasoning: true } : {}),
                 reasoningSummary: 'auto',
                 reasoningEffort:
                   assistantParams.reasoning_effort ?? this.llmModel.defaultReasoning ?? null,

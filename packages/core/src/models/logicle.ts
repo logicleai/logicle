@@ -37,6 +37,8 @@ import {
   gpt52Model,
   gpt54Model,
   gpt56TerraModel,
+  gpt6LunaModel,
+  gpt61TerraModel,
 } from './openai'
 import { perplexityModels } from './perplexity'
 import {
@@ -70,6 +72,8 @@ export const logicleModels: LlmModel[] = [
   gpt52Model,
   gpt54Model,
   gpt56TerraModel,
+  gpt6LunaModel,
+  gpt61TerraModel,
   gptChatLatestModel,
   o1Model,
   o1MiniModel,
