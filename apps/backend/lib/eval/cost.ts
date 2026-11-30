@@ -76,6 +76,7 @@ export const modelPrices: Record<string, ModelPrice> = {
   'claude-opus-4': { input: 15.0, output: 75.0, cacheReadInput: 1.5, cacheWriteInput: 18.75 },
   'claude-opus-4-5': { input: 5.0, output: 25.0, cacheReadInput: 0.5, cacheWriteInput: 6.25 },
   'claude-sonnet-5': { input: 2.0, output: 10.0, cacheReadInput: 0.2, cacheWriteInput: 2.5 },
+  'claude-sonnet-5-5': { input: 2.0, output: 10.0, cacheReadInput: 0.1, cacheWriteInput: 2.5 },
   'claude-sonnet-latest': {
     input: 2.0,
     output: 10.0,

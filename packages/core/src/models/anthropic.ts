@@ -288,6 +288,15 @@ export const claude5SonnetModel: LlmModel = {
   maxOutputTokens: 64000,
 }
 
+export const claude55SonnetModel: LlmModel = {
+  ...claude5SonnetModel,
+  id: 'claude-sonnet-5-5',
+  model: 'claude-sonnet-5-5',
+  name: 'Claude Sonnet 5.5',
+  description: 'Fast model for coding, visual understanding, and agentic tool use',
+  maxOutputTokens: 128_000,
+}
+
 export const claudeSonnetLatest: LlmModel = {
   ...claude5SonnetModel,
   name: 'Claude Sonnet latest (5)',
@@ -311,4 +320,5 @@ export const anthropicModels: LlmModel[] = [
   claude45OpusModel,
   claude46SonnetModel,
   claude5SonnetModel,
+  claude55SonnetModel,
 ]

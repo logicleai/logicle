@@ -14,6 +14,7 @@ import {
   claude4OpusModel,
   claude4SonnetModel,
   claude5SonnetModel,
+  claude55SonnetModel,
   claudeSonnetLatest,
 } from './anthropic'
 import {
@@ -96,6 +97,7 @@ export const logicleModels: LlmModel[] = [
   claude46SonnetModel,
   claude45OpusModel,
   claude5SonnetModel,
+  claude55SonnetModel,
   claudeSonnetLatest,
   gemini15ProModel,
   gemini15FlashModel,
