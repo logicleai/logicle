@@ -24,7 +24,7 @@ import { useEnvironment } from '@/app/context/environmentProvider'
 import { useUserProfile } from '@/components/providers/userProfileContext'
 import { limitImageSize } from '@/lib/resizeImage'
 import { isMimeTypeAllowed } from '../../../lib/mimeTypeValidation'
-import { mimeTypeOfFile } from '../../../lib/browserMimeType'
+import { resolveUploadMimeType } from '../../../lib/browserMimeType'
 import { filesize } from 'filesize'
 import { ContextLengthIndicator } from '@/components/app/ContextLengthIndicator'
 import { estimateAssistantTokens } from '@/services/tokens'
@@ -411,10 +411,7 @@ export const ChatInput = ({
   }
 
   const processAndUploadFile = async (file: Blob, fileName: string) => {
-    let fileType = file.type
-    if (!fileType) {
-      fileType = (await mimeTypeOfFile(fileName)) ?? fileType
-    }
+    const fileType = await resolveUploadMimeType(fileName, file.type)
     if (!isMimeTypeAllowed(fileType, supportedMedia)) {
       toast.error(t('unsupported-file-format'))
       return
