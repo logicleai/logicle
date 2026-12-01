@@ -298,8 +298,8 @@ export const claude55SonnetModel: LlmModel = {
 }
 
 export const claudeSonnetLatest: LlmModel = {
-  ...claude5SonnetModel,
-  name: 'Claude Sonnet latest (5)',
+  ...claude55SonnetModel,
+  name: 'Claude Sonnet latest (5.5)',
   id: 'claude-sonnet-latest',
   tags: ['latest'],
 }

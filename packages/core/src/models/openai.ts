@@ -555,9 +555,9 @@ export const gptChatLatestModel: LlmModel = {
 }
 
 export const gptLatest: LlmModel = {
-  ...gpt56TerraModel,
+  ...gpt61TerraModel,
   id: 'gpt-5-latest',
-  name: 'Gpt latest (5.6 Terra)',
+  name: 'Gpt latest (6.1 Terra)',
   tags: ['latest'],
 }
 
