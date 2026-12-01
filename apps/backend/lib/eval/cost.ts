@@ -23,6 +23,21 @@ export interface ModelPrice extends ModelPriceRates {
 
 export const LONG_CONTEXT_INPUT_TOKENS = 272_000
 
+const gpt61TerraPrice: ModelPrice = {
+  input: 1.0,
+  output: 5.0,
+  cacheReadInput: 0.05,
+  cacheWriteInput: 1.25,
+  longContext: { input: 2.0, output: 7.5, cacheReadInput: 0.1, cacheWriteInput: 2.5 },
+}
+
+const claudeSonnet55Price: ModelPrice = {
+  input: 2.0,
+  output: 10.0,
+  cacheReadInput: 0.1,
+  cacheWriteInput: 2.5,
+}
+
 export const modelPrices: Record<string, ModelPrice> = {
   // OpenAI
   'gpt-4o-mini': { input: 0.15, output: 0.6, cacheReadInput: 0.075 },
@@ -30,7 +45,7 @@ export const modelPrices: Record<string, ModelPrice> = {
   'gpt-4.1-mini': { input: 0.4, output: 1.6, cacheReadInput: 0.1 },
   'gpt-4.1': { input: 2.0, output: 8.0, cacheReadInput: 0.5 },
   'gpt-5.6-terra': { input: 2.0, output: 12.0, cacheReadInput: 0.2 },
-  'gpt-5-latest': { input: 2.0, output: 12.0, cacheReadInput: 0.2 },
+  'gpt-5-latest': gpt61TerraPrice,
   'gpt-5.6-luna': {
     input: 0.2,
     output: 1.2,
@@ -43,6 +58,14 @@ export const modelPrices: Record<string, ModelPrice> = {
       cacheWriteInput: 0.5,
     },
   },
+  'gpt-6-luna': {
+    input: 0.1,
+    output: 0.5,
+    cacheReadInput: 0.01,
+    cacheWriteInput: 0.125,
+    longContext: { input: 0.2, output: 0.75, cacheReadInput: 0.02, cacheWriteInput: 0.25 },
+  },
+  'gpt-6.1-terra': gpt61TerraPrice,
   'gpt-4-turbo': { input: 10.0, output: 30.0 },
   'gpt-4': { input: 30.0, output: 60.0 },
   'gpt-3.5-turbo': { input: 0.5, output: 1.5 },
@@ -62,12 +85,8 @@ export const modelPrices: Record<string, ModelPrice> = {
   'claude-opus-4': { input: 15.0, output: 75.0, cacheReadInput: 1.5, cacheWriteInput: 18.75 },
   'claude-opus-4-5': { input: 5.0, output: 25.0, cacheReadInput: 0.5, cacheWriteInput: 6.25 },
   'claude-sonnet-5': { input: 2.0, output: 10.0, cacheReadInput: 0.2, cacheWriteInput: 2.5 },
-  'claude-sonnet-latest': {
-    input: 2.0,
-    output: 10.0,
-    cacheReadInput: 0.2,
-    cacheWriteInput: 2.5,
-  },
+  'claude-sonnet-5-5': claudeSonnet55Price,
+  'claude-sonnet-latest': claudeSonnet55Price,
 
   // Google
   'gemini-1.5-flash': { input: 0.075, output: 0.3 },

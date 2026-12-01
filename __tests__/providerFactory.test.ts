@@ -32,6 +32,7 @@ vi.mock('@/lib/logging', () => ({
 }))
 
 import { createLanguageModelBasic } from '@/backend/lib/chat/provider-factory'
+import { gpt6LunaModel, gpt61TerraModel } from '@/lib/chat/models/openai'
 
 const baseModel = {
   model: 'test-model',
@@ -169,4 +170,41 @@ describe('createLanguageModelBasic', () => {
       })
     )
   })
+
+  test.each([gpt6LunaModel, gpt61TerraModel])(
+    'sends reasoning options directly to OpenAI for $model',
+    async (model) => {
+      const { createOpenAI } =
+        await vi.importActual<typeof import('@ai-sdk/openai')>('@ai-sdk/openai')
+      const fetch = vi.fn<typeof globalThis.fetch>().mockImplementation(async () => {
+        return new Response('', { headers: { 'Content-Type': 'text/event-stream' } })
+      })
+      mockCreateOpenAI.mockImplementation((options) => createOpenAI({ ...options, fetch }))
+
+      const languageModel = createLanguageModelBasic(
+        {
+          providerType: 'openai',
+          name: 'Test provider',
+          apiKey: 'api-key',
+          provisioned: false,
+        },
+        model
+      )
+
+      await languageModel.doStream({
+        prompt: [{ role: 'user', content: [{ type: 'text', text: 'Hello' }] }],
+        providerOptions: {
+          openai: { store: false, reasoningEffort: 'low', reasoningSummary: 'auto' },
+        },
+      })
+
+      const body = fetch.mock.lastCall?.[1]?.body
+      expect(JSON.parse(String(body))).toMatchObject({
+        model: model.model,
+        store: false,
+        reasoning: { effort: 'low', summary: 'auto' },
+        include: ['reasoning.encrypted_content'],
+      })
+    }
+  )
 })
