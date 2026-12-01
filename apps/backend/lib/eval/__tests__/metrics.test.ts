@@ -7,6 +7,8 @@ import {
   resolveModelPrice,
 } from '@/backend/lib/eval/cost'
 import type { TranscriptEntry, TurnMetrics } from '@/backend/lib/eval/types'
+import { claudeSonnetLatest } from '@/lib/chat/models/anthropic'
+import { gptLatest } from '@/lib/chat/models/openai'
 
 const transcript = (...entries: [string, string][]): TranscriptEntry[] =>
   entries.map(([role, text]) => ({ role: role as TranscriptEntry['role'], text }))
@@ -35,6 +37,12 @@ describe('resolveModelPrice', () => {
   it('returns undefined for an unknown model rather than guessing', () => {
     expect(resolveModelPrice('some-model-nobody-has-priced')).toBeUndefined()
   })
+
+  it.each([gptLatest, claudeSonnetLatest])('uses the price of $model for $id', ({ id, model }) => {
+    const targetPrice = resolveModelPrice(model)
+    expect(targetPrice).toBeDefined()
+    expect(resolveModelPrice(id)).toEqual(targetPrice)
+  })
 })
 
 describe('computeCostUsd', () => {
@@ -58,8 +66,10 @@ describe('computeCostUsd', () => {
   })
 
   it('prices the production latest aliases used by the model registry', () => {
-    expect(computeCostUsd('gpt-5-latest', 1000, 100)).toBeCloseTo(0.0032, 10)
-    expect(computeCostUsd('claude-sonnet-latest', 1000, 100)).toBeCloseTo(0.003, 10)
+    expect(computeCostUsd('gpt-5-latest', 1000, 100)).toBeCloseTo(0.0015, 10)
+    expect(
+      computeCostUsd('claude-sonnet-latest', 1000, 100, { cacheReadTokens: 1000 })
+    ).toBeCloseTo(0.0011, 10)
   })
 
   it('uses short-context gpt-5.6-luna rates at the boundary', () => {
