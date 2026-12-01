@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest'
+import { resolveUploadMimeType } from '@/frontend/lib/browserMimeType'
 import {
   extractExtension,
   mimeTypeOfFile,
@@ -31,6 +32,31 @@ describe('mimeTypeOfFile', () => {
 
   test('returns empty string for unknown extension', () => {
     expect(mimeTypeOfFile('file.unknownxyz')).toBe('')
+  })
+})
+
+describe('resolveUploadMimeType', () => {
+  test.each([
+    ['data.json', 'application/json'],
+    ['data.JSONL', 'application/jsonl'],
+    ['data.ndjson', 'application/x-ndjson'],
+    ['data.jsonc', 'application/jsonc'],
+  ])('recognizes %s when the browser type is missing or generic', async (fileName, expected) => {
+    await expect(resolveUploadMimeType(fileName, '')).resolves.toBe(expected)
+    await expect(resolveUploadMimeType(fileName, 'application/octet-stream')).resolves.toBe(expected)
+  })
+
+  test('preserves a specific browser MIME type', async () => {
+    await expect(resolveUploadMimeType('data.jsonl', 'text/plain')).resolves.toBe('text/plain')
+  })
+
+  test('preserves the existing fallback behavior for other extensions', async () => {
+    await expect(resolveUploadMimeType('script.py', '')).resolves.toBe('text/x-python')
+    await expect(resolveUploadMimeType('image.png', '')).resolves.toBe('image/png')
+    await expect(resolveUploadMimeType('image.png', 'application/octet-stream')).resolves.toBe(
+      'application/octet-stream'
+    )
+    await expect(resolveUploadMimeType('file.unknownxyz', '')).resolves.toBe('')
   })
 })
 
