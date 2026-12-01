@@ -542,7 +542,7 @@ export const gpt61TerraModel: LlmModel = {
     promptCaching: false,
   },
   supportedReasoningEfforts: ['none', 'low', 'medium', 'high', 'xhigh'],
-  defaultReasoning: 'medium',
+  defaultReasoning: 'low',
   maxOutputTokens: 128_000,
 }
 
