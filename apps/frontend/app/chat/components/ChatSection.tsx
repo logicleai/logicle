@@ -88,7 +88,9 @@ const StartChat = () => {
     content: string
     attachments: dto.Attachment[]
   }) => {
-    const customName = env.enableAutoSummary ? t('new-chat') : deriveChatTitle(content)
+    const customName = env.enableAutoSummary
+      ? t('new-chat')
+      : deriveChatTitle(content.trim()) || attachments[0]?.name.trim() || t('new-chat')
     const result = await createConversation({
       name: customName,
       assistantId: assistantId,
