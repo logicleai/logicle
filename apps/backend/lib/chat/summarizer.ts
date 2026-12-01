@@ -93,10 +93,11 @@ export async function summarize(
     temperature: 0,
   })
   let summary = ''
-  for await (const chunk of result.textStream) {
-    summary += chunk
+  for await (const part of result.fullStream) {
+    if (part.type === 'error') throw part.error
+    if (part.type === 'text-delta') summary += part.text
   }
-  return computeSafeSummary(summary)
+  return computeSafeSummary(summary.trim())
 }
 
 export async function generateAndSendSummary(
@@ -111,28 +112,42 @@ export async function generateAndSendSummary(
     const firstUserMessage = chatHistory.find(
       (message): message is dto.UserMessage => message.role === 'user'
     )
-    const lastAssistantMessage = chatHistory.slice().reverse().find(
-      (message): message is dto.AssistantMessage => message.role === 'assistant'
-    )
+    const lastAssistantMessage = chatHistory
+      .slice()
+      .reverse()
+      .find((message): message is dto.AssistantMessage => message.role === 'assistant')
     if (!firstUserMessage || !lastAssistantMessage) return
 
-    const text = await summarize(
-      firstUserMessage,
-      lastAssistantMessage,
-      currentLanguageModel,
-      userLanguage
-    )
-    if (text) {
-      await updateChatTitle(text)
-      try {
-        enqueue({ type: 'summary', summary: text })
-      } catch (e) {
-        logger.error(`Failed sending summary: ${e}`)
-      }
-    } else {
-      logger.error('Summary generaton failed, leaving summary to the default value')
+    const userText = firstUserMessage.content.trim()
+    const attachmentName = firstUserMessage.attachments?.[0]?.name?.trim()
+    const assistantText = lastAssistantMessage.parts
+      .flatMap((part) => (part.type === 'text' ? [part.text] : []))
+      .join('\n')
+      .trim()
+
+    let title: string | undefined
+    if (userText || assistantText) {
+      title = await summarize(
+        firstUserMessage,
+        lastAssistantMessage,
+        currentLanguageModel,
+        userLanguage
+      ).catch((e) => {
+        logger.error(`Failed generating summary: ${e}`)
+        return undefined
+      })
+    }
+
+    title ||= await computeSafeSummary(userText || attachmentName || assistantText)
+    if (!title) return
+
+    await updateChatTitle(title)
+    try {
+      enqueue({ type: 'summary', summary: title })
+    } catch (e) {
+      logger.error(`Failed sending summary: ${e}`)
     }
   } catch (e) {
-    logger.error(`Failed generating summary: ${e}`)
+    logger.error(`Failed updating chat title: ${e}`)
   }
 }
