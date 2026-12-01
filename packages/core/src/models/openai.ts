@@ -508,6 +508,44 @@ export const gpt56LunaModel: LlmModel = {
   maxOutputTokens: 128_000,
 }
 
+export const gpt6LunaModel: LlmModel = {
+  id: 'gpt-6-luna',
+  model: 'gpt-6-luna',
+  name: 'GPT-6 Luna',
+  description: 'Efficient model for cost-sensitive, high-volume workloads',
+  provider: 'openai',
+  owned_by: 'openai',
+  context_length: 1_050_000,
+  capabilities: {
+    vision: true,
+    function_calling: true,
+    supportedMedia: ['application/pdf', 'image/png', 'image/jpeg'],
+    promptCaching: false,
+  },
+  supportedReasoningEfforts: ['none', 'low', 'medium', 'high', 'xhigh'],
+  defaultReasoning: 'medium',
+  maxOutputTokens: 128_000,
+}
+
+export const gpt61TerraModel: LlmModel = {
+  id: 'gpt-6.1-terra',
+  model: 'gpt-6.1-terra',
+  name: 'GPT-6.1 Terra',
+  description: 'Fast model for visual reasoning, computer use, and writing',
+  provider: 'openai',
+  owned_by: 'openai',
+  context_length: 1_050_000,
+  capabilities: {
+    vision: true,
+    function_calling: true,
+    supportedMedia: ['application/pdf', 'image/png', 'image/jpeg'],
+    promptCaching: false,
+  },
+  supportedReasoningEfforts: ['none', 'low', 'medium', 'high', 'xhigh'],
+  defaultReasoning: 'low',
+  maxOutputTokens: 128_000,
+}
+
 export const gptChatLatestModel: LlmModel = {
   ...gpt52ChatModel,
   model: 'chat-latest',
@@ -517,9 +555,9 @@ export const gptChatLatestModel: LlmModel = {
 }
 
 export const gptLatest: LlmModel = {
-  ...gpt56TerraModel,
+  ...gpt61TerraModel,
   id: 'gpt-5-latest',
-  name: 'Gpt latest (5.6 Terra)',
+  name: 'Gpt latest (6.1 Terra)',
   tags: ['latest'],
 }
 
@@ -547,6 +585,8 @@ export const openaiModels: LlmModel[] = [
   gpt55ProModel,
   gpt56TerraModel,
   gpt56LunaModel,
+  gpt6LunaModel,
+  gpt61TerraModel,
   o1Model,
   o1MiniModel,
   o3Model,
