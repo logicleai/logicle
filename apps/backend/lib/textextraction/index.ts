@@ -45,6 +45,10 @@ export const textExtractors: Record<string, TextExtractor> = {
   'application/vnd.ms-excel': excelExtractorSafe,
   'application/vnd.openxmlformats-officedocument.presentationml.presentation': pptxExtractor,
   'application/pdf': pdfExtractor,
+  'application/json': genericTextExtractor,
+  'application/jsonl': genericTextExtractor,
+  'application/x-ndjson': genericTextExtractor,
+  'application/jsonc': genericTextExtractor,
   'text/*': genericTextExtractor,
 }
 
