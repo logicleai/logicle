@@ -6,7 +6,8 @@ import type { ToolFunction } from '@/lib/chat/tools'
 import type { ClientSink } from '@/backend/lib/chat/ClientSink'
 import type { ProviderConfig } from '@/types/provider'
 import type { LlmModel } from '@/lib/chat/models'
-import type { LanguageModelV3 } from '@ai-sdk/provider'
+import type { LanguageModelV3, LanguageModelV3CallOptions } from '@ai-sdk/provider'
+import { logicleModels } from '@/lib/chat/models/logicle'
 
 // ---- Module mocks ----
 
@@ -524,4 +525,69 @@ describe('providerOptions: Gemini thinking config is forwarded', () => {
     const opts = testableAssistant.providerOptions([]) as ProviderOptionsShape
     expect(opts?.vertex?.thinkingConfig?.thinkingBudget).toBe(4096)
   })
+})
+
+describe('OpenAI Responses requests through LiteLLM', () => {
+  test.each([
+    { modelId: 'gpt-6-luna', selectedEffort: 'high', expectedEffort: 'high' },
+    { modelId: 'gpt-6.1-terra', selectedEffort: 'none', expectedEffort: 'none' },
+    { modelId: 'gpt-5-latest', selectedEffort: null, expectedEffort: 'low' },
+    { modelId: 'gpt-4.1-mini', selectedEffort: null, expectedEffort: undefined },
+  ] as const)(
+    'forwards reasoning settings for $modelId',
+    async ({ modelId, selectedEffort, expectedEffort }) => {
+      vi.spyOn(ChatAssistant, 'createLanguageModel').mockRestore()
+      const fetch = vi.fn<typeof globalThis.fetch>().mockImplementation(async () => {
+        return new Response('', { headers: { 'Content-Type': 'text/event-stream' } })
+      })
+      vi.stubGlobal('fetch', fetch)
+
+      try {
+        const model = logicleModels.find((model) => model.id === modelId)!
+        const assistant = new ChatAssistant(
+          {
+            providerType: 'logiclecloud',
+            name: 'Test provider',
+            apiKey: 'fixture-key',
+            endPoint: 'https://proxy.example.com',
+            provisioned: false,
+          },
+          {
+            model: modelId,
+            assistantId: 'asst-1',
+            systemPrompt: '',
+            temperature: 0,
+            tokenLimit: 4096,
+            reasoning_effort: selectedEffort,
+            contextCompression: null,
+          },
+          model,
+          [],
+          { user: 'user-1' },
+          {},
+          [],
+          { functions: {}, functionToolIdMap: new Map(), setupError: undefined }
+        )
+
+        await assistant.languageModel.doStream({
+          prompt: [{ role: 'user', content: [{ type: 'text', text: 'Hello' }] }],
+          providerOptions: asTestableAssistant(assistant).providerOptions(
+            []
+          ) as LanguageModelV3CallOptions['providerOptions'],
+        })
+
+        expect(fetch.mock.lastCall?.[0]).toBe('https://proxy.example.com/responses')
+        const body = JSON.parse(String(fetch.mock.lastCall?.[1]?.body))
+        expect(body.model).toBe(`openai/${model.model}`)
+        expect(body.reasoning).toEqual(
+          expectedEffort === undefined ? undefined : { effort: expectedEffort, summary: 'auto' }
+        )
+        expect(body.include?.includes('reasoning.encrypted_content') ?? false).toBe(
+          expectedEffort !== undefined
+        )
+      } finally {
+        vi.unstubAllGlobals()
+      }
+    }
+  )
 })

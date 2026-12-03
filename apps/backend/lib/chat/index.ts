@@ -464,6 +464,9 @@ export class ChatAssistant {
           ...(env.chat.disableParallelToolCalls ? { parallelToolCalls: false } : {}),
           ...(modelSupportsReasoning(this.llmModel)
             ? {
+                // The SDK's model detection does not recognize LiteLLM's openai/ prefix.
+                forceReasoning:
+                  this.providerConfig.providerType === 'logiclecloud' ? true : undefined,
                 reasoningSummary: 'auto',
                 reasoningEffort:
                   assistantParams.reasoning_effort ?? this.llmModel.defaultReasoning ?? null,
