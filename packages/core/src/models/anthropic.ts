@@ -274,7 +274,7 @@ export const claude5SonnetModel: LlmModel = {
     'High-performance hybrid reasoning model with exceptional efficiency, enhanced coding capabilities, and support for extended/adaptive thinking.',
   provider: 'anthropic',
   owned_by: 'anthropic',
-  context_length: 1048576,
+  context_length: 1_000_000,
   capabilities: {
     vision: true,
     function_calling: true,
