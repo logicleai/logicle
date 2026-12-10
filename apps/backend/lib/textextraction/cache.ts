@@ -1,4 +1,3 @@
-import { LRUCache } from 'lru-cache'
 import type { FileDbRow } from '@/backend/models/file'
 import { findExtractor, genericTextExtractor } from '.'
 import { storage } from '../storage'
@@ -8,27 +7,18 @@ import { ocrExtractor } from './ocr'
 import { fileReadOptions } from '@/lib/storage/file-options'
 import { fileAnalysisTimeoutPrefix } from '@/lib/file-analysis-timeout'
 import { SpreadsheetLimitError, spreadsheetLimitMessage } from '@/lib/spreadsheet-budget'
+import { extractedTextCache } from './text-cache'
 
-const cacheSizeInMb = 100
-
-const cache = new LRUCache<string, string>({
-  maxSize: Math.round(cacheSizeInMb * 1048576),
-  sizeCalculation: (value) => {
-    return value.length
-  },
-  updateAgeOnGet: false,
-  ttl: 1000 * 60 * 5,
-})
-
-const cacheExtractedText = (path: string, text: string): string | undefined => {
+const cacheExtractedText = (key: string, text: string): string | undefined => {
   if (text.trim().length === 0) return undefined
-  cache.set(path, text)
+  extractedTextCache.set(key, text)
   return text
 }
 
 export const cachingExtractor = {
   extractFromFile: async (fileEntry: FileDbRow) => {
-    const cached = cache.get(fileEntry.path)
+    const key = `path:${fileEntry.path}`
+    const cached = extractedTextCache.get(key)
     if (cached) {
       return cached
     }
@@ -44,7 +34,7 @@ export const cachingExtractor = {
     }
     const analyzedText = await readExtractedTextFromAnalysis(fileEntry, analysis)
     if (analyzedText?.trim()) {
-      return cacheExtractedText(fileEntry.path, analyzedText)
+      return cacheExtractedText(key, analyzedText)
     }
 
     const isUnknownText =
@@ -62,7 +52,7 @@ export const cachingExtractor = {
         )
         const text = await extractor(fileContent)
         if (text.trim().length > 0) {
-          cache.set(fileEntry.path, text)
+          extractedTextCache.set(key, text)
           return text
         }
       } catch (error) {
@@ -78,7 +68,7 @@ export const cachingExtractor = {
 
     const ocrText = await ocrExtractor.extractFromFile(fileEntry, analysis)
     if (ocrText) {
-      return cacheExtractedText(fileEntry.path, ocrText)
+      return cacheExtractedText(key, ocrText)
     }
     return undefined
   },
