@@ -1,5 +1,6 @@
 import { promisify } from 'node:util'
 import { execFile as execFileCallback } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { mkdtemp, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -8,6 +9,8 @@ import type * as dto from '@/types/dto'
 import { storage } from '@/lib/storage'
 import { fileReadOptions } from '@/lib/storage/file-options'
 import { logger } from '@/lib/logging'
+import { extractedTextCache } from './text-cache'
+import { readPdfOcrResult, savePdfOcrResult } from './pdf-ocr-store'
 
 const execFile = promisify(execFileCallback)
 
@@ -16,6 +19,8 @@ const DEFAULT_DPI = 300
 const MAX_PDF_PAGES = 100
 const COMMAND_TIMEOUT_MS = 5 * 60 * 1000
 const MAX_OUTPUT_BYTES = 8 * 1024 * 1024
+// Bump when rendering or OCR output changes independently of these settings.
+const PDF_OCR_VERSION = 1
 
 const tesseractCommand = () => process.env.TESSERACT_BIN ?? 'tesseract'
 const pdfToPpmCommand = () => process.env.PDFTOPPM_BIN ?? 'pdftoppm'
@@ -98,6 +103,74 @@ const extractImage = async (data: Buffer, directory: string, fileName: string) =
   return runTesseract(inputPath)
 }
 
+const pdfJobs = new Map<string, Promise<string | undefined>>()
+
+const runOcr = async (data: Buffer, isPdf: boolean): Promise<string | undefined> => {
+  const directory = await mkdtemp(path.join(tmpdir(), 'logicle-ocr-'))
+  try {
+    const text = isPdf
+      ? await extractPdf(data, directory, 'document.pdf')
+      : await extractImage(data, directory, 'document')
+    return text.trim() || undefined
+  } finally {
+    await rm(directory, { recursive: true, force: true })
+  }
+}
+
+const runPersistentPdfOcr = async (
+  file: FileDbRow,
+  data: Buffer,
+  contentHash: string,
+  version: string
+): Promise<string | undefined> => {
+  if (!file.fileBlobId) return runOcr(data, true)
+
+  const key = { fileBlobId: file.fileBlobId, contentHash, version, encryption: file.encryption }
+  try {
+    const saved = await readPdfOcrResult(key)
+    if (saved !== undefined) return saved
+  } catch (error) {
+    logger.warn('[text-extraction] Failed to read saved PDF OCR', { fileId: file.id, error })
+  }
+
+  const text = await runOcr(data, true)
+  if (text !== undefined) {
+    try {
+      await savePdfOcrResult(key, text)
+    } catch (error) {
+      logger.warn('[text-extraction] Failed to save PDF OCR', { fileId: file.id, error })
+    }
+  }
+  return text
+}
+
+const extractSharedPdf = (file: FileDbRow, data: Buffer): Promise<string | undefined> => {
+  // Hash the bytes after reading storage so this also works for legacy files without a blob hash.
+  const contentHash = createHash('sha256').update(data).digest('hex')
+  const version = JSON.stringify([
+    PDF_OCR_VERSION,
+    DEFAULT_DPI,
+    ocrLanguage(),
+    tesseractCommand(),
+    pdfToPpmCommand(),
+  ])
+  const key = `pdf-ocr:${contentHash}:${version}`
+  const cached = extractedTextCache.get(key)
+  if (cached !== undefined) return Promise.resolve(cached)
+
+  const pending = pdfJobs.get(key)
+  if (pending) return pending
+
+  const job = runPersistentPdfOcr(file, data, contentHash, version)
+    .then((text) => {
+      if (text !== undefined) extractedTextCache.set(key, text)
+      return text
+    })
+    .finally(() => pdfJobs.delete(key))
+  pdfJobs.set(key, job)
+  return job
+}
+
 export const isOcrCandidate = (
   file: Pick<FileDbRow, 'type'>,
   analysis: dto.FileAnalysis | undefined
@@ -121,14 +194,11 @@ export const ocrExtractor = {
   ): Promise<string | undefined> => {
     if (!isOcrCandidate(file, analysis)) return undefined
 
-    const directory = await mkdtemp(path.join(tmpdir(), 'logicle-ocr-'))
     try {
       const data = await storage.readBuffer(file.path, file.encryption, fileReadOptions(file))
-      const text =
-        file.type === 'application/pdf'
-          ? await extractPdf(data, directory, 'document.pdf')
-          : await extractImage(data, directory, 'document')
-      return text.trim() || undefined
+      return file.type === 'application/pdf'
+        ? await extractSharedPdf(file, data)
+        : await runOcr(data, false)
     } catch (error) {
       logger.warn('[text-extraction] OCR fallback failed', {
         fileId: file.id,
@@ -137,8 +207,6 @@ export const ocrExtractor = {
         error: error instanceof Error ? error.message : String(error),
       })
       return undefined
-    } finally {
-      await rm(directory, { recursive: true, force: true })
     }
   },
 }

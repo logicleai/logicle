@@ -155,6 +155,14 @@ export interface FileAnalysis {
   updatedAt: string
 }
 
+export interface PdfOcrResult {
+  fileBlobId: string
+  contentHash: string
+  version: string
+  encryption: FileEncryption | null
+  textPath: string
+}
+
 export type FileOwnerType = 'USER' | 'CHAT' | 'ASSISTANT' | 'TOOL'
 export type FileOrigin = 'uploaded' | 'generated'
 
@@ -464,6 +472,7 @@ export interface DB {
   FileBlob: FileBlob
   FileBlobEncryptionRewrite: FileBlobEncryptionRewrite
   FileAnalysis: FileAnalysis
+  PdfOcrResult: PdfOcrResult
   IdpConnection: IdpConnection
   Image: Image
   KnowledgeBoxDocument: KnowledgeBoxDocument
