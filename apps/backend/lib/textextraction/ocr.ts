@@ -10,6 +10,7 @@ import { storage } from '@/lib/storage'
 import { fileReadOptions } from '@/lib/storage/file-options'
 import { logger } from '@/lib/logging'
 import { extractedTextCache } from './text-cache'
+import { readPdfOcrResult, savePdfOcrResult } from './pdf-ocr-store'
 
 const execFile = promisify(execFileCallback)
 
@@ -18,6 +19,8 @@ const DEFAULT_DPI = 300
 const MAX_PDF_PAGES = 100
 const COMMAND_TIMEOUT_MS = 5 * 60 * 1000
 const MAX_OUTPUT_BYTES = 8 * 1024 * 1024
+// Bump when rendering or OCR output changes independently of these settings.
+const PDF_OCR_VERSION = 1
 
 const tesseractCommand = () => process.env.TESSERACT_BIN ?? 'tesseract'
 const pdfToPpmCommand = () => process.env.PDFTOPPM_BIN ?? 'pdftoppm'
@@ -114,16 +117,51 @@ const runOcr = async (data: Buffer, isPdf: boolean): Promise<string | undefined>
   }
 }
 
-const extractSharedPdf = (data: Buffer): Promise<string | undefined> => {
+const runPersistentPdfOcr = async (
+  file: FileDbRow,
+  data: Buffer,
+  contentHash: string,
+  version: string
+): Promise<string | undefined> => {
+  if (!file.fileBlobId) return runOcr(data, true)
+
+  const key = { fileBlobId: file.fileBlobId, contentHash, version, encryption: file.encryption }
+  try {
+    const saved = await readPdfOcrResult(key)
+    if (saved !== undefined) return saved
+  } catch (error) {
+    logger.warn('[text-extraction] Failed to read saved PDF OCR', { fileId: file.id, error })
+  }
+
+  const text = await runOcr(data, true)
+  if (text !== undefined) {
+    try {
+      await savePdfOcrResult(key, text)
+    } catch (error) {
+      logger.warn('[text-extraction] Failed to save PDF OCR', { fileId: file.id, error })
+    }
+  }
+  return text
+}
+
+const extractSharedPdf = (file: FileDbRow, data: Buffer): Promise<string | undefined> => {
   // Hash the bytes after reading storage so this also works for legacy files without a blob hash.
-  const key = `pdf-ocr:${createHash('sha256').update(data).digest('hex')}`
+  const contentHash = createHash('sha256').update(data).digest('hex')
+  const version = JSON.stringify([
+    PDF_OCR_VERSION,
+    DEFAULT_DPI,
+    ocrLanguage(),
+    tesseractCommand(),
+    pdfToPpmCommand(),
+  ])
+  const key = `pdf-ocr:${contentHash}:${version}`
   const cached = extractedTextCache.get(key)
   if (cached !== undefined) return Promise.resolve(cached)
 
   const pending = pdfJobs.get(key)
   if (pending) return pending
 
-  const job = runOcr(data, true)
+  const job = runPersistentPdfOcr(file, data, contentHash, version)
     .then((text) => {
       if (text !== undefined) extractedTextCache.set(key, text)
       return text
@@ -159,7 +197,7 @@ export const ocrExtractor = {
     try {
       const data = await storage.readBuffer(file.path, file.encryption, fileReadOptions(file))
       return file.type === 'application/pdf'
-        ? await extractSharedPdf(data)
+        ? await extractSharedPdf(file, data)
         : await runOcr(data, false)
     } catch (error) {
       logger.warn('[text-extraction] OCR fallback failed', {

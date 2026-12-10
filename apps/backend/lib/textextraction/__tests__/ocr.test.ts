@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, test, vi } from 'vitest'
 import type { FileDbRow } from '@/backend/models/file'
 import { storage } from '@/lib/storage'
 import { ocrExtractor } from '../ocr'
+import { readPdfOcrResult, savePdfOcrResult } from '../pdf-ocr-store'
 import { extractedTextCache } from '../text-cache'
 
 const { execFile } = vi.hoisted(() => ({ execFile: vi.fn() }))
@@ -19,6 +20,10 @@ vi.mock('node:fs/promises', () => ({
 
 vi.mock('@/lib/storage', () => ({ storage: { readBuffer: vi.fn() } }))
 vi.mock('@/lib/logging', () => ({ logger: { warn: vi.fn() } }))
+vi.mock('../pdf-ocr-store', () => ({
+  readPdfOcrResult: vi.fn(),
+  savePdfOcrResult: vi.fn(),
+}))
 
 const file = (id: string): FileDbRow => ({
   id,
@@ -71,5 +76,38 @@ describe('PDF OCR job sharing', () => {
 
     await expect(extract('first')).resolves.toBe(text)
     expect(execFile).toHaveBeenCalledTimes(4)
+  })
+
+  test('persists shared PDF OCR once and reuses the saved result after the local cache clears', async () => {
+    const blobId = 'shared-blob'
+    const extractUpload = (id: string) =>
+      ocrExtractor.extractFromFile({ ...file(id), fileBlobId: blobId }, undefined)
+
+    await expect(Promise.all([extractUpload('first'), extractUpload('second')])).resolves.toEqual([
+      text,
+      text,
+    ])
+    expect(readPdfOcrResult).toHaveBeenCalledTimes(1)
+    expect(savePdfOcrResult).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ fileBlobId: blobId }),
+      text
+    )
+    expect(execFile).toHaveBeenCalledTimes(3)
+
+    extractedTextCache.clear()
+    vi.mocked(readPdfOcrResult).mockResolvedValue(text)
+    await expect(extractUpload('third')).resolves.toBe(text)
+    expect(savePdfOcrResult).toHaveBeenCalledTimes(1)
+    expect(execFile).toHaveBeenCalledTimes(3)
+  })
+
+  test('returns OCR text even when the persistent cache is unavailable', async () => {
+    vi.mocked(readPdfOcrResult).mockRejectedValue(new Error('read unavailable'))
+    vi.mocked(savePdfOcrResult).mockRejectedValue(new Error('write unavailable'))
+
+    await expect(
+      ocrExtractor.extractFromFile({ ...file('first'), fileBlobId: 'blob' }, undefined)
+    ).resolves.toBe(text)
+    expect(execFile).toHaveBeenCalledTimes(3)
   })
 })
