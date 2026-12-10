@@ -9,6 +9,6 @@ export async function up(db: Kysely<any>): Promise<void> {
     .addColumn('contentHash', 'text', (col) => col.notNull())
     .addColumn('version', 'text', (col) => col.notNull())
     .addColumn('encryption', 'text')
-    .addColumn('data', 'bytea', (col) => col.notNull())
+    .addColumn('textPath', 'text', (col) => col.notNull())
     .execute()
 }

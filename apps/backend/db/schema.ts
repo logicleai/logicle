@@ -160,7 +160,7 @@ export interface PdfOcrResult {
   contentHash: string
   version: string
   encryption: FileEncryption | null
-  data: Buffer
+  textPath: string
 }
 
 export type FileOwnerType = 'USER' | 'CHAT' | 'ASSISTANT' | 'TOOL'
