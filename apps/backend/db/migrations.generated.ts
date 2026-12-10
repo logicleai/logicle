@@ -53,6 +53,7 @@ import * as m20260711SatelliteSecret from './migrations/20260711-satellite_secre
 import * as m20260909KnowledgeBox from './migrations/20260909-knowledge-box'
 import * as m20260916PermissionTargets from './migrations/20260916-permission_targets'
 import * as m202609162SatelliteToolRemoval from './migrations/20260916.2-satellite_tool_removal'
+import * as m20261210PdfOcrResult from './migrations/20261210-pdf-ocr-result'
 
 import type { MigrationWithDialect } from './migrations'
 
@@ -110,4 +111,5 @@ export const migrationModules: Record<string, MigrationWithDialect> = {
   '20260909-knowledge-box': m20260909KnowledgeBox,
   '20260916-permission_targets': m20260916PermissionTargets,
   '20260916.2-satellite_tool_removal': m202609162SatelliteToolRemoval,
+  '20261210-pdf-ocr-result': m20261210PdfOcrResult,
 }
