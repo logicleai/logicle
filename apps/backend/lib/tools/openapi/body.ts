@@ -90,18 +90,26 @@ async function createFormBody(
     const propSchema = bodyObjectProperties[definedPropertyName] as OpenAPIV3.SchemaObject
 
     if (propSchema.format === 'binary') {
-      const fileId = propInvocationValue
-      if (!fileId) {
+      if (!propInvocationValue) {
         throw new Error(
           `Tool invocation requires a body, but param ${definedPropertyName} is missing`
         )
       }
-      if (!(await canAccessFile({ userId }, `${propInvocationValue}`))) {
-        throw new Error(`Tool invocation unauthorized for file: ${propInvocationValue}`)
+      const fileReference = String(propInvocationValue)
+      let fileId = fileReference
+      if (fileReference.startsWith('logicle://')) {
+        const match = /^logicle:\/\/files\/([A-Za-z0-9_-]+)$/.exec(fileReference)
+        if (!match) {
+          throw new Error(`Tool invocation received an invalid file reference: ${fileReference}`)
+        }
+        fileId = match[1]
       }
-      const fileEntry = await getFileWithId(`${propInvocationValue}`)
+      if (!(await canAccessFile({ userId }, fileId))) {
+        throw new Error(`Tool invocation unauthorized for file: ${fileReference}`)
+      }
+      const fileEntry = await getFileWithId(fileId)
       if (!fileEntry) {
-        throw new Error(`Tool invocation required non existing file: ${propInvocationValue}`)
+        throw new Error(`Tool invocation required non existing file: ${fileReference}`)
       }
       const fileContent = await storage.readBuffer(
         fileEntry.path,
