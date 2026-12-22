@@ -139,14 +139,36 @@ describe('createFormBody via findBodyHandler', () => {
     )
   })
 
-  it('throws when the user is not authorized to access the referenced file', async () => {
-    mockCanAccessFile.mockResolvedValue(false)
+  it.each(['file-1', 'logicle://files/file-1'])(
+    'rejects unauthorized access to %s before loading the file',
+    async (fileReference) => {
+      mockCanAccessFile.mockResolvedValue(false)
+      const handler = findBodyHandler(formDataSpec)!
+
+      await expect(
+        handler.createBody({ body: { file: fileReference } }, 'user-1')
+      ).rejects.toThrow(/unauthorized/i)
+      expect(mockCanAccessFile).toHaveBeenCalledWith({ userId: 'user-1' }, 'file-1')
+      expect(mockGetFileWithId).not.toHaveBeenCalled()
+      expect(mockReadBuffer).not.toHaveBeenCalled()
+    }
+  )
+
+  it.each([
+    'logicle://other/file-1',
+    'logicle://files/',
+    'logicle://files/file-1/extra',
+    'logicle://files/file-1?download=1',
+    'logicle://files/file-1#fragment',
+    'logicle://files/file%2D1',
+  ])('rejects malformed file references before lookup: %s', async (fileReference) => {
     const handler = findBodyHandler(formDataSpec)!
 
     await expect(
-      handler.createBody({ body: { file: 'file-1' } }, 'user-1')
-    ).rejects.toThrow(/unauthorized/i)
-    expect(mockCanAccessFile).toHaveBeenCalledWith({ userId: 'user-1' }, 'file-1')
+      handler.createBody({ body: { file: fileReference } }, 'user-1')
+    ).rejects.toThrow(/invalid file reference/i)
+    expect(mockCanAccessFile).not.toHaveBeenCalled()
+    expect(mockGetFileWithId).not.toHaveBeenCalled()
   })
 
   it('throws when the referenced file does not exist', async () => {
@@ -159,21 +181,26 @@ describe('createFormBody via findBodyHandler', () => {
     )
   })
 
-  it('builds multipart form data with the file content and extra fields', async () => {
-    mockCanAccessFile.mockResolvedValue(true)
-    mockGetFileWithId.mockResolvedValue({ path: '/f', encryption: null, name: 'a.txt' })
-    mockReadBuffer.mockResolvedValue(Buffer.from('file-bytes'))
-    const handler = findBodyHandler(formDataSpec)!
+  it.each(['file-1', 'logicle://files/file-1'])(
+    'builds multipart form data with file reference %s',
+    async (fileReference) => {
+      mockCanAccessFile.mockResolvedValue(true)
+      mockGetFileWithId.mockResolvedValue({ path: '/f', encryption: null, name: 'a.txt' })
+      mockReadBuffer.mockResolvedValue(Buffer.from('file-bytes'))
+      const handler = findBodyHandler(formDataSpec)!
 
-    const result = await handler.createBody(
-      { body: { file: 'file-1', caption: 'hello' } },
-      'user-1'
-    )
+      const result = await handler.createBody(
+        { body: { file: fileReference, caption: 'hello' } },
+        'user-1'
+      )
 
-    expect(result.headers['content-type']).toMatch(/^multipart\/form-data; boundary=/)
-    const text = Buffer.from(result.body as Uint8Array).toString('utf-8')
-    expect(text).toContain('file-bytes')
-    expect(text).toContain('hello')
-    expect(text).toContain('a.txt')
-  })
+      expect(mockCanAccessFile).toHaveBeenCalledWith({ userId: 'user-1' }, 'file-1')
+      expect(mockGetFileWithId).toHaveBeenCalledWith('file-1')
+      expect(result.headers['content-type']).toMatch(/^multipart\/form-data; boundary=/)
+      const text = Buffer.from(result.body as Uint8Array).toString('utf-8')
+      expect(text).toContain('file-bytes')
+      expect(text).toContain('hello')
+      expect(text).toContain('a.txt')
+    }
+  )
 })
