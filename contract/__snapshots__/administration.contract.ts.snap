@@ -1,0 +1,1011 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`backends > cannot be deleted while an assistant uses them 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Backend is in use",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/backends/<id:1>",
+  "status": 409,
+}
+`;
+
+exports[`backends > cover the whole lifecycle 1`] = `
+{
+  "body": {
+    "apiKey": "sk-contract",
+    "id": "<id:1>",
+    "name": "OpenAI",
+    "providerType": "openai",
+    "provisioned": false,
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/backends",
+  "status": 201,
+}
+`;
+
+exports[`backends > cover the whole lifecycle 2`] = `
+{
+  "body": {
+    "apiKey": "..........t",
+    "id": "<id:1>",
+    "name": "OpenAI",
+    "providerType": "openai",
+    "provisioned": false,
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/backends/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`backends > cover the whole lifecycle 3`] = `
+{
+  "body": [
+    {
+      "apiKey": "..........t",
+      "id": "<id:1>",
+      "name": "OpenAI",
+      "providerType": "openai",
+      "provisioned": false,
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/backends",
+  "status": 200,
+}
+`;
+
+exports[`backends > cover the whole lifecycle 4`] = `
+{
+  "body": [
+    {
+      "apiKey": "..........t",
+      "id": "<id:1>",
+      "name": "OpenAI",
+      "providerType": "openai",
+      "provisioned": false,
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/backends",
+  "status": 200,
+}
+`;
+
+exports[`backends > cover the whole lifecycle 5`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/backends/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`backends > cover the whole lifecycle 6`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/backends/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`backends > cover the whole lifecycle 7`] = `
+{
+  "body": {
+    "error": {
+      "message": "Backend not found",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/backends/<id:1>",
+  "status": 404,
+}
+`;
+
+exports[`backends > reject bad endpoint 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [],
+        "endPoint": {
+          "_errors": [
+            "Invalid URL",
+          ],
+        },
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/backends",
+  "status": 400,
+}
+`;
+
+exports[`backends > reject short name 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [],
+        "name": {
+          "_errors": [
+            "Backend name must be at least 2 characters.",
+          ],
+        },
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/backends",
+  "status": 400,
+}
+`;
+
+exports[`backends > reject unknown provider 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [],
+        "providerType": {
+          "_errors": [
+            "Invalid input",
+          ],
+        },
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/backends",
+  "status": 400,
+}
+`;
+
+exports[`settings > are read and updated 1`] = `
+{
+  "body": {},
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/settings",
+  "status": 200,
+}
+`;
+
+exports[`settings > are read and updated 2`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/settings",
+  "status": 204,
+}
+`;
+
+exports[`settings > are read and updated 3`] = `
+{
+  "body": {
+    "enable_signup": "true",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/settings",
+  "status": 200,
+}
+`;
+
+exports[`settings > are read and updated 4`] = `
+[
+  {
+    "name": "enable_signup",
+    "value": "true",
+  },
+]
+`;
+
+exports[`single sign-on > manages an OIDC connection 1`] = `
+{
+  "body": {},
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/sso/oidc",
+  "status": 200,
+}
+`;
+
+exports[`single sign-on > manages an OIDC connection 2`] = `
+{
+  "body": [
+    {
+      "config": {
+        "clientId": "client",
+        "clientSecret": "client-secret",
+        "discoveryUrl": "http://127.0.0.1:9/.well-known/openid-configuration",
+      },
+      "description": "Corporate login",
+      "id": "<id:1>",
+      "name": "Corporate",
+      "type": "OIDC",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/sso",
+  "status": 200,
+}
+`;
+
+exports[`single sign-on > manages an OIDC connection 3`] = `
+{
+  "body": {
+    "enableSignup": false,
+    "identityProviders": [
+      {
+        "description": "Corporate login",
+        "id": "<id:1>",
+        "name": "Corporate",
+        "type": "OIDC",
+      },
+    ],
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/auth/login",
+  "status": 200,
+}
+`;
+
+exports[`single sign-on > manages an OIDC connection 4`] = `
+{
+  "body": {
+    "config": {
+      "clientId": "client",
+      "clientSecret": "client-secret",
+      "discoveryUrl": "http://127.0.0.1:9/.well-known/openid-configuration",
+    },
+    "description": "Corporate login",
+    "id": "<id:1>",
+    "name": "Corporate",
+    "type": "OIDC",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/sso/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`single sign-on > manages an OIDC connection 5`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/sso/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`single sign-on > manages an OIDC connection 6`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/sso/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`single sign-on > manages an OIDC connection 7`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/sso/<id:1>",
+  "status": 404,
+}
+`;
+
+exports[`single sign-on > rejects unusable SAML metadata 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No entity id",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/sso/saml",
+  "status": 400,
+}
+`;
+
+exports[`tools > are visible only to the workspaces they are shared with 1`] = `
+{
+  "body": {
+    "capability": false,
+    "configuration": {},
+    "createdAt": "<date>",
+    "description": "Tells the time",
+    "icon": null,
+    "id": "<id:1>",
+    "name": "Clock",
+    "promptFragment": "Use the clock.",
+    "provisioned": false,
+    "sharing": {
+      "type": "workspace",
+      "workspaces": [
+        "<id:2>",
+      ],
+    },
+    "tags": [
+      "time",
+    ],
+    "type": "timeofday",
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/tools/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`tools > cover the whole lifecycle 1`] = `
+{
+  "body": {
+    "capability": false,
+    "configuration": {},
+    "createdAt": "<date>",
+    "description": "Tells the time",
+    "icon": null,
+    "id": "<id:1>",
+    "name": "Clock",
+    "promptFragment": "Use the clock.",
+    "provisioned": false,
+    "sharing": {
+      "type": "public",
+    },
+    "tags": [
+      "time",
+    ],
+    "type": "timeofday",
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/tools",
+  "status": 201,
+}
+`;
+
+exports[`tools > cover the whole lifecycle 2`] = `
+{
+  "body": {
+    "capability": false,
+    "configuration": {},
+    "createdAt": "<date>",
+    "description": "Tells the time",
+    "icon": null,
+    "id": "<id:1>",
+    "name": "Clock",
+    "promptFragment": "Use the clock.",
+    "provisioned": false,
+    "sharing": {
+      "type": "public",
+    },
+    "tags": [
+      "time",
+    ],
+    "type": "timeofday",
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/tools/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`tools > cover the whole lifecycle 3`] = `
+{
+  "body": [
+    {
+      "capability": false,
+      "configuration": {},
+      "createdAt": "<date>",
+      "description": "Tells the time",
+      "icon": null,
+      "id": "<id:1>",
+      "name": "Clock",
+      "promptFragment": "Use the clock.",
+      "provisioned": false,
+      "sharing": {
+        "type": "public",
+      },
+      "tags": [
+        "time",
+      ],
+      "type": "timeofday",
+      "updatedAt": "<date>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/tools",
+  "status": 200,
+}
+`;
+
+exports[`tools > cover the whole lifecycle 4`] = `
+{
+  "body": [
+    "time",
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/tools/tags",
+  "status": 200,
+}
+`;
+
+exports[`tools > cover the whole lifecycle 5`] = `
+{
+  "body": [
+    {
+      "capability": false,
+      "id": "<id:1>",
+      "name": "Clock",
+      "provisioned": false,
+      "visible": true,
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/tools",
+  "status": 200,
+}
+`;
+
+exports[`tools > cover the whole lifecycle 6`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/tools/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`tools > cover the whole lifecycle 7`] = `
+{
+  "body": {
+    "capability": false,
+    "configuration": {},
+    "createdAt": "<date>",
+    "description": "Tells the time",
+    "icon": null,
+    "id": "<id:1>",
+    "name": "Wall clock",
+    "promptFragment": "Use the clock.",
+    "provisioned": false,
+    "sharing": {
+      "type": "private",
+    },
+    "tags": [
+      "time",
+      "wall",
+    ],
+    "type": "timeofday",
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/tools/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`tools > cover the whole lifecycle 8`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/tools/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`tools > cover the whole lifecycle 9`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/tools/<id:1>",
+  "status": 404,
+}
+`;
+
+exports[`tools > do not return configured secrets 1`] = `
+{
+  "body": {
+    "capability": false,
+    "configuration": {
+      "authentication": {
+        "bearerToken": "mcp-bearer-secret",
+        "type": "bearer",
+      },
+      "url": "https://mcp.example.com/mcp",
+    },
+    "createdAt": "<date>",
+    "description": "Tells the time",
+    "icon": null,
+    "id": "<id:1>",
+    "name": "Clock",
+    "promptFragment": "Use the clock.",
+    "provisioned": false,
+    "sharing": {
+      "type": "public",
+    },
+    "tags": [
+      "time",
+    ],
+    "type": "mcp",
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/tools",
+  "status": 201,
+}
+`;
+
+exports[`tools > do not return configured secrets 2`] = `
+{
+  "body": {
+    "capability": false,
+    "configuration": {
+      "authentication": {
+        "bearerToken": "mcp-bearer-secret",
+        "type": "bearer",
+      },
+      "url": "https://mcp.example.com/mcp",
+    },
+    "createdAt": "<date>",
+    "description": "Tells the time",
+    "icon": null,
+    "id": "<id:1>",
+    "name": "Clock",
+    "promptFragment": "Use the clock.",
+    "provisioned": false,
+    "sharing": {
+      "type": "public",
+    },
+    "tags": [
+      "time",
+    ],
+    "type": "mcp",
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/tools/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`tools > expose the knowledge box status 1`] = `
+{
+  "body": {
+    "capability": false,
+    "configuration": {
+      "files": [],
+    },
+    "createdAt": "<date>",
+    "description": "Tells the time",
+    "icon": null,
+    "id": "<id:1>",
+    "name": "Box",
+    "promptFragment": "Use the clock.",
+    "provisioned": false,
+    "sharing": {
+      "type": "public",
+    },
+    "tags": [
+      "time",
+    ],
+    "type": "knowledge_box",
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/tools",
+  "status": 201,
+}
+`;
+
+exports[`tools > expose the knowledge box status 2`] = `
+{
+  "body": {
+    "documents": [],
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/tools/<id:1>/knowledge-box",
+  "status": 200,
+}
+`;
+
+exports[`tools > expose the knowledge box status 3`] = `
+{
+  "body": {
+    "documents": [],
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/tools/<id:1>/knowledge-box",
+  "status": 200,
+}
+`;
+
+exports[`tools > validate the configuration on update but not on creation 1`] = `
+{
+  "body": {
+    "capability": false,
+    "configuration": {},
+    "createdAt": "<date>",
+    "description": "Tells the time",
+    "icon": null,
+    "id": "<id:1>",
+    "name": "Clock",
+    "promptFragment": "Use the clock.",
+    "provisioned": false,
+    "sharing": {
+      "type": "public",
+    },
+    "tags": [
+      "time",
+    ],
+    "type": "mcp",
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/tools",
+  "status": 201,
+}
+`;
+
+exports[`tools > validate the configuration on update but not on creation 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid tool configuration",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/tools/<id:1>",
+  "status": 400,
+}
+`;
+
+exports[`workspaces > cover the whole lifecycle 1`] = `
+{
+  "body": {
+    "createdAt": "<date>",
+    "domain": null,
+    "id": "<id:1>",
+    "name": "Research & Dev",
+    "slug": "research-dev",
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/workspaces",
+  "status": 201,
+}
+`;
+
+exports[`workspaces > cover the whole lifecycle 2`] = `
+{
+  "body": [
+    {
+      "createdAt": "<date>",
+      "domain": null,
+      "id": "<id:1>",
+      "memberCount": 1,
+      "name": "Research & Dev",
+      "slug": "research-dev",
+      "updatedAt": "<date>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/workspaces",
+  "status": 200,
+}
+`;
+
+exports[`workspaces > cover the whole lifecycle 3`] = `
+{
+  "body": {
+    "createdAt": "<date>",
+    "domain": null,
+    "id": "<id:1>",
+    "name": "R&D",
+    "slug": "research-dev",
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/workspaces/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`workspaces > cover the whole lifecycle 4`] = `
+{
+  "body": {
+    "createdAt": "<date>",
+    "domain": null,
+    "id": "<id:1>",
+    "name": "R&D",
+    "slug": "research-dev",
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/workspaces/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`workspaces > cover the whole lifecycle 5`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/workspaces/<id:1>/members",
+  "status": 204,
+}
+`;
+
+exports[`workspaces > cover the whole lifecycle 6`] = `
+{
+  "body": [
+    {
+      "createdAt": "<date>",
+      "email": "admin@example.com",
+      "id": "<id:2>",
+      "name": "Admin",
+      "role": "OWNER",
+      "updatedAt": "<date>",
+      "userId": "<admin>",
+      "workspaceId": "<id:1>",
+    },
+    {
+      "createdAt": "<date>",
+      "email": "alice@example.com",
+      "id": "<id:3>",
+      "name": "Alice",
+      "role": "MEMBER",
+      "updatedAt": "<date>",
+      "userId": "<alice>",
+      "workspaceId": "<id:1>",
+    },
+    {
+      "createdAt": "<date>",
+      "email": "bob@example.com",
+      "id": "<id:4>",
+      "name": "Bob",
+      "role": "EDITOR",
+      "updatedAt": "<date>",
+      "userId": "<bob>",
+      "workspaceId": "<id:1>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/workspaces/<id:1>/members",
+  "status": 200,
+}
+`;
+
+exports[`workspaces > cover the whole lifecycle 7`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/workspaces/<id:1>/members/<alice>",
+  "status": 204,
+}
+`;
+
+exports[`workspaces > cover the whole lifecycle 8`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/workspaces/<id:1>/members?memberId=<bob>",
+  "status": 204,
+}
+`;
+
+exports[`workspaces > cover the whole lifecycle 9`] = `
+{
+  "body": [
+    {
+      "createdAt": "<date>",
+      "email": "admin@example.com",
+      "id": "<id:2>",
+      "name": "Admin",
+      "role": "OWNER",
+      "updatedAt": "<date>",
+      "userId": "<admin>",
+      "workspaceId": "<id:1>",
+    },
+    {
+      "createdAt": "<date>",
+      "email": "alice@example.com",
+      "id": "<id:3>",
+      "name": "Alice",
+      "role": "ADMIN",
+      "updatedAt": "<date>",
+      "userId": "<alice>",
+      "workspaceId": "<id:1>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/workspaces/<id:1>/members",
+  "status": 200,
+}
+`;
+
+exports[`workspaces > cover the whole lifecycle 10`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/workspaces/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`workspaces > cover the whole lifecycle 11`] = `
+{
+  "body": {
+    "error": {
+      "message": "Internal server error",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/workspaces/<id:1>",
+  "status": 500,
+}
+`;

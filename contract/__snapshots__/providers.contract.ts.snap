@@ -1,0 +1,2372 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`'anthropic reasoning' > reports an upstream failure to the user 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "anthropic-reasoning-failure",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "Bad Request",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'anthropic reasoning' > sends the conversation and translates the answer 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "<id:3>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Hello ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "from ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "upstream",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "7",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'anthropic reasoning' > sends the conversation and translates the answer 2`] = `
+[
+  {
+    "body": {
+      "cache_control": {
+        "ttl": "5m",
+        "type": "ephemeral",
+      },
+      "max_tokens": 32000,
+      "messages": [
+        {
+          "content": [
+            {
+              "text": "First question",
+              "type": "text",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "model": "claude-opus-4-20250514",
+      "stream": true,
+      "system": [
+        {
+          "cache_control": {
+            "ttl": "1h",
+            "type": "ephemeral",
+          },
+          "text": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          "type": "text",
+        },
+      ],
+      "thinking": {
+        "budget_tokens": 1024,
+        "type": "enabled",
+      },
+      "tool_choice": {
+        "type": "auto",
+      },
+      "tools": [
+        {
+          "description": "Retrieve the current time",
+          "eager_input_streaming": true,
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object",
+          },
+          "name": "Clock__timeOfDay",
+        },
+      ],
+    },
+    "headers": {
+      "accept": "*/*",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "anthropic-key",
+    },
+    "method": "POST",
+    "path": "/anthropic/v1/messages",
+  },
+  {
+    "body": {
+      "cache_control": {
+        "ttl": "5m",
+        "type": "ephemeral",
+      },
+      "max_tokens": 32000,
+      "messages": [
+        {
+          "content": [
+            {
+              "text": "First question",
+              "type": "text",
+            },
+          ],
+          "role": "user",
+        },
+        {
+          "content": [
+            {
+              "text": "Hello from upstream",
+              "type": "text",
+            },
+          ],
+          "role": "assistant",
+        },
+        {
+          "content": [
+            {
+              "text": "Second question",
+              "type": "text",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "model": "claude-opus-4-20250514",
+      "stream": true,
+      "system": [
+        {
+          "cache_control": {
+            "ttl": "1h",
+            "type": "ephemeral",
+          },
+          "text": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          "type": "text",
+        },
+      ],
+      "thinking": {
+        "budget_tokens": 1024,
+        "type": "enabled",
+      },
+      "tool_choice": {
+        "type": "auto",
+      },
+      "tools": [
+        {
+          "description": "Retrieve the current time",
+          "eager_input_streaming": true,
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object",
+          },
+          "name": "Clock__timeOfDay",
+        },
+      ],
+    },
+    "headers": {
+      "accept": "*/*",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "anthropic-key",
+    },
+    "method": "POST",
+    "path": "/anthropic/v1/messages",
+  },
+]
+`;
+
+exports[`'anthropic reasoning' > sends the conversation and translates the answer 3`] = `
+[
+  {
+    "errors": null,
+    "model": "claude-opus-4",
+    "tokenDetails": {
+      "json": {
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "noCacheTokens": 11,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "claude-opus-4",
+    "tokenDetails": {
+      "json": {
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "noCacheTokens": 11,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "claude-opus-4",
+    "tokenDetails": {
+      "json": {},
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+  {
+    "errors": null,
+    "model": "claude-opus-4",
+    "tokenDetails": {
+      "json": {},
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+]
+`;
+
+exports[`'anthropic' > reports an upstream failure to the user 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "anthropic-failure",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "Bad Request",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'anthropic' > sends the conversation and translates the answer 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "anthropic-1",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Hello ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "from ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "upstream",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "7",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'anthropic' > sends the conversation and translates the answer 2`] = `
+[
+  {
+    "body": {
+      "cache_control": {
+        "ttl": "5m",
+        "type": "ephemeral",
+      },
+      "max_tokens": 64000,
+      "messages": [
+        {
+          "content": [
+            {
+              "text": "First question",
+              "type": "text",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "model": "claude-sonnet-4-5",
+      "stream": true,
+      "system": [
+        {
+          "cache_control": {
+            "ttl": "1h",
+            "type": "ephemeral",
+          },
+          "text": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          "type": "text",
+        },
+      ],
+      "tool_choice": {
+        "type": "auto",
+      },
+      "tools": [
+        {
+          "description": "Retrieve the current time",
+          "eager_input_streaming": true,
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object",
+          },
+          "name": "Clock__timeOfDay",
+        },
+      ],
+    },
+    "headers": {
+      "accept": "*/*",
+      "anthropic-beta": "structured-outputs-2025-11-13",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "anthropic-key",
+    },
+    "method": "POST",
+    "path": "/anthropic/v1/messages",
+  },
+  {
+    "body": {
+      "cache_control": {
+        "ttl": "5m",
+        "type": "ephemeral",
+      },
+      "max_tokens": 64000,
+      "messages": [
+        {
+          "content": [
+            {
+              "text": "First question",
+              "type": "text",
+            },
+          ],
+          "role": "user",
+        },
+        {
+          "content": [
+            {
+              "text": "Hello from upstream",
+              "type": "text",
+            },
+          ],
+          "role": "assistant",
+        },
+        {
+          "content": [
+            {
+              "text": "Second question",
+              "type": "text",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "model": "claude-sonnet-4-5",
+      "stream": true,
+      "system": [
+        {
+          "cache_control": {
+            "ttl": "1h",
+            "type": "ephemeral",
+          },
+          "text": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          "type": "text",
+        },
+      ],
+      "tool_choice": {
+        "type": "auto",
+      },
+      "tools": [
+        {
+          "description": "Retrieve the current time",
+          "eager_input_streaming": true,
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object",
+          },
+          "name": "Clock__timeOfDay",
+        },
+      ],
+    },
+    "headers": {
+      "accept": "*/*",
+      "anthropic-beta": "structured-outputs-2025-11-13",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "anthropic-key",
+    },
+    "method": "POST",
+    "path": "/anthropic/v1/messages",
+  },
+]
+`;
+
+exports[`'anthropic' > sends the conversation and translates the answer 3`] = `
+[
+  {
+    "errors": null,
+    "model": "claude-sonnet-4-5",
+    "tokenDetails": {
+      "json": {
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "noCacheTokens": 11,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "claude-sonnet-4-5",
+    "tokenDetails": {
+      "json": {
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "noCacheTokens": 11,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "claude-sonnet-4-5",
+    "tokenDetails": {
+      "json": {},
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+  {
+    "errors": null,
+    "model": "claude-sonnet-4-5",
+    "tokenDetails": {
+      "json": {},
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+]
+`;
+
+exports[`'logiclecloud anthropic' > reports an upstream failure to the user 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "logiclecloud-anthropic-failure",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "Bad Request",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'logiclecloud anthropic' > sends the conversation and translates the answer 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "<id:3>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Hello ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "from ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "upstream",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "7",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'logiclecloud anthropic' > sends the conversation and translates the answer 2`] = `
+[
+  {
+    "body": {
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "content": [
+            {
+              "text": "First question",
+              "type": "text",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "model": "claude-3-sonnet-20240229",
+      "stream": true,
+      "system": [
+        {
+          "text": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          "type": "text",
+        },
+      ],
+      "temperature": 0.2,
+      "tool_choice": {
+        "type": "auto",
+      },
+      "tools": [
+        {
+          "description": "Retrieve the current time",
+          "eager_input_streaming": true,
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object",
+          },
+          "name": "Clock__timeOfDay",
+        },
+      ],
+    },
+    "headers": {
+      "accept": "*/*",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "logiclecloud-key",
+      "x-litellm-customer-id": "<alice>",
+    },
+    "method": "POST",
+    "path": "/cloud/v1/messages",
+  },
+  {
+    "body": {
+      "max_tokens": 4096,
+      "messages": [
+        {
+          "content": [
+            {
+              "text": "First question",
+              "type": "text",
+            },
+          ],
+          "role": "user",
+        },
+        {
+          "content": [
+            {
+              "text": "Hello from upstream",
+              "type": "text",
+            },
+          ],
+          "role": "assistant",
+        },
+        {
+          "content": [
+            {
+              "text": "Second question",
+              "type": "text",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "model": "claude-3-sonnet-20240229",
+      "stream": true,
+      "system": [
+        {
+          "text": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          "type": "text",
+        },
+      ],
+      "temperature": 0.2,
+      "tool_choice": {
+        "type": "auto",
+      },
+      "tools": [
+        {
+          "description": "Retrieve the current time",
+          "eager_input_streaming": true,
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object",
+          },
+          "name": "Clock__timeOfDay",
+        },
+      ],
+    },
+    "headers": {
+      "accept": "*/*",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "logiclecloud-key",
+      "x-litellm-customer-id": "<alice>",
+    },
+    "method": "POST",
+    "path": "/cloud/v1/messages",
+  },
+]
+`;
+
+exports[`'logiclecloud anthropic' > sends the conversation and translates the answer 3`] = `
+[
+  {
+    "errors": null,
+    "model": "claude-3-sonnet",
+    "tokenDetails": {
+      "json": {
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "noCacheTokens": 11,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "claude-3-sonnet",
+    "tokenDetails": {
+      "json": {
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "noCacheTokens": 11,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "claude-3-sonnet",
+    "tokenDetails": {
+      "json": {},
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+  {
+    "errors": null,
+    "model": "claude-3-sonnet",
+    "tokenDetails": {
+      "json": {},
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+]
+`;
+
+exports[`'logiclecloud google' > reports an upstream failure to the user 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "logiclecloud-google-failure",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "Bad Request",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'logiclecloud google' > sends the conversation and translates the answer 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "<id:3>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Hello ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "from ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "upstream",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "7",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'logiclecloud google' > sends the conversation and translates the answer 2`] = `
+[
+  {
+    "body": {
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "First question",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "generationConfig": {
+        "temperature": 0.2,
+      },
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          },
+        ],
+      },
+      "toolConfig": {
+        "functionCallingConfig": {
+          "mode": "AUTO",
+        },
+      },
+      "tools": [
+        {
+          "functionDeclarations": [
+            {
+              "description": "Retrieve the current time",
+              "name": "Clock__timeOfDay",
+            },
+          ],
+        },
+      ],
+    },
+    "headers": {
+      "accept": "*/*",
+      "content-type": "application/json",
+      "x-goog-api-key": "logiclecloud-key",
+      "x-litellm-customer-id": "<alice>",
+    },
+    "method": "POST",
+    "path": "/cloud/gemini/v1beta/models/gemini-2.5-pro:streamGenerateContent?alt=sse",
+  },
+  {
+    "body": {
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "First question",
+            },
+          ],
+          "role": "user",
+        },
+        {
+          "parts": [
+            {
+              "text": "Hello from upstream",
+            },
+          ],
+          "role": "model",
+        },
+        {
+          "parts": [
+            {
+              "text": "Second question",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "generationConfig": {
+        "temperature": 0.2,
+      },
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          },
+        ],
+      },
+      "toolConfig": {
+        "functionCallingConfig": {
+          "mode": "AUTO",
+        },
+      },
+      "tools": [
+        {
+          "functionDeclarations": [
+            {
+              "description": "Retrieve the current time",
+              "name": "Clock__timeOfDay",
+            },
+          ],
+        },
+      ],
+    },
+    "headers": {
+      "accept": "*/*",
+      "content-type": "application/json",
+      "x-goog-api-key": "logiclecloud-key",
+      "x-litellm-customer-id": "<alice>",
+    },
+    "method": "POST",
+    "path": "/cloud/gemini/v1beta/models/gemini-2.5-pro:streamGenerateContent?alt=sse",
+  },
+]
+`;
+
+exports[`'logiclecloud google' > sends the conversation and translates the answer 3`] = `
+[
+  {
+    "errors": null,
+    "model": "gemini-1.5-pro",
+    "tokenDetails": {
+      "json": {
+        "cacheReadTokens": 0,
+        "noCacheTokens": 11,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "gemini-1.5-pro",
+    "tokenDetails": {
+      "json": {
+        "cacheReadTokens": 0,
+        "noCacheTokens": 11,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "gemini-1.5-pro",
+    "tokenDetails": {
+      "json": {
+        "reasoningTokens": 0,
+        "textTokens": 7,
+      },
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+  {
+    "errors": null,
+    "model": "gemini-1.5-pro",
+    "tokenDetails": {
+      "json": {
+        "reasoningTokens": 0,
+        "textTokens": 7,
+      },
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+]
+`;
+
+exports[`'logiclecloud openai' > reports an upstream failure to the user 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "logiclecloud-openai-failure",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "bad request",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'logiclecloud openai' > sends the conversation and translates the answer 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "<id:3>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Hello ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "from ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "upstream",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 4,
+          "noCacheTokens": 7,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "7",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'logiclecloud openai' > sends the conversation and translates the answer 2`] = `
+[
+  {
+    "body": {
+      "include": [
+        "reasoning.encrypted_content",
+      ],
+      "input": [
+        {
+          "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          "role": "developer",
+        },
+        {
+          "content": [
+            {
+              "text": "First question",
+              "type": "input_text",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "max_output_tokens": 128000,
+      "model": "openai/gpt-6.1-terra",
+      "reasoning": {
+        "effort": "low",
+        "summary": "auto",
+      },
+      "store": false,
+      "stream": true,
+      "tool_choice": "auto",
+      "tools": [
+        {
+          "description": "Retrieve the current time",
+          "name": "Clock__timeOfDay",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object",
+          },
+          "type": "function",
+        },
+      ],
+      "user": "<alice>",
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer logiclecloud-key",
+      "content-type": "application/json",
+      "x-litellm-customer-id": "<alice>",
+    },
+    "method": "POST",
+    "path": "/cloud/responses",
+  },
+  {
+    "body": {
+      "include": [
+        "reasoning.encrypted_content",
+      ],
+      "input": [
+        {
+          "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          "role": "developer",
+        },
+        {
+          "content": [
+            {
+              "text": "First question",
+              "type": "input_text",
+            },
+          ],
+          "role": "user",
+        },
+        {
+          "content": [
+            {
+              "text": "Hello from upstream",
+              "type": "output_text",
+            },
+          ],
+          "role": "assistant",
+        },
+        {
+          "content": [
+            {
+              "text": "Second question",
+              "type": "input_text",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "max_output_tokens": 128000,
+      "model": "openai/gpt-6.1-terra",
+      "reasoning": {
+        "effort": "low",
+        "summary": "auto",
+      },
+      "store": false,
+      "stream": true,
+      "tool_choice": "auto",
+      "tools": [
+        {
+          "description": "Retrieve the current time",
+          "name": "Clock__timeOfDay",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object",
+          },
+          "type": "function",
+        },
+      ],
+      "user": "<alice>",
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer logiclecloud-key",
+      "content-type": "application/json",
+      "x-litellm-customer-id": "<alice>",
+    },
+    "method": "POST",
+    "path": "/cloud/responses",
+  },
+]
+`;
+
+exports[`'logiclecloud openai' > sends the conversation and translates the answer 3`] = `
+[
+  {
+    "errors": null,
+    "model": "gpt-5-latest",
+    "tokenDetails": {
+      "json": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "gpt-5-latest",
+    "tokenDetails": {
+      "json": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "gpt-5-latest",
+    "tokenDetails": {
+      "json": {
+        "reasoningTokens": 0,
+        "textTokens": 7,
+      },
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+  {
+    "errors": null,
+    "model": "gpt-5-latest",
+    "tokenDetails": {
+      "json": {
+        "reasoningTokens": 0,
+        "textTokens": 7,
+      },
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+]
+`;
+
+exports[`'logiclecloud perplexity' > reports an upstream failure to the user 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "logiclecloud-perplexity-failure",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "bad request",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'logiclecloud perplexity' > sends the conversation and translates the answer 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "<id:3>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Hello ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "from ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "upstream",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "type": "finish",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {},
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "totalTokens": 0,
+        "type": "usage",
+      },
+      "id": "7",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'logiclecloud perplexity' > sends the conversation and translates the answer 2`] = `
+[
+  {
+    "body": {
+      "messages": [
+        {
+          "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          "role": "system",
+        },
+        {
+          "content": "First question",
+          "role": "user",
+        },
+      ],
+      "model": "sonar-pro",
+      "stream": true,
+      "stream_options": {
+        "include_usage": true,
+      },
+      "temperature": 0.2,
+      "user": "<alice>",
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer logiclecloud-key",
+      "content-type": "application/json",
+      "x-litellm-customer-id": "<alice>",
+    },
+    "method": "POST",
+    "path": "/cloud/chat/completions",
+  },
+  {
+    "body": {
+      "messages": [
+        {
+          "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          "role": "system",
+        },
+        {
+          "content": "First question",
+          "role": "user",
+        },
+        {
+          "content": "Hello from upstream",
+          "role": "assistant",
+        },
+        {
+          "content": "Second question",
+          "role": "user",
+        },
+      ],
+      "model": "sonar-pro",
+      "stream": true,
+      "stream_options": {
+        "include_usage": true,
+      },
+      "temperature": 0.2,
+      "user": "<alice>",
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer logiclecloud-key",
+      "content-type": "application/json",
+      "x-litellm-customer-id": "<alice>",
+    },
+    "method": "POST",
+    "path": "/cloud/chat/completions",
+  },
+]
+`;
+
+exports[`'logiclecloud perplexity' > sends the conversation and translates the answer 3`] = `
+[
+  {
+    "errors": null,
+    "model": "sonar-latest",
+    "tokenDetails": {
+      "json": {},
+    },
+    "tokens": 0,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "sonar-latest",
+    "tokenDetails": {
+      "json": {},
+    },
+    "tokens": 0,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "sonar-latest",
+    "tokenDetails": {
+      "json": {},
+    },
+    "tokens": 0,
+    "type": "assistant",
+  },
+  {
+    "errors": null,
+    "model": "sonar-latest",
+    "tokenDetails": {
+      "json": {},
+    },
+    "tokens": 0,
+    "type": "assistant",
+  },
+]
+`;
+
+exports[`'openai reasoning' > reports an upstream failure to the user 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "openai-reasoning-failure",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "bad request",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'openai reasoning' > sends the conversation and translates the answer 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "<id:3>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Hello ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "from ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "upstream",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 4,
+          "noCacheTokens": 7,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "7",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'openai reasoning' > sends the conversation and translates the answer 2`] = `
+[
+  {
+    "body": {
+      "include": [
+        "reasoning.encrypted_content",
+      ],
+      "input": [
+        {
+          "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          "role": "developer",
+        },
+        {
+          "content": [
+            {
+              "text": "First question",
+              "type": "input_text",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "model": "o3",
+      "reasoning": {
+        "effort": "high",
+        "summary": "auto",
+      },
+      "store": false,
+      "stream": true,
+      "tool_choice": "auto",
+      "tools": [
+        {
+          "description": "Retrieve the current time",
+          "name": "Clock__timeOfDay",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object",
+          },
+          "type": "function",
+        },
+      ],
+      "user": "<alice>",
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer openai-key",
+      "content-type": "application/json",
+    },
+    "method": "POST",
+    "path": "/openai/v1/responses",
+  },
+  {
+    "body": {
+      "include": [
+        "reasoning.encrypted_content",
+      ],
+      "input": [
+        {
+          "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          "role": "developer",
+        },
+        {
+          "content": [
+            {
+              "text": "First question",
+              "type": "input_text",
+            },
+          ],
+          "role": "user",
+        },
+        {
+          "content": [
+            {
+              "text": "Hello from upstream",
+              "type": "output_text",
+            },
+          ],
+          "role": "assistant",
+        },
+        {
+          "content": [
+            {
+              "text": "Second question",
+              "type": "input_text",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "model": "o3",
+      "reasoning": {
+        "effort": "high",
+        "summary": "auto",
+      },
+      "store": false,
+      "stream": true,
+      "tool_choice": "auto",
+      "tools": [
+        {
+          "description": "Retrieve the current time",
+          "name": "Clock__timeOfDay",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object",
+          },
+          "type": "function",
+        },
+      ],
+      "user": "<alice>",
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer openai-key",
+      "content-type": "application/json",
+    },
+    "method": "POST",
+    "path": "/openai/v1/responses",
+  },
+]
+`;
+
+exports[`'openai reasoning' > sends the conversation and translates the answer 3`] = `
+[
+  {
+    "errors": null,
+    "model": "o3",
+    "tokenDetails": {
+      "json": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "o3",
+    "tokenDetails": {
+      "json": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "o3",
+    "tokenDetails": {
+      "json": {
+        "reasoningTokens": 0,
+        "textTokens": 7,
+      },
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+  {
+    "errors": null,
+    "model": "o3",
+    "tokenDetails": {
+      "json": {
+        "reasoningTokens": 0,
+        "textTokens": 7,
+      },
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+]
+`;
+
+exports[`'openai' > reports an upstream failure to the user 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "openai-failure",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "bad request",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'openai' > sends the conversation and translates the answer 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "openai-1",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Hello ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "from ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "upstream",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 4,
+          "noCacheTokens": 7,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "7",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'openai' > sends the conversation and translates the answer 2`] = `
+[
+  {
+    "body": {
+      "input": [
+        {
+          "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          "role": "system",
+        },
+        {
+          "content": [
+            {
+              "text": "First question",
+              "type": "input_text",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "model": "gpt-4o",
+      "store": false,
+      "stream": true,
+      "temperature": 0.2,
+      "tool_choice": "auto",
+      "tools": [
+        {
+          "description": "Retrieve the current time",
+          "name": "Clock__timeOfDay",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object",
+          },
+          "type": "function",
+        },
+      ],
+      "user": "<alice>",
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer openai-key",
+      "content-type": "application/json",
+    },
+    "method": "POST",
+    "path": "/openai/v1/responses",
+  },
+  {
+    "body": {
+      "input": [
+        {
+          "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          "role": "system",
+        },
+        {
+          "content": [
+            {
+              "text": "First question",
+              "type": "input_text",
+            },
+          ],
+          "role": "user",
+        },
+        {
+          "content": [
+            {
+              "text": "Hello from upstream",
+              "type": "output_text",
+            },
+          ],
+          "role": "assistant",
+        },
+        {
+          "content": [
+            {
+              "text": "Second question",
+              "type": "input_text",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "model": "gpt-4o",
+      "store": false,
+      "stream": true,
+      "temperature": 0.2,
+      "tool_choice": "auto",
+      "tools": [
+        {
+          "description": "Retrieve the current time",
+          "name": "Clock__timeOfDay",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object",
+          },
+          "type": "function",
+        },
+      ],
+      "user": "<alice>",
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer openai-key",
+      "content-type": "application/json",
+    },
+    "method": "POST",
+    "path": "/openai/v1/responses",
+  },
+]
+`;
+
+exports[`'openai' > sends the conversation and translates the answer 3`] = `
+[
+  {
+    "errors": null,
+    "model": "gpt-4o",
+    "tokenDetails": {
+      "json": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "gpt-4o",
+    "tokenDetails": {
+      "json": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "gpt-4o",
+    "tokenDetails": {
+      "json": {
+        "reasoningTokens": 0,
+        "textTokens": 7,
+      },
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+  {
+    "errors": null,
+    "model": "gpt-4o",
+    "tokenDetails": {
+      "json": {
+        "reasoningTokens": 0,
+        "textTokens": 7,
+      },
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+]
+`;

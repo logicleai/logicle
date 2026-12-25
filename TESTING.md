@@ -67,6 +67,20 @@ The main compromise is coverage versus speed: some integration and live-provider
 - Cadence:
   - currently manual/optional (not required on every PR)
 
+## Lane 4b: Backend contract (PR required)
+
+- Does:
+  - drives a real server process over HTTP and WebSocket, one isolated instance per test file
+  - compares responses, stored rows, the database schema and outgoing provider requests with golden files
+  - fails when an endpoint has no successful test
+- Source: `contract/`, described in `docs/backend-contract-suite.md`
+- Local execution:
+  - `pnpm run test:contract`
+- CI execution:
+  - `contract-tests` job in Basic CI workflow
+- Cadence:
+  - every PR build (required)
+
 ## Lane 5: Provider integration (live canary, manual only)
 
 - Does:
