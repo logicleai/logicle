@@ -202,13 +202,14 @@ function convertOpenAPIOperationToToolFunction(
       ...(env.tenantId ? { 'x-tenant-id': env.tenantId } : {}),
     }
 
+    const printableHeaders = { ...headers, ...hideSecurityHeaders(sensitiveHeaders) }
     logger.info(`Invoking ${method} at ${urlString}`, {
       body: body,
-      headers: allHeaders,
+      headers: printableHeaders,
     })
     if (debug) {
       uiLink.debugMessage(`HTTP ${method.toUpperCase()} ${urlString}`, {
-        headers: { ...headers, ...hideSecurityHeaders(sensitiveHeaders) },
+        headers: printableHeaders,
         body: dumpTruncatedBodyContent(body),
       })
     }
