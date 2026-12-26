@@ -88,7 +88,7 @@ When the user requests to gather information from unspecified files, he's referr
   {
     "content": [
       {
-        "text": "Knowledge 1: rich.xlsx (id <file rich.xlsx>, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, 8400 bytes)",
+        "text": "Knowledge 1: rich.xlsx (id <file rich.xlsx>, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, 8396 bytes)",
         "type": "input_text",
       },
       {
