@@ -15,23 +15,11 @@ import { toolSchema, updateableToolSchema } from '@/types/dto/tool'
 import { upsertToolSecret } from '@/models/toolSecrets'
 import {
   extractSecretsFromConfig,
-  maskSecretsInConfig,
   restoreMaskedSecrets,
 } from '@/backend/lib/tools/configSecrets'
-import { toolConfigSchema } from '@/backend/lib/tools/configSchema'
+import { hideToolSecrets, toolConfigSchema } from '@/backend/lib/tools/configSchema'
 
 export const dynamic = 'force-dynamic'
-
-async function hideSensitiveInfo(
-  configuration: Record<string, any>,
-  toolType: string
-): Promise<Record<string, any>> {
-  const schema = await toolConfigSchema(toolType, configuration)
-  if (schema) {
-    return maskSecretsInConfig(schema, configuration)
-  }
-  return configuration
-}
 
 export const GET = operation({
   name: 'Get tool',
@@ -43,10 +31,7 @@ export const GET = operation({
     if (!tool) {
       return notFound()
     }
-    return ok({
-      ...tool,
-      configuration: await hideSensitiveInfo(tool.configuration, tool.type),
-    })
+    return ok(await hideToolSecrets(tool))
   },
 })
 

@@ -112,7 +112,7 @@ export const mcpAuthenticationSchema = z
     }),
     z.object({
       type: z.literal('bearer'),
-      bearerToken: z.string(),
+      bearerToken: z.string().describe('secret'),
     }),
     z.object({
       type: z.literal('oauth'),

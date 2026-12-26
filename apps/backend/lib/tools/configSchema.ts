@@ -2,6 +2,8 @@ import { z } from 'zod'
 import { OpenApiInterface } from '@/lib/tools/schemas'
 import { buildOpenApiConfigSchema } from '@/backend/lib/tools/openapi/utils'
 import { toolSchemaRegistry } from '@/lib/tools/registry'
+import { maskSecretsInConfig } from './configSecrets'
+import type * as dto from '@/types/dto'
 
 const getSpecValue = (config: unknown): string | undefined => {
   if (!config) return undefined
@@ -30,4 +32,11 @@ export const toolConfigSchema = async (
     return await buildOpenApiConfigSchema(spec)
   }
   return toolSchemaRegistry[type]?.schema ?? null
+}
+
+/** The tool as shown to an administrator, without secrets that are still in its configuration. */
+export const hideToolSecrets = async (tool: dto.Tool): Promise<dto.Tool> => {
+  const schema = await toolConfigSchema(tool.type, tool.configuration)
+  if (!schema) return tool
+  return { ...tool, configuration: maskSecretsInConfig(schema, tool.configuration) }
 }

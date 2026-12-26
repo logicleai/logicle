@@ -51,10 +51,10 @@ export const McpAuthentication = ({ value, onValueChange }: Params) => {
       {value.type === 'bearer' && (
         <div>
           <p>{t('token')}</p>
-          <Input
+          <SecretEditor
             value={value.bearerToken}
-            onChange={(evt) => onValueChange({ ...value, bearerToken: evt.currentTarget.value })}
-          ></Input>
+            onChange={(bearerToken) => onValueChange({ ...value, bearerToken })}
+          />
         </div>
       )}
       {value.type === 'oauth' && (
