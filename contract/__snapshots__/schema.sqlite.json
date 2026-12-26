@@ -1,0 +1,428 @@
+[
+  {
+    "type": "index",
+    "name": "AssistantSharing_assistantId_workspaceId",
+    "table": "AssistantSharing",
+    "sql": "CREATE INDEX \"AssistantSharing_assistantId_workspaceId\" on \"AssistantSharing\" (\"assistantId\", \"workspaceId\")"
+  },
+  {
+    "type": "index",
+    "name": "CompressedMessage_sourceMessageId_compressionVersion_unique",
+    "table": "CompressedMessage",
+    "sql": "CREATE UNIQUE INDEX \"CompressedMessage_sourceMessageId_compressionVersion_unique\" on \"CompressedMessage\" (\"sourceMessageId\", \"compressionVersion\")"
+  },
+  {
+    "type": "index",
+    "name": "Conversation_assistantId",
+    "table": "Conversation",
+    "sql": "CREATE INDEX \"Conversation_assistantId\" on \"Conversation\" (\"assistantId\")"
+  },
+  {
+    "type": "index",
+    "name": "JacksonIndex_index",
+    "table": "JacksonIndex",
+    "sql": "CREATE INDEX \"JacksonIndex_index\" on \"JacksonIndex\" (\"index\")"
+  },
+  {
+    "type": "index",
+    "name": "JacksonIndex_key",
+    "table": "JacksonIndex",
+    "sql": "CREATE INDEX \"JacksonIndex_key\" on \"JacksonIndex\" (\"key\")"
+  },
+  {
+    "type": "index",
+    "name": "JacksonStore_createdAt",
+    "table": "JacksonStore",
+    "sql": "CREATE INDEX \"JacksonStore_createdAt\" on \"JacksonStore\" (\"createdAt\")"
+  },
+  {
+    "type": "index",
+    "name": "JacksonStore_expiresAt",
+    "table": "JacksonStore",
+    "sql": "CREATE INDEX \"JacksonStore_expiresAt\" on \"JacksonStore\" (\"expiresAt\")"
+  },
+  {
+    "type": "index",
+    "name": "KnowledgeBoxDocument_boxId_fileId_unique",
+    "table": "KnowledgeBoxDocument",
+    "sql": "CREATE UNIQUE INDEX \"KnowledgeBoxDocument_boxId_fileId_unique\" on \"KnowledgeBoxDocument\" (\"boxId\", \"fileId\")"
+  },
+  {
+    "type": "index",
+    "name": "KnowledgeBoxDocument_status",
+    "table": "KnowledgeBoxDocument",
+    "sql": "CREATE INDEX \"KnowledgeBoxDocument_status\" on \"KnowledgeBoxDocument\" (\"status\")"
+  },
+  {
+    "type": "index",
+    "name": "KnowledgeChunk_boxId",
+    "table": "KnowledgeChunk",
+    "sql": "CREATE INDEX \"KnowledgeChunk_boxId\" on \"KnowledgeChunk\" (\"boxId\")"
+  },
+  {
+    "type": "index",
+    "name": "KnowledgeChunk_boxId_fileId_seq_unique",
+    "table": "KnowledgeChunk",
+    "sql": "CREATE UNIQUE INDEX \"KnowledgeChunk_boxId_fileId_seq_unique\" on \"KnowledgeChunk\" (\"boxId\", \"fileId\", \"seq\")"
+  },
+  {
+    "type": "index",
+    "name": "KnowledgeProjection_boxId_fileId_questionId_unique",
+    "table": "KnowledgeProjection",
+    "sql": "CREATE UNIQUE INDEX \"KnowledgeProjection_boxId_fileId_questionId_unique\" on \"KnowledgeProjection\" (\"boxId\", \"fileId\", \"questionId\")"
+  },
+  {
+    "type": "index",
+    "name": "Message_conversationId",
+    "table": "Message",
+    "sql": "CREATE INDEX \"Message_conversationId\" on \"Message\" (\"conversationId\")"
+  },
+  {
+    "type": "index",
+    "name": "Message_sentAt",
+    "table": "Message",
+    "sql": "CREATE INDEX \"Message_sentAt\" on \"Message\" (\"sentAt\")"
+  },
+  {
+    "type": "index",
+    "name": "PermissionTargetWorkspace_workspaceId",
+    "table": "PermissionTargetWorkspace",
+    "sql": "CREATE INDEX \"PermissionTargetWorkspace_workspaceId\" on \"PermissionTargetWorkspace\" (\"workspaceId\")"
+  },
+  {
+    "type": "index",
+    "name": "Satellite_userId",
+    "table": "Satellite",
+    "sql": "CREATE INDEX \"Satellite_userId\" on \"Satellite\" (\"userId\")"
+  },
+  {
+    "type": "index",
+    "name": "conversation_ownerId_lastMsgSentAt",
+    "table": "Conversation",
+    "sql": "CREATE INDEX \"conversation_ownerId_lastMsgSentAt\" on \"Conversation\" (\"ownerId\", \"lastMsgSentAt\")"
+  },
+  {
+    "type": "index",
+    "name": "idx_FileBlob_contentHash",
+    "table": "FileBlob",
+    "sql": "CREATE UNIQUE INDEX \"idx_FileBlob_contentHash\" on \"FileBlob\" (\"contentHash\")"
+  },
+  {
+    "type": "index",
+    "name": "idx_File_fileBlobId",
+    "table": "File",
+    "sql": "CREATE INDEX \"idx_File_fileBlobId\" on \"File\" (\"fileBlobId\")"
+  },
+  {
+    "type": "index",
+    "name": "idx_File_origin",
+    "table": "File",
+    "sql": "CREATE INDEX \"idx_File_origin\" on \"File\" (\"origin\")"
+  },
+  {
+    "type": "index",
+    "name": "idx_File_ownerType_ownerId",
+    "table": "File",
+    "sql": "CREATE INDEX \"idx_File_ownerType_ownerId\" on \"File\" (\"ownerType\", \"ownerId\")"
+  },
+  {
+    "type": "index",
+    "name": "idx_ToolSecret_toolId",
+    "table": "ToolSecret",
+    "sql": "CREATE INDEX \"idx_ToolSecret_toolId\" on \"ToolSecret\" (\"toolId\")"
+  },
+  {
+    "type": "index",
+    "name": "idx_UserSecret_context",
+    "table": "UserSecret",
+    "sql": "CREATE INDEX \"idx_UserSecret_context\" on \"UserSecret\" (\"context\")"
+  },
+  {
+    "type": "index",
+    "name": "idx_UserSecret_label",
+    "table": "UserSecret",
+    "sql": "CREATE INDEX \"idx_UserSecret_label\" on \"UserSecret\" (\"label\")"
+  },
+  {
+    "type": "table",
+    "name": "Account",
+    "table": "Account",
+    "sql": "CREATE TABLE \"Account\" (\"id\" text not null primary key, \"userId\" text not null, \"type\" text not null, \"provider\" text not null, \"providerAccountId\" text not null, \"refresh_token\" text, \"access_token\" text, \"expires_at\" real, \"expires_in\" real, \"token_type\" text, \"scope\" text, \"id_token\" text, \"session_state\" text, constraint \"fk_Account_User\" foreign key (\"userId\") references \"User\" (\"id\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "ApiKey",
+    "table": "ApiKey",
+    "sql": "CREATE TABLE \"ApiKey\" (\"id\" text not null primary key, \"key\" text not null, \"userId\" text not null references \"User\" (\"id\"), \"description\" text not null, \"enabled\" integer default 1 not null, \"createdAt\" text not null, \"expiresAt\" text, \"provisioned\" integer default 0 not null, \"scope\" text)"
+  },
+  {
+    "type": "table",
+    "name": "Assistant",
+    "table": "Assistant",
+    "sql": "CREATE TABLE \"Assistant\" (\"id\" text not null primary key, \"owner\" text not null, \"provisioned\" integer not null, \"deleted\" integer not null, \"draftVersionId\" text, \"publishedVersionId\" text, \"hidden\" integer default 0 not null)"
+  },
+  {
+    "type": "table",
+    "name": "AssistantSharing",
+    "table": "AssistantSharing",
+    "sql": "CREATE TABLE \"AssistantSharing\" (\"id\" text not null primary key, \"assistantId\" text not null, \"workspaceId\" text, \"provisioned\" integer default 0 not null, constraint \"fk_AssistantSharing_Assistant\" foreign key (\"assistantId\") references \"Assistant\" (\"id\") on delete cascade, constraint \"fk_AssistantSharing_Workspace\" foreign key (\"workspaceId\") references \"Workspace\" (\"id\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "AssistantUserData",
+    "table": "AssistantUserData",
+    "sql": "CREATE TABLE \"AssistantUserData\" (\"userId\" text not null, \"assistantId\" text not null, \"pinned\" integer not null, \"lastUsed\" text, constraint \"pk_AssistantUserData\" primary key (\"userId\", \"assistantId\"), constraint \"fk_AssistantUserData_User\" foreign key (\"userId\") references \"User\" (\"id\") on delete cascade, constraint \"fk_AssistantUserData_Assistant\" foreign key (\"assistantId\") references \"Assistant\" (\"id\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "AssistantVersion",
+    "table": "AssistantVersion",
+    "sql": "CREATE TABLE \"AssistantVersion\" (\"id\" text not null primary key, \"assistantId\" text not null, \"name\" text not null, \"imageId\" text references \"Image\" (\"id\"), \"description\" text not null, \"model\" text not null, \"systemPrompt\" text not null, \"backendId\" text not null, \"tokenLimit\" integer not null, \"temperature\" real not null, \"createdAt\" text not null, \"updatedAt\" text not null, \"tags\" json not null, \"reasoning_effort\" text, \"prompts\" json not null, \"subAssistants\" jsonb, \"versionName\" text, \"contextCompression\" text default null, constraint \"fk_AssistantVersion_Backend\" foreign key (\"backendId\") references \"Backend\" (\"id\"), constraint \"fk_AssistantVersion_AssistantId\" foreign key (\"assistantId\") references \"Assistant\" (\"id\"))"
+  },
+  {
+    "type": "table",
+    "name": "AssistantVersionFile",
+    "table": "AssistantVersionFile",
+    "sql": "CREATE TABLE \"AssistantVersionFile\" (\"assistantVersionId\" text not null, \"fileId\" text not null, \"order\" integer, constraint \"fk_AssistantVersionFile_Assistant\" foreign key (\"assistantVersionId\") references \"AssistantVersion\" (\"id\") on delete cascade, constraint \"fk_AssistantVersionFile_File\" foreign key (\"fileId\") references \"File\" (\"id\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "AssistantVersionSatelliteAssociation",
+    "table": "AssistantVersionSatelliteAssociation",
+    "sql": "CREATE TABLE \"AssistantVersionSatelliteAssociation\" (\"assistantVersionId\" text not null, \"satelliteId\" text not null, constraint \"fk_AssistantVersionSatelliteAssociation_AssistantVersion\" foreign key (\"assistantVersionId\") references \"AssistantVersion\" (\"id\") on delete cascade, constraint \"fk_AssistantVersionSatelliteAssociation_Satellite\" foreign key (\"satelliteId\") references \"Satellite\" (\"id\") on delete cascade, constraint \"primary_AssistantVersion_Satellite\" primary key (\"assistantVersionId\", \"satelliteId\"))"
+  },
+  {
+    "type": "table",
+    "name": "AssistantVersionToolAssociation",
+    "table": "AssistantVersionToolAssociation",
+    "sql": "CREATE TABLE \"AssistantVersionToolAssociation\" (\"assistantVersionId\" text not null, \"toolId\" text not null, constraint \"fk_AssistantVersionToolAssociation_Assistant\" foreign key (\"assistantVersionId\") references \"AssistantVersion\" (\"id\") on delete cascade, constraint \"fk_AssistantVersionToolAssociation_Tool\" foreign key (\"toolId\") references \"Tool\" (\"id\") on delete cascade, constraint \"primary_AssistantVersion_Tool\" primary key (\"assistantVersionId\", \"toolId\"))"
+  },
+  {
+    "type": "table",
+    "name": "Backend",
+    "table": "Backend",
+    "sql": "CREATE TABLE \"Backend\" (\"id\" text not null primary key, \"name\" text not null, \"providerType\" text not null, \"configuration\" json default '{}' not null, \"provisioned\" integer default 0 not null)"
+  },
+  {
+    "type": "table",
+    "name": "CompressedMessage",
+    "table": "CompressedMessage",
+    "sql": "CREATE TABLE \"CompressedMessage\" (\"sourceMessageId\" text not null, \"compressionVersion\" integer not null, \"content\" text not null, \"version\" integer, \"createdAt\" timestamp not null, \"updatedAt\" timestamp not null)"
+  },
+  {
+    "type": "table",
+    "name": "Conversation",
+    "table": "Conversation",
+    "sql": "CREATE TABLE \"Conversation\" (\"id\" text not null primary key, \"name\" text not null, \"assistantId\" text not null, \"ownerId\" text not null, \"createdAt\" text not null, \"lastMsgSentAt\" text, constraint \"fk_Conversation_Assistant\" foreign key (\"assistantId\") references \"Assistant\" (\"id\"), constraint \"fk_Conversation_User\" foreign key (\"ownerId\") references \"User\" (\"id\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "ConversationFolder",
+    "table": "ConversationFolder",
+    "sql": "CREATE TABLE \"ConversationFolder\" (\"id\" text not null primary key, \"name\" text not null, \"ownerId\" text not null, constraint \"fk_ConversationFolder_User\" foreign key (\"ownerId\") references \"User\" (\"id\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "ConversationFolderMembership",
+    "table": "ConversationFolderMembership",
+    "sql": "CREATE TABLE \"ConversationFolderMembership\" (\"folderId\" text not null, \"conversationId\" text not null unique, constraint \"primary_key\" primary key (\"folderId\", \"conversationId\"), constraint \"fk_ConversationFolderMembership_Folder\" foreign key (\"folderId\") references \"ConversationFolder\" (\"id\") on delete cascade, constraint \"fk_ConversationFolderMembership_Conversation\" foreign key (\"conversationId\") references \"Conversation\" (\"id\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "ConversationSharing",
+    "table": "ConversationSharing",
+    "sql": "CREATE TABLE \"ConversationSharing\" (\"id\" text not null primary key, \"lastMessageId\" text not null)"
+  },
+  {
+    "type": "table",
+    "name": "File",
+    "table": "File",
+    "sql": "CREATE TABLE \"File\" (\"id\" text not null primary key, \"name\" text not null, \"path\" text not null, \"type\" text not null, \"size\" integer not null, \"uploaded\" integer not null, \"createdAt\" text not null, \"encrypted\" integer not null, \"fileBlobId\" text, \"ownerType\" text, \"ownerId\" text, \"origin\" text default NULL, constraint \"fk_File_fileBlobId\" foreign key (\"fileBlobId\") references \"FileBlob\" (\"id\"))"
+  },
+  {
+    "type": "table",
+    "name": "FileAnalysis",
+    "table": "FileAnalysis",
+    "sql": "CREATE TABLE \"FileAnalysis\" (\"fileId\" text not null primary key, \"kind\" text not null, \"status\" text not null, \"analyzerVersion\" integer not null, \"payload\" text, \"error\" text, \"createdAt\" text not null, \"updatedAt\" text not null, constraint \"fk_FileAnalysis_File\" foreign key (\"fileId\") references \"File\" (\"id\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "FileBlob",
+    "table": "FileBlob",
+    "sql": "CREATE TABLE \"FileBlob\" (\"id\" text not null primary key, \"contentHash\" text not null, \"path\" text not null, \"type\" text not null, \"size\" integer not null, \"encryption\" text check (\"encryption\" IN ('pgp', 'aead')), \"createdAt\" text not null)"
+  },
+  {
+    "type": "table",
+    "name": "IdpConnection",
+    "table": "IdpConnection",
+    "sql": "CREATE TABLE \"IdpConnection\" (\"id\" text not null primary key, \"type\" text not null, \"name\" text not null, \"description\" text not null, \"config\" text default '{}' not null)"
+  },
+  {
+    "type": "table",
+    "name": "Image",
+    "table": "Image",
+    "sql": "CREATE TABLE \"Image\" (\"id\" text not null primary key, \"data\" bytea not null, \"mimeType\" text)"
+  },
+  {
+    "type": "table",
+    "name": "JacksonIndex",
+    "table": "JacksonIndex",
+    "sql": "CREATE TABLE \"JacksonIndex\" (\"index\" text not null, \"key\" text not null, constraint \"fk_JacksonIndex_JacksonStore\" foreign key (\"key\") references \"JacksonStore\" (\"key\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "JacksonStore",
+    "table": "JacksonStore",
+    "sql": "CREATE TABLE \"JacksonStore\" (\"key\" text not null primary key, \"namespace\" text not null, \"value\" text not null, \"iv\" text, \"tag\" text, \"createdAt\" text, \"expiresAt\" text)"
+  },
+  {
+    "type": "table",
+    "name": "KnowledgeBoxDocument",
+    "table": "KnowledgeBoxDocument",
+    "sql": "CREATE TABLE \"KnowledgeBoxDocument\" (\"boxId\" text not null, \"fileId\" text not null, \"status\" text not null, \"error\" text, \"contentHash\" text, \"ingestVersion\" integer not null, \"configHash\" text not null, \"chunkCount\" integer not null, \"createdAt\" timestamp not null, \"updatedAt\" timestamp not null, constraint \"fk_KnowledgeBoxDocument_Tool\" foreign key (\"boxId\") references \"Tool\" (\"id\") on delete cascade, constraint \"fk_KnowledgeBoxDocument_File\" foreign key (\"fileId\") references \"File\" (\"id\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "KnowledgeChunk",
+    "table": "KnowledgeChunk",
+    "sql": "CREATE TABLE \"KnowledgeChunk\" (\"id\" text primary key, \"boxId\" text not null, \"fileId\" text not null, \"seq\" integer not null, \"heading\" text, \"text\" text not null, constraint \"fk_KnowledgeChunk_Tool\" foreign key (\"boxId\") references \"Tool\" (\"id\") on delete cascade, constraint \"fk_KnowledgeChunk_File\" foreign key (\"fileId\") references \"File\" (\"id\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "KnowledgeProjection",
+    "table": "KnowledgeProjection",
+    "sql": "CREATE TABLE \"KnowledgeProjection\" (\"id\" text primary key, \"boxId\" text not null, \"fileId\" text not null, \"questionId\" text not null, \"answer\" text, \"createdAt\" timestamp not null, \"updatedAt\" timestamp not null, constraint \"fk_KnowledgeProjection_Tool\" foreign key (\"boxId\") references \"Tool\" (\"id\") on delete cascade, constraint \"fk_KnowledgeProjection_File\" foreign key (\"fileId\") references \"File\" (\"id\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "Message",
+    "table": "Message",
+    "sql": "CREATE TABLE \"Message\" (\"id\" text not null primary key, \"conversationId\" text not null, \"role\" text not null, \"content\" text not null, \"sentAt\" text not null, \"parent\" text, \"version\" integer, constraint \"fk_Message_Conversation\" foreign key (\"conversationId\") references \"Conversation\" (\"id\") on delete cascade, constraint \"fk_Message_parent_Message\" foreign key (\"parent\") references \"Message\" (\"id\"))"
+  },
+  {
+    "type": "table",
+    "name": "MessageAudit",
+    "table": "MessageAudit",
+    "sql": "CREATE TABLE \"MessageAudit\" (\"messageId\" text not null, \"conversationId\" text not null, \"userId\" text not null, \"assistantId\" text not null, \"type\" text not null, \"model\" text not null, \"tokens\" integer not null, \"errors\" text, \"sentAt\" timestamp not null, \"tokenDetails\" jsonb default null)"
+  },
+  {
+    "type": "table",
+    "name": "MessageFeedback",
+    "table": "MessageFeedback",
+    "sql": "CREATE TABLE \"MessageFeedback\" (\"messageId\" text not null, \"userId\" text not null, \"positive\" integer not null, \"comment\" text, \"createdAt\" timestamp not null, \"updatedAt\" timestamp not null, constraint \"pk_MessageFeedback\" primary key (\"messageId\", \"userId\"), constraint \"fk_MessageFeedback_Message\" foreign key (\"messageId\") references \"Message\" (\"id\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "Parameter",
+    "table": "Parameter",
+    "sql": "CREATE TABLE \"Parameter\" (\"id\" text not null primary key, \"name\" text not null, \"description\" text not null, \"defaultValue\" text, \"provisioned\" integer default 0 not null, constraint \"unique_Parameter_name\" unique (\"name\"))"
+  },
+  {
+    "type": "table",
+    "name": "PdfOcrResult",
+    "table": "PdfOcrResult",
+    "sql": "CREATE TABLE \"PdfOcrResult\" (\"fileBlobId\" text not null primary key references \"FileBlob\" (\"id\") on delete cascade, \"contentHash\" text not null, \"version\" text not null, \"encryption\" text, \"textPath\" text not null)"
+  },
+  {
+    "type": "table",
+    "name": "PermissionTarget",
+    "table": "PermissionTarget",
+    "sql": "CREATE TABLE \"PermissionTarget\" (\"id\" text primary key, \"sharing\" text not null)"
+  },
+  {
+    "type": "table",
+    "name": "PermissionTargetWorkspace",
+    "table": "PermissionTargetWorkspace",
+    "sql": "CREATE TABLE \"PermissionTargetWorkspace\" (\"permissionTargetId\" text not null, \"workspaceId\" text not null, constraint \"primary_PermissionTargetWorkspace\" primary key (\"permissionTargetId\", \"workspaceId\"), constraint \"fk_PermissionTargetWorkspace_Target\" foreign key (\"permissionTargetId\") references \"PermissionTarget\" (\"id\") on delete cascade, constraint \"fk_PermissionTargetWorkspace_Workspace\" foreign key (\"workspaceId\") references \"Workspace\" (\"id\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "Prompt",
+    "table": "Prompt",
+    "sql": "CREATE TABLE \"Prompt\" (\"id\" text not null primary key, \"name\" text not null, \"description\" text not null, \"content\" text not null, \"ownerId\" text not null, constraint \"fk_Prompt_User\" foreign key (\"ownerId\") references \"User\" (\"id\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "Property",
+    "table": "Property",
+    "sql": "CREATE TABLE \"Property\" (\"id\" text not null primary key, \"name\" text not null unique, \"value\" text not null)"
+  },
+  {
+    "type": "table",
+    "name": "Satellite",
+    "table": "Satellite",
+    "sql": "CREATE TABLE \"Satellite\" (\"id\" text primary key, \"name\" text not null, \"userId\" text not null, \"secret\" text, \"createdAt\" timestamp not null, \"updatedAt\" timestamp not null, constraint \"fk_Satellite_User\" foreign key (\"userId\") references \"User\" (\"id\") on delete cascade, constraint \"fk_Satellite_PermissionTarget\" foreign key (\"id\") references \"PermissionTarget\" (\"id\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "Session",
+    "table": "Session",
+    "sql": "CREATE TABLE \"Session\" (\"id\" text not null primary key, \"userId\" text not null, \"authMethod\" text default 'password' not null, \"idpConnectionId\" text references \"IdpConnection\" (\"id\"), \"lastSeenAt\" text, \"userAgent\" text, \"ipAddress\" text, \"createdAt\" text not null, \"expiresAt\" timestamp not null, constraint \"fk_Session_User\" foreign key (\"userId\") references \"User\" (\"id\") on delete cascade, constraint \"fk_Session_IdpConnection\" foreign key (\"idpConnectionId\") references \"IdpConnection\" (\"id\"))"
+  },
+  {
+    "type": "table",
+    "name": "Tool",
+    "table": "Tool",
+    "sql": "CREATE TABLE \"Tool\" (\"id\" text not null primary key, \"type\" text not null, \"name\" text not null, \"description\" text default '' not null, \"imageId\" text, \"tags\" json default '[]' not null, \"promptFragment\" text default '' not null, \"configuration\" text not null, \"provisioned\" integer default 0 not null, \"capability\" integer default 0 not null, \"createdAt\" text not null, \"updatedAt\" text not null, constraint \"fk_Tool_PermissionTarget\" foreign key (\"id\") references \"PermissionTarget\" (\"id\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "ToolFile",
+    "table": "ToolFile",
+    "sql": "CREATE TABLE \"ToolFile\" (\"toolId\" text not null, \"fileId\" text not null, \"externalId\" text, \"status\" text not null, constraint \"fk_ToolFile_Tool\" foreign key (\"toolId\") references \"Tool\" (\"id\") on delete cascade, constraint \"fk_ToolFile_File\" foreign key (\"fileId\") references \"File\" (\"id\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "ToolSecret",
+    "table": "ToolSecret",
+    "sql": "CREATE TABLE \"ToolSecret\" (\"id\" text not null primary key, \"toolId\" text not null, \"key\" text not null, \"value\" text not null, \"createdAt\" text not null, \"updatedAt\" text not null, constraint \"unique_ToolSecret_toolId_key\" unique (\"toolId\", \"key\"), constraint \"fk_ToolSecret_Tool\" foreign key (\"toolId\") references \"Tool\" (\"id\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "User",
+    "table": "User",
+    "sql": "CREATE TABLE \"User\" (\"id\" text not null primary key, \"name\" text not null unique, \"email\" text not null unique, \"password\" text, \"createdAt\" text not null, \"updatedAt\" text not null, \"imageId\" text references \"Image\" (\"id\") on delete set null, \"role\" text default 'MEMBER' not null, \"provisioned\" integer default 0 not null, \"preferences\" json default '{}' not null, \"ssoUser\" integer default 0 not null, \"enabled\" integer default 1 not null)"
+  },
+  {
+    "type": "table",
+    "name": "UserParameterValue",
+    "table": "UserParameterValue",
+    "sql": "CREATE TABLE \"UserParameterValue\" (\"id\" text not null primary key, \"userId\" text not null, \"parameterId\" text not null, \"value\" text not null, constraint \"unique_UserParameterValue_userId_parameterId\" unique (\"userId\", \"parameterId\"), constraint \"fk_UserParameterValue_User\" foreign key (\"userId\") references \"User\" (\"id\") on delete cascade, constraint \"fk_UserParameterValue_Parameter\" foreign key (\"parameterId\") references \"Parameter\" (\"id\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "UserSecret",
+    "table": "UserSecret",
+    "sql": "CREATE TABLE \"UserSecret\" (\"id\" text not null primary key, \"userId\" text not null, \"context\" text not null, \"type\" text not null, \"label\" text not null, \"value\" text not null, \"createdAt\" text not null, \"updatedAt\" text not null, constraint \"unique_UserSecret_userId_context_type\" unique (\"userId\", \"context\", \"type\"), constraint \"fk_UserSecret_User\" foreign key (\"userId\") references \"User\" (\"id\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "UserTokenWindow",
+    "table": "UserTokenWindow",
+    "sql": "CREATE TABLE \"UserTokenWindow\" (\"userId\" text primary key, \"tokenWindowStart\" timestamp not null, \"tokenWindowAccumulated\" integer default 0 not null, constraint \"fk_UserTokenWindow_User\" foreign key (\"userId\") references \"User\" (\"id\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "Workspace",
+    "table": "Workspace",
+    "sql": "CREATE TABLE \"Workspace\" (\"id\" text not null primary key, \"name\" text not null, \"slug\" text not null unique, \"domain\" text, \"createdAt\" text not null, \"updatedAt\" text not null)"
+  },
+  {
+    "type": "table",
+    "name": "WorkspaceMember",
+    "table": "WorkspaceMember",
+    "sql": "CREATE TABLE \"WorkspaceMember\" (\"id\" text not null primary key, \"workspaceId\" text not null, \"userId\" text not null, \"createdAt\" text not null, \"updatedAt\" text not null, \"role\" text not null, constraint \"fk_WorkspaceMember_Workspace\" foreign key (\"workspaceId\") references \"Workspace\" (\"id\") on delete cascade, constraint \"fk_WorkspaceMember_User\" foreign key (\"userId\") references \"User\" (\"id\") on delete cascade)"
+  },
+  {
+    "type": "table",
+    "name": "kysely_migration",
+    "table": "kysely_migration",
+    "sql": "CREATE TABLE \"kysely_migration\" (\"name\" varchar(255) not null primary key, \"timestamp\" varchar(255) not null)"
+  },
+  {
+    "type": "table",
+    "name": "kysely_migration_lock",
+    "table": "kysely_migration_lock",
+    "sql": "CREATE TABLE \"kysely_migration_lock\" (\"id\" varchar(255) not null primary key, \"is_locked\" integer default 0 not null)"
+  }
+]

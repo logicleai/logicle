@@ -1,30 +1,28 @@
-import { mkdtempSync, rmSync } from 'node:fs'
-import path from 'node:path'
 import { expect, it } from 'vitest'
-import { describeSchema, queryDatabase } from './harness/database'
-import { temporaryRoot } from './harness/paths'
-import { startBackend } from './harness/server'
+import { createStorage, startBackend } from './harness/server'
 import { signIn, useWorld } from './harness/world'
 
 const world = useWorld()
 
-it('creates this schema', () => {
-  const schema = describeSchema(world.backend.sqlitePath)
-  expect(world.normalizer.value(schema)).toMatchSnapshot()
+// The only golden file per dialect: everything else must not depend on the database.
+it('creates this schema', async () => {
+  const { database } = world.backend
+  const schema = world.normalizer.value(await database.describeSchema())
+  await expect(`${JSON.stringify(schema, null, 2)}\n`).toMatchFileSnapshot(
+    `__snapshots__/schema.${database.dialect}.json`
+  )
 })
 
-it('records these migrations', () => {
-  const rows = queryDatabase(
-    world.backend.sqlitePath,
-    'select name from kysely_migration order by name'
-  )
-  expect(rows.map(({ name }) => name)).toMatchSnapshot()
+it('records these migrations', async () => {
+  const rows = await world.backend.database.query('select name from kysely_migration')
+  // Sorted here, because databases collate punctuation differently.
+  expect(rows.map(({ name }) => name).sort()).toMatchSnapshot()
 })
 
 it('starts again on an existing database', async () => {
-  const dataDir = mkdtempSync(path.join(temporaryRoot, 'logicle-contract-restart-'))
+  const storage = await createStorage()
   try {
-    const first = await startBackend({}, { dataDir })
+    const first = await startBackend({}, storage)
     const joined = await fetch(`${first.origin}/api/auth/join`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -36,11 +34,11 @@ it('starts again on an existing database', async () => {
     })
     expect(joined.status).toBe(201)
     await first.stop()
-    const second = await startBackend({}, { dataDir })
+    const second = await startBackend({}, storage)
     const admin = await signIn(second.origin, 'admin@example.com')
     expect((await admin.get('/api/me/profile')).json().role).toBe('ADMIN')
     await second.stop()
   } finally {
-    rmSync(dataDir, { recursive: true, force: true })
+    await storage.dispose()
   }
 })
