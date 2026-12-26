@@ -1,0 +1,858 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`what is compressed > long answers 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    
+Context compression may replace older attachments, tool outputs, or long messages with a short summary that includes an id. It changes historical context only: preserve the current user request exactly, including quantities, names, negations, and requested actions; do not silently improve, reinterpret, or omit its details. For translation or drafting requests, provide the faithful requested version first; put any safety or style advice in a separate note instead of changing the requested wording. If a user's request could depend on exact omitted content that is not already present in visible context, you MUST retrieve it before answering. First call this context-retrieve tool's search(query, id) with focused terms from the request; it returns small relevant excerpts from that message or file. Use get_file(id) or get_message(id) only if those excerpts are insufficient. Never guess, and never merely say that an omitted value is unavailable without making the retrieval call. When no id is known, search(query) searches the conversation. If the current user message only sets a response format, language, or style preference (for example, asking for only a table of differences), acknowledge that preference and do not retrieve or answer an earlier request.
+",
+    "role": "system",
+  },
+  {
+    "content": [
+      {
+        "text": "Tell me everything about lamps",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "The lamp of shelf 0 costs 0 euro. The lamp of shelf 1 costs 7 euro. The lamp of shelf 2 costs 14 euro. The lamp of shelf 3 costs 21 euro. The lamp of shelf 4 costs 28 euro. The lamp of shelf 5 costs 35 euro. The lamp of shelf 6 costs 42 euro. The lamp of shelf 7 costs 49 euro. The lamp of shelf 8 costs 56 euro. The lamp of shelf 9 costs 63 euro.
+
+The lamp of shelf 10 costs 70 euro. The lamp of shelf 11 costs 77 euro. The lamp of shelf 12 costs 84 euro. The lamp of shelf 13 costs 91 euro. The lam…[truncated; 3310 chars omitted — retrieve the original before using omitted details]",
+        "type": "output_text",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "content": [
+      {
+        "text": "[EXACT CONTENT OMITTED] Full original message id: <id:1>. If the exact answer is already present in other visible context, or an [AUTOMATICALLY RETRIEVED] excerpt below answers the request, no tool call is needed. Otherwise, if the request could depend on omitted content, you MUST call the search function of the context-retrieve tool with { "id": "<id:1>", "query": "<terms from the request>" } before answering. Use get_message only if the targeted excerpts are insufficient. Never guess or merely report that an omitted value is unavailable.",
+        "type": "output_text",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "content": [
+      {
+        "text": "And now?",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`what is compressed > long requests with the aggressive preset: 1 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    
+Context compression may replace older attachments, tool outputs, or long messages with a short summary that includes an id. It changes historical context only: preserve the current user request exactly, including quantities, names, negations, and requested actions; do not silently improve, reinterpret, or omit its details. For translation or drafting requests, provide the faithful requested version first; put any safety or style advice in a separate note instead of changing the requested wording. If a user's request could depend on exact omitted content that is not already present in visible context, you MUST retrieve it before answering. First call this context-retrieve tool's search(query, id) with focused terms from the request; it returns small relevant excerpts from that message or file. Use get_file(id) or get_message(id) only if those excerpts are insufficient. Never guess, and never merely say that an omitted value is unavailable without making the retrieval call. When no id is known, search(query) searches the conversation. If the current user message only sets a response format, language, or style preference (for example, asking for only a table of differences), acknowledge that preference and do not retrieve or answer an earlier request.
+",
+    "role": "system",
+  },
+  {
+    "content": [
+      {
+        "text": "The table of shelf 0 costs 0 euro. The table of shelf 1 costs 7 euro. The table of shelf 2 costs 14 euro. The table of shelf 3 costs 21 euro. The table of shelf 4 costs 28 euro. The table of shelf 5 costs 35 euro. The table of shelf 6 costs 42 euro. The table of shelf 7 costs 49 euro. The table of shelf 8 costs 56 euro. The table of shelf 9 costs 63 euro.
+
+The table of shelf 10 costs 70 euro. The table of shelf 11 costs 77 euro. The table of shelf 12 costs 84 euro. The table of shelf 13 costs 91…[truncated; 3400 chars omitted — retrieve the original before using omitted details]
+
+[EXACT CONTENT OMITTED] Full original message id: <id:1>. If the exact answer is already present in other visible context, or an [AUTOMATICALLY RETRIEVED] excerpt below answers the request, no tool call is needed. Otherwise, if the request could depend on omitted content, you MUST call the search function of the context-retrieve tool with { "id": "<id:1>", "query": "<terms from the request>" } before answering. Use get_message only if the targeted excerpts are insufficient. Never guess or merely report that an omitted value is unavailable.",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Done",
+        "type": "output_text",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "content": [
+      {
+        "text": "And now?",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`what is compressed > long requests with the conservative preset: 0 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+    "role": "system",
+  },
+  {
+    "content": [
+      {
+        "text": "The table of shelf 0 costs 0 euro. The table of shelf 1 costs 7 euro. The table of shelf 2 costs 14 euro. The table of shelf 3 costs 21 euro. The table of shelf 4 costs 28 euro. The table of shelf 5 costs 35 euro. The table of shelf 6 costs 42 euro. The table of shelf 7 costs 49 euro. The table of shelf 8 costs 56 euro. The table of shelf 9 costs 63 euro.
+
+The table of shelf 10 costs 70 euro. The table of shelf 11 costs 77 euro. The table of shelf 12 costs 84 euro. The table of shelf 13 costs 91 euro. The table of shelf 14 costs 98 euro. The table of shelf 15 costs 105 euro. The table of shelf 16 costs 112 euro. The table of shelf 17 costs 119 euro. The table of shelf 18 costs 126 euro. The table of shelf 19 costs 133 euro.
+
+The table of shelf 20 costs 140 euro. The table of shelf 21 costs 147 euro. The table of shelf 22 costs 154 euro. The table of shelf 23 costs 161 euro. The table of shelf 24 costs 168 euro. The table of shelf 25 costs 175 euro. The table of shelf 26 costs 182 euro. The table of shelf 27 costs 189 euro. The table of shelf 28 costs 196 euro. The table of shelf 29 costs 203 euro.
+
+The table of shelf 30 costs 210 euro. The table of shelf 31 costs 217 euro. The table of shelf 32 costs 224 euro. The table of shelf 33 costs 231 euro. The table of shelf 34 costs 238 euro. The table of shelf 35 costs 245 euro. The table of shelf 36 costs 252 euro. The table of shelf 37 costs 259 euro. The table of shelf 38 costs 266 euro. The table of shelf 39 costs 273 euro.
+
+The table of shelf 40 costs 280 euro. The table of shelf 41 costs 287 euro. The table of shelf 42 costs 294 euro. The table of shelf 43 costs 301 euro. The table of shelf 44 costs 308 euro. The table of shelf 45 costs 315 euro. The table of shelf 46 costs 322 euro. The table of shelf 47 costs 329 euro. The table of shelf 48 costs 336 euro. The table of shelf 49 costs 343 euro.
+
+The table of shelf 50 costs 350 euro. The table of shelf 51 costs 357 euro. The table of shelf 52 costs 364 euro. The table of shelf 53 costs 371 euro. The table of shelf 54 costs 378 euro. The table of shelf 55 costs 385 euro. The table of shelf 56 costs 392 euro. The table of shelf 57 costs 399 euro. The table of shelf 58 costs 406 euro. The table of shelf 59 costs 413 euro.
+
+The table of shelf 60 costs 420 euro. The table of shelf 61 costs 427 euro. The table of shelf 62 costs 434 euro. The table of shelf 63 costs 441 euro. The table of shelf 64 costs 448 euro. The table of shelf 65 costs 455 euro. The table of shelf 66 costs 462 euro. The table of shelf 67 costs 469 euro. The table of shelf 68 costs 476 euro. The table of shelf 69 costs 483 euro.
+
+The table of shelf 70 costs 490 euro. The table of shelf 71 costs 497 euro. The table of shelf 72 costs 504 euro. The table of shelf 73 costs 511 euro. The table of shelf 74 costs 518 euro. The table of shelf 75 costs 525 euro. The table of shelf 76 costs 532 euro. The table of shelf 77 costs 539 euro. The table of shelf 78 costs 546 euro. The table of shelf 79 costs 553 euro.
+
+The table of shelf 80 costs 560 euro. The table of shelf 81 costs 567 euro. The table of shelf 82 costs 574 euro. The table of shelf 83 costs 581 euro. The table of shelf 84 costs 588 euro. The table of shelf 85 costs 595 euro. The table of shelf 86 costs 602 euro. The table of shelf 87 costs 609 euro. The table of shelf 88 costs 616 euro. The table of shelf 89 costs 623 euro.",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Done",
+        "type": "output_text",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "content": [
+      {
+        "text": "And now?",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`what is compressed > long results and arguments of tools 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    
+Context compression may replace older attachments, tool outputs, or long messages with a short summary that includes an id. It changes historical context only: preserve the current user request exactly, including quantities, names, negations, and requested actions; do not silently improve, reinterpret, or omit its details. For translation or drafting requests, provide the faithful requested version first; put any safety or style advice in a separate note instead of changing the requested wording. If a user's request could depend on exact omitted content that is not already present in visible context, you MUST retrieve it before answering. First call this context-retrieve tool's search(query, id) with focused terms from the request; it returns small relevant excerpts from that message or file. Use get_file(id) or get_message(id) only if those excerpts are insufficient. Never guess, and never merely say that an omitted value is unavailable without making the retrieval call. When no id is known, search(query) searches the conversation. If the current user message only sets a response format, language, or style preference (for example, asking for only a table of differences), acknowledge that preference and do not retrieve or answer an earlier request.
+",
+    "role": "system",
+  },
+  {
+    "content": [
+      {
+        "text": "{"call":"WebSearch","args":{"query":"long query long query long query long query long query long query long query long query long query long query long query long query long query long query long query long query long query long query long query long query long query long query long query long query long query long query long query long query long query long query "}}",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "arguments": "{"query":"[redacted: content available via context-retrieve, see summarized result]"}",
+    "call_id": "call_1",
+    "name": "Search__WebSearch",
+    "type": "function_call",
+  },
+  {
+    "call_id": "call_1",
+    "output": "[Tool output summarized for context efficiency. Use an automatically retrieved excerpt when supplied; otherwise retrieval is mandatory whenever the request could depend on exact omitted values.]
+
+[EXACT CONTENT OMITTED] Full original message id: <id:1>. If the exact answer is already present in other visible context, or an [AUTOMATICALLY RETRIEVED] excerpt below answers the request, no tool call is needed. Otherwise, if the request could depend on omitted content, you MUST call the search function of the context-retrieve tool with { "id": "<id:1>", "query": "<terms from the request>" } before answering. Use get_message only if the targeted excerpts are insufficient. Never guess or merely report that an omitted value is unavailable.",
+    "type": "function_call_output",
+  },
+  {
+    "content": [
+      {
+        "text": "Done",
+        "type": "output_text",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "content": [
+      {
+        "text": "And now?",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`what is compressed > not the attachments of the current turn 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+    "role": "system",
+  },
+  {
+    "content": [
+      {
+        "text": "Read this",
+        "type": "input_text",
+      },
+      {
+        "text": "Attachment 1: now.txt (id <file now.txt>, text/plain, 3400 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "now.txt" with id <file now.txt>
+The chair of shelf 0 costs 0 euro. The chair of shelf 1 costs 7 euro. The chair of shelf 2 costs 14 euro. The chair of shelf 3 costs 21 euro. The chair of shelf 4 costs 28 euro. The chair of shelf 5 costs 35 euro. The chair of shelf 6 costs 42 euro. The chair of shelf 7 costs 49 euro. The chair of shelf 8 costs 56 euro. The chair of shelf 9 costs 63 euro.
+
+The chair of shelf 10 costs 70 euro. The chair of shelf 11 costs 77 euro. The chair of shelf 12 costs 84 euro. The chair of shelf 13 costs 91 euro. The chair of shelf 14 costs 98 euro. The chair of shelf 15 costs 105 euro. The chair of shelf 16 costs 112 euro. The chair of shelf 17 costs 119 euro. The chair of shelf 18 costs 126 euro. The chair of shelf 19 costs 133 euro.
+
+The chair of shelf 20 costs 140 euro. The chair of shelf 21 costs 147 euro. The chair of shelf 22 costs 154 euro. The chair of shelf 23 costs 161 euro. The chair of shelf 24 costs 168 euro. The chair of shelf 25 costs 175 euro. The chair of shelf 26 costs 182 euro. The chair of shelf 27 costs 189 euro. The chair of shelf 28 costs 196 euro. The chair of shelf 29 costs 203 euro.
+
+The chair of shelf 30 costs 210 euro. The chair of shelf 31 costs 217 euro. The chair of shelf 32 costs 224 euro. The chair of shelf 33 costs 231 euro. The chair of shelf 34 costs 238 euro. The chair of shelf 35 costs 245 euro. The chair of shelf 36 costs 252 euro. The chair of shelf 37 costs 259 euro. The chair of shelf 38 costs 266 euro. The chair of shelf 39 costs 273 euro.
+
+The chair of shelf 40 costs 280 euro. The chair of shelf 41 costs 287 euro. The chair of shelf 42 costs 294 euro. The chair of shelf 43 costs 301 euro. The chair of shelf 44 costs 308 euro. The chair of shelf 45 costs 315 euro. The chair of shelf 46 costs 322 euro. The chair of shelf 47 costs 329 euro. The chair of shelf 48 costs 336 euro. The chair of shelf 49 costs 343 euro.
+
+The chair of shelf 50 costs 350 euro. The chair of shelf 51 costs 357 euro. The chair of shelf 52 costs 364 euro. The chair of shelf 53 costs 371 euro. The chair of shelf 54 costs 378 euro. The chair of shelf 55 costs 385 euro. The chair of shelf 56 costs 392 euro. The chair of shelf 57 costs 399 euro. The chair of shelf 58 costs 406 euro. The chair of shelf 59 costs 413 euro.
+
+The chair of shelf 60 costs 420 euro. The chair of shelf 61 costs 427 euro. The chair of shelf 62 costs 434 euro. The chair of shelf 63 costs 441 euro. The chair of shelf 64 costs 448 euro. The chair of shelf 65 costs 455 euro. The chair of shelf 66 costs 462 euro. The chair of shelf 67 costs 469 euro. The chair of shelf 68 costs 476 euro. The chair of shelf 69 costs 483 euro.
+
+The chair of shelf 70 costs 490 euro. The chair of shelf 71 costs 497 euro. The chair of shelf 72 costs 504 euro. The chair of shelf 73 costs 511 euro. The chair of shelf 74 costs 518 euro. The chair of shelf 75 costs 525 euro. The chair of shelf 76 costs 532 euro. The chair of shelf 77 costs 539 euro. The chair of shelf 78 costs 546 euro. The chair of shelf 79 costs 553 euro.
+
+The chair of shelf 80 costs 560 euro. The chair of shelf 81 costs 567 euro. The chair of shelf 82 costs 574 euro. The chair of shelf 83 costs 581 euro. The chair of shelf 84 costs 588 euro. The chair of shelf 85 costs 595 euro. The chair of shelf 86 costs 602 euro. The chair of shelf 87 costs 609 euro. The chair of shelf 88 costs 616 euro. The chair of shelf 89 costs 623 euro.",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`what is compressed > not the recent turns the assistant wants to keep 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    
+Context compression may replace older attachments, tool outputs, or long messages with a short summary that includes an id. It changes historical context only: preserve the current user request exactly, including quantities, names, negations, and requested actions; do not silently improve, reinterpret, or omit its details. For translation or drafting requests, provide the faithful requested version first; put any safety or style advice in a separate note instead of changing the requested wording. If a user's request could depend on exact omitted content that is not already present in visible context, you MUST retrieve it before answering. First call this context-retrieve tool's search(query, id) with focused terms from the request; it returns small relevant excerpts from that message or file. Use get_file(id) or get_message(id) only if those excerpts are insufficient. Never guess, and never merely say that an omitted value is unavailable without making the retrieval call. When no id is known, search(query) searches the conversation. If the current user message only sets a response format, language, or style preference (for example, asking for only a table of differences), acknowledge that preference and do not retrieve or answer an earlier request.
+",
+    "role": "system",
+  },
+  {
+    "content": [
+      {
+        "text": "The table of shelf 0 costs 0 euro. The table of shelf 1 costs 7 euro. The table of shelf 2 costs 14 euro. The table of shelf 3 costs 21 euro. The table of shelf 4 costs 28 euro. The table of shelf 5 costs 35 euro. The table of shelf 6 costs 42 euro. The table of shelf 7 costs 49 euro. The table of shelf 8 costs 56 euro. The table of shelf 9 costs 63 euro.
+
+The table of shelf 10 costs 70 euro. The table of shelf 11 costs 77 euro. The table of shelf 12 costs 84 euro. The table of shelf 13 costs 91…[truncated; 3400 chars omitted — retrieve the original before using omitted details]
+
+[EXACT CONTENT OMITTED] Full original message id: <id:1>. If the exact answer is already present in other visible context, or an [AUTOMATICALLY RETRIEVED] excerpt below answers the request, no tool call is needed. Otherwise, if the request could depend on omitted content, you MUST call the search function of the context-retrieve tool with { "id": "<id:1>", "query": "<terms from the request>" } before answering. Use get_message only if the targeted excerpts are insufficient. Never guess or merely report that an omitted value is unavailable.",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Done",
+        "type": "output_text",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "content": [
+      {
+        "text": "The sofa of shelf 0 costs 0 euro. The sofa of shelf 1 costs 7 euro. The sofa of shelf 2 costs 14 euro. The sofa of shelf 3 costs 21 euro. The sofa of shelf 4 costs 28 euro. The sofa of shelf 5 costs 35 euro. The sofa of shelf 6 costs 42 euro. The sofa of shelf 7 costs 49 euro. The sofa of shelf 8 costs 56 euro. The sofa of shelf 9 costs 63 euro.
+
+The sofa of shelf 10 costs 70 euro. The sofa of shelf 11 costs 77 euro. The sofa of shelf 12 costs 84 euro. The sofa of shelf 13 costs 91 euro. The sofa of shelf 14 costs 98 euro. The sofa of shelf 15 costs 105 euro. The sofa of shelf 16 costs 112 euro. The sofa of shelf 17 costs 119 euro. The sofa of shelf 18 costs 126 euro. The sofa of shelf 19 costs 133 euro.
+
+The sofa of shelf 20 costs 140 euro. The sofa of shelf 21 costs 147 euro. The sofa of shelf 22 costs 154 euro. The sofa of shelf 23 costs 161 euro. The sofa of shelf 24 costs 168 euro. The sofa of shelf 25 costs 175 euro. The sofa of shelf 26 costs 182 euro. The sofa of shelf 27 costs 189 euro. The sofa of shelf 28 costs 196 euro. The sofa of shelf 29 costs 203 euro.
+
+The sofa of shelf 30 costs 210 euro. The sofa of shelf 31 costs 217 euro. The sofa of shelf 32 costs 224 euro. The sofa of shelf 33 costs 231 euro. The sofa of shelf 34 costs 238 euro. The sofa of shelf 35 costs 245 euro. The sofa of shelf 36 costs 252 euro. The sofa of shelf 37 costs 259 euro. The sofa of shelf 38 costs 266 euro. The sofa of shelf 39 costs 273 euro.
+
+The sofa of shelf 40 costs 280 euro. The sofa of shelf 41 costs 287 euro. The sofa of shelf 42 costs 294 euro. The sofa of shelf 43 costs 301 euro. The sofa of shelf 44 costs 308 euro. The sofa of shelf 45 costs 315 euro. The sofa of shelf 46 costs 322 euro. The sofa of shelf 47 costs 329 euro. The sofa of shelf 48 costs 336 euro. The sofa of shelf 49 costs 343 euro.
+
+The sofa of shelf 50 costs 350 euro. The sofa of shelf 51 costs 357 euro. The sofa of shelf 52 costs 364 euro. The sofa of shelf 53 costs 371 euro. The sofa of shelf 54 costs 378 euro. The sofa of shelf 55 costs 385 euro. The sofa of shelf 56 costs 392 euro. The sofa of shelf 57 costs 399 euro. The sofa of shelf 58 costs 406 euro. The sofa of shelf 59 costs 413 euro.
+
+The sofa of shelf 60 costs 420 euro. The sofa of shelf 61 costs 427 euro. The sofa of shelf 62 costs 434 euro. The sofa of shelf 63 costs 441 euro. The sofa of shelf 64 costs 448 euro. The sofa of shelf 65 costs 455 euro. The sofa of shelf 66 costs 462 euro. The sofa of shelf 67 costs 469 euro. The sofa of shelf 68 costs 476 euro. The sofa of shelf 69 costs 483 euro.
+
+The sofa of shelf 70 costs 490 euro. The sofa of shelf 71 costs 497 euro. The sofa of shelf 72 costs 504 euro. The sofa of shelf 73 costs 511 euro. The sofa of shelf 74 costs 518 euro. The sofa of shelf 75 costs 525 euro. The sofa of shelf 76 costs 532 euro. The sofa of shelf 77 costs 539 euro. The sofa of shelf 78 costs 546 euro. The sofa of shelf 79 costs 553 euro.
+
+The sofa of shelf 80 costs 560 euro. The sofa of shelf 81 costs 567 euro. The sofa of shelf 82 costs 574 euro. The sofa of shelf 83 costs 581 euro. The sofa of shelf 84 costs 588 euro. The sofa of shelf 85 costs 595 euro. The sofa of shelf 86 costs 602 euro. The sofa of shelf 87 costs 609 euro. The sofa of shelf 88 costs 616 euro. The sofa of shelf 89 costs 623 euro.",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Done",
+        "type": "output_text",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "content": [
+      {
+        "text": "And now?",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`what is compressed > nothing when it would save too little 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+    "role": "system",
+  },
+  {
+    "content": [
+      {
+        "text": "The table of shelf 0 costs 0 euro. The table of shelf 1 costs 7 euro. The table of shelf 2 costs 14 euro. The table of shelf 3 costs 21 euro. The table of shelf 4 costs 28 euro. The table of shelf 5 costs 35 euro. The table of shelf 6 costs 42 euro. The table of shelf 7 costs 49 euro. The table of shelf 8 costs 56 euro. The table of shelf 9 costs 63 euro.
+
+The table of shelf 10 costs 70 euro. The table of shelf 11 costs 77 euro. The table of shelf 12 costs 84 euro. The table of shelf 13 costs 91 euro. The table of shelf 14 costs 98 euro. The table of shelf 15 costs 105 euro. The table of shelf 16 costs 112 euro. The table of shelf 17 costs 119 euro. The table of shelf 18 costs 126 euro. The table of shelf 19 costs 133 euro.
+
+The table of shelf 20 costs 140 euro. The table of shelf 21 costs 147 euro. The table of shelf 22 costs 154 euro. The table of shelf 23 costs 161 euro. The table of shelf 24 costs 168 euro. The table of shelf 25 costs 175 euro. The table of shelf 26 costs 182 euro. The table of shelf 27 costs 189 euro. The table of shelf 28 costs 196 euro. The table of shelf 29 costs 203 euro.
+
+The table of shelf 30 costs 210 euro. The table of shelf 31 costs 217 euro. The table of shelf 32 costs 224 euro. The table of shelf 33 costs 231 euro. The table of shelf 34 costs 238 euro. The table of shelf 35 costs 245 euro. The table of shelf 36 costs 252 euro. The table of shelf 37 costs 259 euro. The table of shelf 38 costs 266 euro. The table of shelf 39 costs 273 euro.",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Done",
+        "type": "output_text",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "content": [
+      {
+        "text": "And now?",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`what is compressed > nothing when the user asks for another format 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+    "role": "system",
+  },
+  {
+    "content": [
+      {
+        "text": "The table of shelf 0 costs 0 euro. The table of shelf 1 costs 7 euro. The table of shelf 2 costs 14 euro. The table of shelf 3 costs 21 euro. The table of shelf 4 costs 28 euro. The table of shelf 5 costs 35 euro. The table of shelf 6 costs 42 euro. The table of shelf 7 costs 49 euro. The table of shelf 8 costs 56 euro. The table of shelf 9 costs 63 euro.
+
+The table of shelf 10 costs 70 euro. The table of shelf 11 costs 77 euro. The table of shelf 12 costs 84 euro. The table of shelf 13 costs 91 euro. The table of shelf 14 costs 98 euro. The table of shelf 15 costs 105 euro. The table of shelf 16 costs 112 euro. The table of shelf 17 costs 119 euro. The table of shelf 18 costs 126 euro. The table of shelf 19 costs 133 euro.
+
+The table of shelf 20 costs 140 euro. The table of shelf 21 costs 147 euro. The table of shelf 22 costs 154 euro. The table of shelf 23 costs 161 euro. The table of shelf 24 costs 168 euro. The table of shelf 25 costs 175 euro. The table of shelf 26 costs 182 euro. The table of shelf 27 costs 189 euro. The table of shelf 28 costs 196 euro. The table of shelf 29 costs 203 euro.
+
+The table of shelf 30 costs 210 euro. The table of shelf 31 costs 217 euro. The table of shelf 32 costs 224 euro. The table of shelf 33 costs 231 euro. The table of shelf 34 costs 238 euro. The table of shelf 35 costs 245 euro. The table of shelf 36 costs 252 euro. The table of shelf 37 costs 259 euro. The table of shelf 38 costs 266 euro. The table of shelf 39 costs 273 euro.
+
+The table of shelf 40 costs 280 euro. The table of shelf 41 costs 287 euro. The table of shelf 42 costs 294 euro. The table of shelf 43 costs 301 euro. The table of shelf 44 costs 308 euro. The table of shelf 45 costs 315 euro. The table of shelf 46 costs 322 euro. The table of shelf 47 costs 329 euro. The table of shelf 48 costs 336 euro. The table of shelf 49 costs 343 euro.
+
+The table of shelf 50 costs 350 euro. The table of shelf 51 costs 357 euro. The table of shelf 52 costs 364 euro. The table of shelf 53 costs 371 euro. The table of shelf 54 costs 378 euro. The table of shelf 55 costs 385 euro. The table of shelf 56 costs 392 euro. The table of shelf 57 costs 399 euro. The table of shelf 58 costs 406 euro. The table of shelf 59 costs 413 euro.
+
+The table of shelf 60 costs 420 euro. The table of shelf 61 costs 427 euro. The table of shelf 62 costs 434 euro. The table of shelf 63 costs 441 euro. The table of shelf 64 costs 448 euro. The table of shelf 65 costs 455 euro. The table of shelf 66 costs 462 euro. The table of shelf 67 costs 469 euro. The table of shelf 68 costs 476 euro. The table of shelf 69 costs 483 euro.
+
+The table of shelf 70 costs 490 euro. The table of shelf 71 costs 497 euro. The table of shelf 72 costs 504 euro. The table of shelf 73 costs 511 euro. The table of shelf 74 costs 518 euro. The table of shelf 75 costs 525 euro. The table of shelf 76 costs 532 euro. The table of shelf 77 costs 539 euro. The table of shelf 78 costs 546 euro. The table of shelf 79 costs 553 euro.
+
+The table of shelf 80 costs 560 euro. The table of shelf 81 costs 567 euro. The table of shelf 82 costs 574 euro. The table of shelf 83 costs 581 euro. The table of shelf 84 costs 588 euro. The table of shelf 85 costs 595 euro. The table of shelf 86 costs 602 euro. The table of shelf 87 costs 609 euro. The table of shelf 88 costs 616 euro. The table of shelf 89 costs 623 euro.",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Done",
+        "type": "output_text",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "content": [
+      {
+        "text": "Riscrivi la risposta come tabella",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`what is compressed > nothing, unless the assistant asks for it 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+    "role": "system",
+  },
+  {
+    "content": [
+      {
+        "text": "Read this",
+        "type": "input_text",
+      },
+      {
+        "text": "Attachment 1: plain.txt (id <file plain.txt>, text/plain, 3400 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "plain.txt" with id <file plain.txt>
+The chair of shelf 0 costs 0 euro. The chair of shelf 1 costs 7 euro. The chair of shelf 2 costs 14 euro. The chair of shelf 3 costs 21 euro. The chair of shelf 4 costs 28 euro. The chair of shelf 5 costs 35 euro. The chair of shelf 6 costs 42 euro. The chair of shelf 7 costs 49 euro. The chair of shelf 8 costs 56 euro. The chair of shelf 9 costs 63 euro.
+
+The chair of shelf 10 costs 70 euro. The chair of shelf 11 costs 77 euro. The chair of shelf 12 costs 84 euro. The chair of shelf 13 costs 91 euro. The chair of shelf 14 costs 98 euro. The chair of shelf 15 costs 105 euro. The chair of shelf 16 costs 112 euro. The chair of shelf 17 costs 119 euro. The chair of shelf 18 costs 126 euro. The chair of shelf 19 costs 133 euro.
+
+The chair of shelf 20 costs 140 euro. The chair of shelf 21 costs 147 euro. The chair of shelf 22 costs 154 euro. The chair of shelf 23 costs 161 euro. The chair of shelf 24 costs 168 euro. The chair of shelf 25 costs 175 euro. The chair of shelf 26 costs 182 euro. The chair of shelf 27 costs 189 euro. The chair of shelf 28 costs 196 euro. The chair of shelf 29 costs 203 euro.
+
+The chair of shelf 30 costs 210 euro. The chair of shelf 31 costs 217 euro. The chair of shelf 32 costs 224 euro. The chair of shelf 33 costs 231 euro. The chair of shelf 34 costs 238 euro. The chair of shelf 35 costs 245 euro. The chair of shelf 36 costs 252 euro. The chair of shelf 37 costs 259 euro. The chair of shelf 38 costs 266 euro. The chair of shelf 39 costs 273 euro.
+
+The chair of shelf 40 costs 280 euro. The chair of shelf 41 costs 287 euro. The chair of shelf 42 costs 294 euro. The chair of shelf 43 costs 301 euro. The chair of shelf 44 costs 308 euro. The chair of shelf 45 costs 315 euro. The chair of shelf 46 costs 322 euro. The chair of shelf 47 costs 329 euro. The chair of shelf 48 costs 336 euro. The chair of shelf 49 costs 343 euro.
+
+The chair of shelf 50 costs 350 euro. The chair of shelf 51 costs 357 euro. The chair of shelf 52 costs 364 euro. The chair of shelf 53 costs 371 euro. The chair of shelf 54 costs 378 euro. The chair of shelf 55 costs 385 euro. The chair of shelf 56 costs 392 euro. The chair of shelf 57 costs 399 euro. The chair of shelf 58 costs 406 euro. The chair of shelf 59 costs 413 euro.
+
+The chair of shelf 60 costs 420 euro. The chair of shelf 61 costs 427 euro. The chair of shelf 62 costs 434 euro. The chair of shelf 63 costs 441 euro. The chair of shelf 64 costs 448 euro. The chair of shelf 65 costs 455 euro. The chair of shelf 66 costs 462 euro. The chair of shelf 67 costs 469 euro. The chair of shelf 68 costs 476 euro. The chair of shelf 69 costs 483 euro.
+
+The chair of shelf 70 costs 490 euro. The chair of shelf 71 costs 497 euro. The chair of shelf 72 costs 504 euro. The chair of shelf 73 costs 511 euro. The chair of shelf 74 costs 518 euro. The chair of shelf 75 costs 525 euro. The chair of shelf 76 costs 532 euro. The chair of shelf 77 costs 539 euro. The chair of shelf 78 costs 546 euro. The chair of shelf 79 costs 553 euro.
+
+The chair of shelf 80 costs 560 euro. The chair of shelf 81 costs 567 euro. The chair of shelf 82 costs 574 euro. The chair of shelf 83 costs 581 euro. The chair of shelf 84 costs 588 euro. The chair of shelf 85 costs 595 euro. The chair of shelf 86 costs 602 euro. The chair of shelf 87 costs 609 euro. The chair of shelf 88 costs 616 euro. The chair of shelf 89 costs 623 euro.",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Done",
+        "type": "output_text",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "content": [
+      {
+        "text": "And now?",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`what is compressed > old attachments 1`] = `
+[
+  {
+    "body": {
+      "input": [
+        {
+          "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    
+Context compression may replace older attachments, tool outputs, or long messages with a short summary that includes an id. It changes historical context only: preserve the current user request exactly, including quantities, names, negations, and requested actions; do not silently improve, reinterpret, or omit its details. For translation or drafting requests, provide the faithful requested version first; put any safety or style advice in a separate note instead of changing the requested wording. If a user's request could depend on exact omitted content that is not already present in visible context, you MUST retrieve it before answering. First call this context-retrieve tool's search(query, id) with focused terms from the request; it returns small relevant excerpts from that message or file. Use get_file(id) or get_message(id) only if those excerpts are insufficient. Never guess, and never merely say that an omitted value is unavailable without making the retrieval call. When no id is known, search(query) searches the conversation. If the current user message only sets a response format, language, or style preference (for example, asking for only a table of differences), acknowledge that preference and do not retrieve or answer an earlier request.
+",
+          "role": "system",
+        },
+        {
+          "content": [
+            {
+              "text": "File available on demand: chairs.txt
+id: <file chairs.txt>
+type: text/plain
+summary: The chair of shelf 0 costs 0 euro. The chair of shelf 1 costs 7 euro. The chair of shelf 2 costs 14 euro. The chair of shelf 3 costs 21 euro. The chair of shelf 4 costs 28 euro. The chair of shelf 5 costs 35 euro. The chair of shelf 6 costs 42 euro. The chair of shelf 7 costs 49 euro. The chair of shelf 8 costs 56 euro. The chair of shelf 9 costs 63 euro. The chair of shelf 10 costs 70 euro. The chair of shelf 11 costs 77 euro. The chair of shelf 12 costs 84 euro. The chair of shelf 13 costs 91 …
+[EXACT CONTENT OMITTED] If the exact answer is already present in other visible context, or an [AUTOMATICALLY RETRIEVED] excerpt below answers the request, no tool call is needed. Otherwise, if the request could depend on omitted content, you MUST call the search function of the context-retrieve tool with { "id": "<file chairs.txt>", "query": "<terms from the request>" } before answering. Use get_file only if the targeted excerpts are insufficient. Never guess or merely report that an omitted value is unavailable.
+
+Read this
+
+[EXACT CONTENT OMITTED] Full original message id: <id:1>. If the exact answer is already present in other visible context, or an [AUTOMATICALLY RETRIEVED] excerpt below answers the request, no tool call is needed. Otherwise, if the request could depend on omitted content, you MUST call the search function of the context-retrieve tool with { "id": "<id:1>", "query": "<terms from the request>" } before answering. Use get_message only if the targeted excerpts are insufficient. Never guess or merely report that an omitted value is unavailable.",
+              "type": "input_text",
+            },
+          ],
+          "role": "user",
+        },
+        {
+          "content": [
+            {
+              "text": "Done",
+              "type": "output_text",
+            },
+          ],
+          "role": "assistant",
+        },
+        {
+          "content": [
+            {
+              "text": "And now?",
+              "type": "input_text",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "model": "gpt-4o",
+      "store": false,
+      "stream": true,
+      "temperature": 0.2,
+      "tool_choice": "auto",
+      "tools": [
+        {
+          "description": "Read file content on-demand by file id. Returns text directly, or a file attachment when the model can consume that media type.",
+          "name": "context-retrieve__get_file",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "description": "file id",
+                "type": "string",
+              },
+            },
+            "required": [
+              "id",
+            ],
+            "type": "object",
+          },
+          "type": "function",
+        },
+        {
+          "description": "Read a message's original, uncompressed content from this conversation by its message id. Use this when context compression has replaced a message with a summary and the exact original content is needed.",
+          "name": "context-retrieve__get_message",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "description": "message id",
+                "type": "string",
+              },
+            },
+            "required": [
+              "id",
+            ],
+            "type": "object",
+          },
+          "type": "function",
+        },
+        {
+          "description": "Search original, uncompressed context using focused terms from the user's request. When id is supplied, returns small relevant excerpts from that exact message or file; prefer this targeted form for a compression marker. Without id, searches the conversation and returns matching message ids. Use get_message or get_file only when the excerpts are insufficient.",
+          "name": "context-retrieve__search",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "description": "optional compressed message or file id to search within",
+                "type": "string",
+              },
+              "query": {
+                "description": "text to search for",
+                "type": "string",
+              },
+            },
+            "required": [
+              "query",
+            ],
+            "type": "object",
+          },
+          "type": "function",
+        },
+      ],
+      "user": "<alice>",
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer openai-key",
+      "content-type": "application/json",
+    },
+    "method": "POST",
+    "path": "/openai/v1/responses",
+  },
+]
+`;
+
+exports[`what is compressed > old attachments 2`] = `
+[
+  {
+    "compressionVersion": 8,
+    "content": {
+      "json": {
+        "attachments": [],
+        "content": "File available on demand: chairs.txt
+id: <file chairs.txt>
+type: text/plain
+summary: The chair of shelf 0 costs 0 euro. The chair of shelf 1 costs 7 euro. The chair of shelf 2 costs 14 euro. The chair of shelf 3 costs 21 euro. The chair of shelf 4 costs 28 euro. The chair of shelf 5 costs 35 euro. The chair of shelf 6 costs 42 euro. The chair of shelf 7 costs 49 euro. The chair of shelf 8 costs 56 euro. The chair of shelf 9 costs 63 euro. The chair of shelf 10 costs 70 euro. The chair of shelf 11 costs 77 euro. The chair of shelf 12 costs 84 euro. The chair of shelf 13 costs 91 …
+[EXACT CONTENT OMITTED] If the exact answer is already present in other visible context, or an [AUTOMATICALLY RETRIEVED] excerpt below answers the request, no tool call is needed. Otherwise, if the request could depend on omitted content, you MUST call the search function of the context-retrieve tool with { "id": "<file chairs.txt>", "query": "<terms from the request>" } before answering. Use get_file only if the targeted excerpts are insufficient. Never guess or merely report that an omitted value is unavailable.
+
+Read this
+
+[EXACT CONTENT OMITTED] Full original message id: <id:1>. If the exact answer is already present in other visible context, or an [AUTOMATICALLY RETRIEVED] excerpt below answers the request, no tool call is needed. Otherwise, if the request could depend on omitted content, you MUST call the search function of the context-retrieve tool with { "id": "<id:1>", "query": "<terms from the request>" } before answering. Use get_message only if the targeted excerpts are insufficient. Never guess or merely report that an omitted value is unavailable.",
+      },
+    },
+    "createdAt": "<date>",
+    "sourceMessageId": "<id:1>",
+    "updatedAt": "<date>",
+    "version": null,
+  },
+]
+`;
+
+exports[`what the model can still read > is told what an attachment without text answers to 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    
+Context compression may replace older attachments, tool outputs, or long messages with a short summary that includes an id. It changes historical context only: preserve the current user request exactly, including quantities, names, negations, and requested actions; do not silently improve, reinterpret, or omit its details. For translation or drafting requests, provide the faithful requested version first; put any safety or style advice in a separate note instead of changing the requested wording. If a user's request could depend on exact omitted content that is not already present in visible context, you MUST retrieve it before answering. First call this context-retrieve tool's search(query, id) with focused terms from the request; it returns small relevant excerpts from that message or file. Use get_file(id) or get_message(id) only if those excerpts are insufficient. Never guess, and never merely say that an omitted value is unavailable without making the retrieval call. When no id is known, search(query) searches the conversation. If the current user message only sets a response format, language, or style preference (for example, asking for only a table of differences), acknowledge that preference and do not retrieve or answer an earlier request.
+",
+    "role": "system",
+  },
+  {
+    "content": [
+      {
+        "text": "The table of shelf 0 costs 0 euro. The table of shelf 1 costs 7 euro. The table of shelf 2 costs 14 euro. The table of shelf 3 costs 21 euro. The table of shelf 4 costs 28 euro. The table of shelf 5 costs 35 euro. The table of shelf 6 costs 42 euro. The table of shelf 7 costs 49 euro. The table of shelf 8 costs 56 euro. The table of shelf 9 costs 63 euro.
+
+The table of shelf 10 costs 70 euro. The table of shelf 11 costs 77 euro. The table of shelf 12 costs 84 euro. The table of shelf 13 costs 91…[truncated; 3400 chars omitted — retrieve the original before using omitted details]
+
+[EXACT CONTENT OMITTED] Full original message id: <id:1>. If the exact answer is already present in other visible context, or an [AUTOMATICALLY RETRIEVED] excerpt below answers the request, no tool call is needed. Otherwise, if the request could depend on omitted content, you MUST call the search function of the context-retrieve tool with { "id": "<id:1>", "query": "<terms from the request>" } before answering. Use get_message only if the targeted excerpts are insufficient. Never guess or merely report that an omitted value is unavailable.",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Done",
+        "type": "output_text",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "content": [
+      {
+        "text": "Which form do you need?",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Done",
+        "type": "output_text",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "content": [
+      {
+        "text": "[CONVERSATION CONTINUATION] This attachment-only turn continues the user's nearest preceding request. Interpret the attached file in that context. If the file does not answer it, explain that specifically.
+
+Previous request:
+Which form do you need?",
+        "type": "input_text",
+      },
+      {
+        "text": "Attachment 1: form.txt (id <file form.txt>, text/plain, 7 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "form.txt" with id <file form.txt>
+Form 12",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`what the model can still read > receives the relevant passages when they are fetched in advance 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    
+Context compression may replace older content with summaries. It changes historical context only: preserve the current user request exactly, including quantities, names, negations, and requested actions; do not silently improve, reinterpret, or omit its details. For translation or drafting requests, provide the faithful requested version first; put any safety or style advice in a separate note instead of changing the requested wording. Excerpts marked [AUTOMATICALLY RETRIEVED FOR THE CURRENT REQUEST] have already been recovered from the original context: use them directly and do not call a retrieval tool again when they answer the request. If the answer is not already present in visible context and those excerpts are absent or insufficient, call this context-retrieve tool's search(query, id) with focused terms, then use get_file(id) or get_message(id) only if necessary. Never guess an omitted value. If the current user message only sets a response format, language, or style preference (for example, asking for only a table of differences), acknowledge that preference and do not retrieve or answer an earlier request.
+",
+    "role": "system",
+  },
+  {
+    "content": [
+      {
+        "text": "File available on demand: stools.txt
+id: <file stools.txt>
+type: text/plain
+summary: The stool of shelf 0 costs 0 euro. The stool of shelf 1 costs 7 euro. The stool of shelf 2 costs 14 euro. The stool of shelf 3 costs 21 euro. The stool of shelf 4 costs 28 euro. The stool of shelf 5 costs 35 euro. The stool of shelf 6 costs 42 euro. The stool of shelf 7 costs 49 euro. The stool of shelf 8 costs 56 euro. The stool of shelf 9 costs 63 euro. The stool of shelf 10 costs 70 euro. The stool of shelf 11 costs 77 euro. The stool of shelf 12 costs 84 euro. The stool of shelf 13 costs 91 …
+[EXACT CONTENT OMITTED] If the exact answer is already present in other visible context, or an [AUTOMATICALLY RETRIEVED] excerpt below answers the request, no tool call is needed. Otherwise, if the request could depend on omitted content, you MUST call the search function of the context-retrieve tool with { "id": "<file stools.txt>", "query": "<terms from the request>" } before answering. Use get_file only if the targeted excerpts are insufficient. Never guess or merely report that an omitted value is unavailable.
+
+Read this
+
+[EXACT CONTENT OMITTED] Full original message id: <id:1>. If the exact answer is already present in other visible context, or an [AUTOMATICALLY RETRIEVED] excerpt below answers the request, no tool call is needed. Otherwise, if the request could depend on omitted content, you MUST call the search function of the context-retrieve tool with { "id": "<id:1>", "query": "<terms from the request>" } before answering. Use get_message only if the targeted excerpts are insufficient. Never guess or merely report that an omitted value is unavailable.
+
+[AUTOMATICALLY RETRIEVED FOR THE CURRENT REQUEST — this satisfies the retrieval requirement when sufficient; do not call the tool again]
+File stools.txt (<file stools.txt>):
+The stool of shelf 10 costs 70 euro. The stool of shelf 11 costs 77 euro. The stool of shelf 12 costs 84 euro. The stool of shelf 13 costs 91 euro. The stool of shelf 14 costs 98 euro. The stool of shelf 15 costs 105 euro. The stool of shelf 16 costs 112 euro. The stool of shelf 17 costs 119 euro. The stool of shelf 18 costs 126 euro. The stool of shelf 19 costs 133 euro.
+
+---
+
+File stools.txt (<file stools.txt>):
+The stool of shelf 70 costs 490 euro. The stool of shelf 71 costs 497 euro. The stool of shelf 72 costs 504 euro. The stool of shelf 73 costs 511 euro. The stool of shelf 74 costs 518 euro. The stool of shelf 75 costs 525 euro. The stool of shelf 76 costs 532 euro. The stool of shelf 77 costs 539 euro. The stool of shelf 78 costs 546 euro. The stool of shelf 79 costs 553 euro.",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Done",
+        "type": "output_text",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "content": [
+      {
+        "text": "The table of shelf 0 costs 0 euro. The table of shelf 1 costs 7 euro. The table of shelf 2 costs 14 euro. The table of shelf 3 costs 21 euro. The table of shelf 4 costs 28 euro. The table of shelf 5 costs 35 euro. The table of shelf 6 costs 42 euro. The table of shelf 7 costs 49 euro. The table of shelf 8 costs 56 euro. The table of shelf 9 costs 63 euro.
+
+The table of shelf 10 costs 70 euro. The table of shelf 11 costs 77 euro. The table of shelf 12 costs 84 euro. The table of shelf 13 costs 91…[truncated; 3400 chars omitted — retrieve the original before using omitted details]
+
+[EXACT CONTENT OMITTED] Full original message id: <id:2>. If the exact answer is already present in other visible context, or an [AUTOMATICALLY RETRIEVED] excerpt below answers the request, no tool call is needed. Otherwise, if the request could depend on omitted content, you MUST call the search function of the context-retrieve tool with { "id": "<id:2>", "query": "<terms from the request>" } before answering. Use get_message only if the targeted excerpts are insufficient. Never guess or merely report that an omitted value is unavailable.
+
+[AUTOMATICALLY RETRIEVED FOR THE CURRENT REQUEST — this satisfies the retrieval requirement when sufficient; do not call the tool again]
+The table of shelf 10 costs 70 euro. The table of shelf 11 costs 77 euro. The table of shelf 12 costs 84 euro. The table of shelf 13 costs 91 euro. The table of shelf 14 costs 98 euro. The table of shelf 15 costs 105 euro. The table of shelf 16 costs 112 euro. The table of shelf 17 costs 119 euro. The table of shelf 18 costs 126 euro. The table of shelf 19 costs 133 euro.
+
+---
+
+The table of shelf 70 costs 490 euro. The table of shelf 71 costs 497 euro. The table of shelf 72 costs 504 euro. The table of shelf 73 costs 511 euro. The table of shelf 74 costs 518 euro. The table of shelf 75 costs 525 euro. The table of shelf 76 costs 532 euro. The table of shelf 77 costs 539 euro. The table of shelf 78 costs 546 euro. The table of shelf 79 costs 553 euro.",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Done",
+        "type": "output_text",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "content": [
+      {
+        "text": "How much is the stool of shelf 77?",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`what the model can still read > searches and reads the originals 1`] = `
+[
+  "id: <id:1> (role: user)
+The wardrobe of shelf 0 costs 0 euro. The wardrobe of shelf 1 costs 7 euro. The wardrobe of shelf 2 costs 14 euro. The wardrobe of shelf 3 costs 21 euro. The wardrobe of shelf 4 costs 28 euro. The wardrobe of shelf 5 costs 35 euro. The wardrobe of shelf 6 costs 42 euro. The wardrobe of shelf 7 costs 49 euro. The wardrobe of shelf 8 costs 56 euro. The wardrobe of shelf 9 costs 63 euro.",
+  "Relevant excerpts from message <id:1>:
+
+The wardrobe of shelf 0 costs 0 euro. The wardrobe of shelf 1 costs 7 euro. The wardrobe of shelf 2 costs 14 euro. The wardrobe of shelf 3 costs 21 euro. The wardrobe of shelf 4 costs 28 euro. The wardrobe of shelf 5 costs 35 euro. The wardrobe of shelf 6 costs 42 euro. The wardrobe of shelf 7 costs 49 euro. The wardrobe of shelf 8 costs 56 euro. The wardrobe of shelf 9 costs 63 euro.
+
+---
+
+The wardrobe of shelf 40 costs 280 euro. The wardrobe of shelf 41 costs 287 euro. The wardrobe of shelf 42 costs 294 euro. The wardrobe of shelf 43 costs 301 euro. The wardrobe of shelf 44 costs 308 euro. The wardrobe of shelf 45 costs 315 euro. The wardrobe of shelf 46 costs 322 euro. The wardrobe of shelf 47 costs 329 euro. The wardrobe of shelf 48 costs 336 euro. The wardrobe of shelf 49 costs 343 euro.",
+  "Relevant excerpts from file <file beds.txt>:
+
+The bed of shelf 0 costs 0 euro. The bed of shelf 1 costs 7 euro. The bed of shelf 2 costs 14 euro. The bed of shelf 3 costs 21 euro. The bed of shelf 4 costs 28 euro. The bed of shelf 5 costs 35 euro. The bed of shelf 6 costs 42 euro. The bed of shelf 7 costs 49 euro. The bed of shelf 8 costs 56 euro. The bed of shelf 9 costs 63 euro.
+
+---
+
+The bed of shelf 40 costs 280 euro. The bed of shelf 41 costs 287 euro. The bed of shelf 42 costs 294 euro. The bed of shelf 43 costs 301 euro. The bed of shelf 44 costs 308 euro. The bed of shelf 45 costs 315 euro. The bed of shelf 46 costs 322 euro. The bed of shelf 47 costs 329 euro. The bed of shelf 48 costs 336 euro. The bed of shelf 49 costs 343 euro.",
+  "No messages matched "elephant".",
+  "No relevant excerpts found in message <id:1>.",
+  "Message or file not found",
+  "Empty search query",
+  "The bed of shelf 0 costs 0 euro. The bed of shelf 1 costs 7 euro. The bed of shelf 2 costs 14 euro. The bed of shelf 3 costs 21 euro. The bed of shelf 4 costs 28 euro. The bed of shelf 5 costs 35 euro. The bed of shelf 6 costs 42 euro. The bed of shelf 7 costs 49 euro. The bed of shelf 8 costs 56 euro. The bed of shelf 9 costs 63 euro.
+
+The bed of shelf 10 costs 70 euro. The bed of shelf 11 costs 77 euro. The bed of shelf 12 costs 84 euro. The bed of shelf 13 costs 91 euro. The bed of shelf 14 costs 98 euro. The bed of shelf 15 costs 105 euro. The bed of shelf 16 costs 112 euro. The bed of shelf 17 costs 119 euro. The bed of shelf 18 costs 126 euro. The bed of shelf 19 costs 133 euro.
+
+The bed of shelf 20 costs 140 euro. The bed of shelf 21 costs 147 euro. The bed of shelf 22 costs 154 euro. The bed of shelf 23 costs 161 euro. The bed of shelf 24 costs 168 euro. The bed of shelf 25 costs 175 euro. The bed of shelf 26 costs 182 euro. The bed of shelf 27 costs 189 euro. The bed of shelf 28 costs 196 euro. The bed of shelf 29 costs 203 euro.
+
+The bed of shelf 30 costs 210 euro. The bed of shelf 31 costs 217 euro. The bed of shelf 32 costs 224 euro. The bed of shelf 33 costs 231 euro. The bed of shelf 34 costs 238 euro. The bed of shelf 35 costs 245 euro. The bed of shelf 36 costs 252 euro. The bed of shelf 37 costs 259 euro. The bed of shelf 38 costs 266 euro. The bed of shelf 39 costs 273 euro.
+
+The bed of shelf 40 costs 280 euro. The bed of shelf 41 costs 287 euro. The bed of shelf 42 costs 294 euro. The bed of shelf 43 costs 301 euro. The bed of shelf 44 costs 308 euro. The bed of shelf 45 costs 315 euro. The bed of shelf 46 costs 322 euro. The bed of shelf 47 costs 329 euro. The bed of shelf 48 costs 336 euro. The bed of shelf 49 costs 343 euro.
+
+The bed of shelf 50 costs 350 euro. The bed of shelf 51 costs 357 euro. The bed of shelf 52 costs 364 euro. The bed of shelf 53 costs 371 euro. The bed of shelf 54 costs 378 euro. The bed of shelf 55 costs 385 euro. The bed of shelf 56 costs 392 euro. The bed of shelf 57 costs 399 euro. The bed of shelf 58 costs 406 euro. The bed of shelf 59 costs 413 euro.
+
+The bed of shelf 60 costs 420 euro. The bed of shelf 61 costs 427 euro. The bed of shelf 62 costs 434 euro. The bed of shelf 63 costs 441 euro. The bed of shelf 64 costs 448 euro. The bed of shelf 65 costs 455 euro. The bed of shelf 66 costs 462 euro. The bed of shelf 67 costs 469 euro. The bed of shelf 68 costs 476 euro. The bed of shelf 69 costs 483 euro.
+
+The bed of shelf 70 costs 490 euro. The bed of shelf 71 costs 497 euro. The bed of shelf 72 costs 504 euro. The bed of shelf 73 costs 511 euro. The bed of shelf 74 costs 518 euro. The bed of shelf 75 costs 525 euro. The bed of shelf 76 costs 532 euro. The bed of shelf 77 costs 539 euro. The bed of shelf 78 costs 546 euro. The bed of shelf 79 costs 553 euro.
+
+The bed of shelf 80 costs 560 euro. The bed of shelf 81 costs 567 euro. The bed of shelf 82 costs 574 euro. The bed of shelf 83 costs 581 euro. The bed of shelf 84 costs 588 euro. The bed of shelf 85 costs 595 euro. The bed of shelf 86 costs 602 euro. The bed of shelf 87 costs 609 euro. The bed of shelf 88 costs 616 euro. The bed of shelf 89 costs 623 euro.",
+  "File not found",
+  "File not found",
+  "Done",
+  "Message not found",
+]
+`;

@@ -1,0 +1,1122 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`reads the same bytes as the type of each file says 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: table.txt (id <file table.txt>, text/plain, 31 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "table.txt" with id <file table.txt>
+"Name","Price"
+"Pump","$1,200"
+",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`reads the same bytes as the type of each file says 2`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: table.xls (id <file table.xls>, application/vnd.ms-excel, 31 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "table.xls" with id <file table.xls>
+Name,Price
+Pump,"$1,200"",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of documents > Excel with formulas, dates, merged cells, hidden and empty sheets 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: rich.xlsx (id <file rich.xlsx>, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, 8396 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "rich.xlsx" with id <file rich.xlsx>
+Name,Price,Date,Ok,Note
+Pump,12.5,3/4/26,TRUE,"a | b
+c"
+Città,-3,3/4/26,FALSE,
+,9.5,site,#DIV/0!,
+,,,,
+Merged,,,,
+,25.6%,,,
+
+hidden value",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of documents > PowerPoint 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: deck.pptx (id <file deck.pptx>, application/vnd.openxmlformats-officedocument.presentationml.presentation, 2479 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "deck.pptx" with id <file deck.pptx>
+http://schemas.openxmlformats.org/drawingml/2006/main
+http://schemas.openxmlformats.org/presentationml/2006/main
+Hello è
+http://schemas.openxmlformats.org/drawingml/2006/main
+http://schemas.openxmlformats.org/presentationml/2006/main
+World",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of documents > Word with headings, styles, lists, links and tables 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: rich.docx (id <file rich.docx>, application/vnd.openxmlformats-officedocument.wordprocessingml.document, 5258 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "rich.docx" with id <file rich.docx>
+Contratto è firmato
+
+Plain, bold and italic
+
+Special * characters_ # | & <b>
+
+Scope
+
+First
+
+Nested
+
+One
+
+Two
+
+terms
+
+Name
+
+Price
+
+Pump
+
+12 | 13
+
+Linebreak
+
+",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of documents > basic-text.pdf 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: basic-text.pdf (id <file basic-text.pdf>, application/pdf, 74656 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "basic-text.pdf" with id <file basic-text.pdf>
+Sample Document for PDF Testing
+Introduction
+This is a simple document created to test basic PDF functionality. It includes various text formatting
+options to ensure proper rendering in PDF readers.
+Text Formatting Examples
+1. Bold text is used for emphasis.
+2. Italic text can be used for titles or subtle emphasis.
+3. Strikethrough is used to show deleted text.
+Lists
+Here's an example of an unordered list:
+Item 1
+Item 2
+Item 3
+And here's an ordered list:
+1. First item
+2. Second item
+3. Third item
+Quote
+This is an example of a block quote. It can be used to highlight important information or
+citations.
+Table
+Header 1 Header 2 Header 3
+Row 1, Col 1 Row 1, Col 2 Row 1, Col 3
+Row 2, Col 1 Row 2, Col 2 Row 2, Col 3
+This document demonstrates various formatting options that should translate well to PDF format.
+This sample PDF file is provided by Sample-Files.com. Visit us for more sample files and resources.",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of documents > blob.bin 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: blob.bin (id <file blob.bin>, application/octet-stream, 6 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "The content of the file "blob.bin" with id <file blob.bin> could not be extracted. It is possible that some tools can return the content on demand",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of documents > broken.docx, which is not what it claims 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: broken.docx (id <file broken.docx>, application/vnd.openxmlformats-officedocument.wordprocessingml.document, 22 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "The content of the file "broken.docx" with id <file broken.docx> could not be extracted. It is possible that some tools can return the content on demand",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of documents > broken.pdf, which is not what it claims 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: broken.pdf (id <file broken.pdf>, application/pdf, 22 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "broken.pdf" with id <file broken.pdf>
+[OCR page 1]
+recognized page-1.png with stdout --dpi 300 --psm 3 -l ita+eng
+
+[OCR page 2]
+recognized page-2.png with stdout --dpi 300 --psm 3 -l ita+eng",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of documents > broken.pptx, which is not what it claims 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: broken.pptx (id <file broken.pptx>, application/vnd.openxmlformats-officedocument.presentationml.presentation, 22 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "The content of the file "broken.pptx" with id <file broken.pptx> could not be extracted. It is possible that some tools can return the content on demand",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of documents > broken.xlsx, which is not what it claims 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: broken.xlsx (id <file broken.xlsx>, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, 22 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "broken.xlsx" with id <file broken.xlsx>
+this is not a document",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of documents > code.xyz 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: code.xyz (id <file code.xyz>, application/x-unknown, 29 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "code.xyz" with id <file code.xyz>
+plain text of an unknown type",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of documents > data.json 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: data.json (id <file data.json>, application/json, 13 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "data.json" with id <file data.json>
+{"a": [1, 2]}",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of documents > empty.txt 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: empty.txt (id <file empty.txt>, text/plain, 0 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "The content of the file "empty.txt" with id <file empty.txt> could not be extracted. It is possible that some tools can return the content on demand",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of documents > file_example_XLS_10.xls 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: file_example_XLS_10.xls (id <file file_example_XLS_10.xls>, application/vnd.ms-excel, 8704 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "file_example_XLS_10.xls" with id <file file_example_XLS_10.xls>
+0,First Name,Last Name,Gender,Country,Age,Date,Id
+1,Dulce,Abril,Female,United States,32,15/10/2017,1562
+2,Mara,Hashimoto,Female,Great Britain,25,16/08/2016,1582
+3,Philip,Gent,Male,France,36,21/05/2015,2587
+4,Kathleen,Hanner,Female,United States,25,15/10/2017,3549
+5,Nereida,Magwood,Female,United States,58,16/08/2016,2468
+6,Gaston,Brumm,Male,United States,24,21/05/2015,2554
+7,Etta,Hurn,Female,Great Britain,56,15/10/2017,3598
+8,Earlean,Melgar,Female,United States,27,16/08/2016,2456
+9,Vincenza,Weiland,Female,United States,40,21/05/2015,6548
+,,,,,,,",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of documents > latin1.txt 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: latin1.txt (id <file latin1.txt>, text/plain, 5 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "latin1.txt" with id <file latin1.txt>
+citt�",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of documents > notes.md 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: notes.md (id <file notes.md>, text/markdown, 24 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "notes.md" with id <file notes.md>
+﻿# Title
+
+Perché no",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of documents > page.html 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: page.html (id <file page.html>, text/html, 34 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "page.html" with id <file page.html>
+<h1>Title</h1><script>x()</script>",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of documents > sample.csv 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: sample.csv (id <file sample.csv>, text/csv, 223 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "sample.csv" with id <file sample.csv>
+"Name","Role","Department","Salary"
+"Alex Johnson","Senior Developer","Engineering","$95,000"
+"Maria Gomez","Product Manager","Product","$88,000"
+"Samir Patel","UX Designer","Design","$76,500"
+"Average Salary","$86,500"",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of documents > sample.xlsx 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: sample.xlsx (id <file sample.xlsx>, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, 6521 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "sample.xlsx" with id <file sample.xlsx>
+Colonna 1,Colonna 2,Colonna 3
+Sole,Mela,Fiume
+Nuvola,Luna,Bosco
+Mare,Stella,Montagna",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of documents > sample_100kB.doc 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: sample_100kB.doc (id <file sample_100kB.doc>, application/msword, 100352 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "The content of the file "sample_100kB.doc" with id <file sample_100kB.doc> could not be extracted. It is possible that some tools can return the content on demand",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of documents > sample_100kB.docx 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: sample_100kB.docx (id <file sample_100kB.docx>, application/vnd.openxmlformats-officedocument.wordprocessingml.document, 111303 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "sample_100kB.docx" with id <file sample_100kB.docx>
+Lorem ipsum 
+
+
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc ac faucibus odio. 
+
+
+
+Vestibulum neque massa, scelerisque sit amet ligula eu, congue molestie mi. Praesent ut varius sem. Nullam at porttitor arcu, nec lacinia nisi. Ut ac dolor vitae odio interdum condimentum. Vivamus dapibus sodales ex, vitae malesuada ipsum cursus convallis. Maecenas sed egestas nulla, ac condimentum orci. Mauris diam felis, vulputate ac suscipit et, iaculis non est. Curabitur semper arcu ac ligula semper, nec luctus nisl blandit. Integer lacinia ante ac libero lobortis imperdiet. Nullam mollis convallis ipsum, ac accumsan nunc vehicula vitae. Nulla eget justo in felis tristique fringilla. Morbi sit amet tortor quis risus auctor condimentum. Morbi in ullamcorper elit. Nulla iaculis tellus sit amet mauris tempus fringilla.
+
+Maecenas mauris lectus, lobortis et purus mattis, blandit dictum tellus.
+
+Maecenas non lorem quis tellus placerat varius. 
+
+Nulla facilisi. 
+
+Aenean congue fringilla justo ut aliquam. 
+
+Mauris id ex erat. Nunc vulputate neque vitae justo facilisis, non condimentum ante sagittis. 
+
+Morbi viverra semper lorem nec molestie. 
+
+Maecenas tincidunt est efficitur ligula euismod, sit amet ornare est vulputate.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+In non mauris justo. Duis vehicula mi vel mi pretium, a viverra erat efficitur. Cras aliquam est ac eros varius, id iaculis dui auctor. Duis pretium neque ligula, et pulvinar mi placerat et. Nulla nec nunc sit amet nunc posuere vestibulum. Ut id neque eget tortor mattis tristique. Donec ante est, blandit sit amet tristique vel, lacinia pulvinar arcu. Pellentesque scelerisque fermentum erat, id posuere justo pulvinar ut. Cras id eros sed enim aliquam lobortis. Sed lobortis nisl ut eros efficitur tincidunt. Cras justo mi, porttitor quis mattis vel, ultricies ut purus. Ut facilisis et lacus eu cursus.
+
+In eleifend velit vitae libero sollicitudin euismod. Fusce vitae vestibulum velit. Pellentesque vulputate lectus quis pellentesque commodo. Aliquam erat volutpat. Vestibulum in egestas velit. Pellentesque fermentum nisl vitae fringilla venenatis. Etiam id mauris vitae orci maximus ultricies. 
+
+
+
+Cras fringilla ipsum magna, in fringilla dui commodo a.
+
+
+
+
+
+Lorem ipsum
+
+Lorem ipsum
+
+Lorem ipsum
+
+1
+
+In eleifend velit vitae libero sollicitudin euismod.
+
+Lorem
+
+
+
+2
+
+Cras fringilla ipsum magna, in fringilla dui commodo a.
+
+Ipsum
+
+
+
+3
+
+Aliquam erat volutpat. 
+
+Lorem
+
+
+
+4
+
+Fusce vitae vestibulum velit. 
+
+Lorem
+
+
+
+5
+
+Etiam vehicula luctus fermentum.
+
+Ipsum
+
+
+
+
+
+Etiam vehicula luctus fermentum. In vel metus congue, pulvinar lectus vel, fermentum dui. Maecenas ante orci, egestas ut aliquet sit amet, sagittis a magna. Aliquam ante quam, pellentesque ut dignissim quis, laoreet eget est. Aliquam erat volutpat. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Ut ullamcorper justo sapien, in cursus libero viverra eget. Vivamus auctor imperdiet urna, at pulvinar leo posuere laoreet. Suspendisse neque nisl, fringilla at iaculis scelerisque, ornare vel dolor. Ut et pulvinar nunc. Pellentesque fringilla mollis efficitur. Nullam venenatis commodo imperdiet. Morbi velit neque, semper quis lorem quis, efficitur dignissim ipsum. Ut ac lorem sed turpis imperdiet eleifend sit amet id sapien.
+
+
+
+
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
+
+
+
+Nunc ac faucibus odio. Vestibulum neque massa, scelerisque sit amet ligula eu, congue molestie mi. Praesent ut varius sem. Nullam at porttitor arcu, nec lacinia nisi. Ut ac dolor vitae odio interdum condimentum. Vivamus dapibus sodales ex, vitae malesuada ipsum cursus convallis. Maecenas sed egestas nulla, ac condimentum orci. Mauris diam felis, vulputate ac suscipit et, iaculis non est. Curabitur semper arcu ac ligula semper, nec luctus nisl blandit. Integer lacinia ante ac libero lobortis imperdiet. Nullam mollis convallis ipsum, ac accumsan nunc vehicula vitae. Nulla eget justo in felis tristique fringilla. Morbi sit amet tortor quis risus auctor condimentum. Morbi in ullamcorper elit. Nulla iaculis tellus sit amet mauris tempus fringilla.
+
+Maecenas mauris lectus, lobortis et purus mattis, blandit dictum tellus. 
+
+Maecenas non lorem quis tellus placerat varius. Nulla facilisi. Aenean congue fringilla justo ut aliquam. Mauris id ex erat. Nunc vulputate neque vitae justo facilisis, non condimentum ante sagittis. Morbi viverra semper lorem nec molestie. Maecenas tincidunt est efficitur ligula euismod, sit amet ornare est vulputate.
+
+In non mauris justo. Duis vehicula mi vel mi pretium, a viverra erat efficitur. Cras aliquam est ac eros varius, id iaculis dui auctor. Duis pretium neque ligula, et pulvinar mi placerat et. Nulla nec nunc sit amet nunc posuere vestibulum. Ut id neque eget tortor mattis tristique. Donec ante est, blandit sit amet tristique vel, lacinia pulvinar arcu. Pellentesque scelerisque fermentum erat, id posuere justo pulvinar ut. Cras id eros sed enim aliquam lobortis. Sed lobortis nisl ut eros efficitur tincidunt. Cras justo mi, porttitor quis mattis vel, ultricies ut purus. Ut facilisis et lacus eu cursus.
+
+In eleifend velit vitae libero sollicitudin euismod. 
+
+Fusce vitae vestibulum velit. Pellentesque vulputate lectus quis pellentesque commodo. Aliquam erat volutpat. Vestibulum in egestas velit. Pellentesque fermentum nisl vitae fringilla venenatis. Etiam id mauris vitae orci maximus ultricies. Cras fringilla ipsum magna, in fringilla dui commodo a.
+
+Etiam vehicula luctus fermentum. In vel metus congue, pulvinar lectus vel, fermentum dui. Maecenas ante orci, egestas ut aliquet sit amet, sagittis a magna. Aliquam ante quam, pellentesque ut dignissim quis, laoreet eget est. Aliquam erat volutpat. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Ut ullamcorper justo sapien, in cursus libero viverra eget. Vivamus auctor imperdiet urna, at pulvinar leo posuere laoreet. Suspendisse neque nisl, fringilla at iaculis scelerisque, ornare vel dolor. Ut et pulvinar nunc. Pellentesque fringilla mollis efficitur. Nullam venenatis commodo imperdiet. Morbi velit neque, semper quis lorem quis, efficitur dignissim ipsum. Ut ac lorem sed turpis imperdiet eleifend sit amet id sapien.
+
+
+
+
+
+",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of scans > is recognized in pictures 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: photo.tiff (id <file photo.tiff>, image/tiff, 8 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "photo.tiff" with id <file photo.tiff>
+recognized document with stdout --dpi 300 --psm 3 -l ita+eng",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of scans > is recognized in pictures 2`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: blank.tiff (id <file blank.tiff>, image/tiff, 5 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "The content of the file "blank.tiff" with id <file blank.tiff> could not be extracted. It is possible that some tools can return the content on demand",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`text of scans > is recognized page by page and remembered 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: scan.pdf (id <file scan.pdf>, application/pdf, 374 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "scan.pdf" with id <file scan.pdf>
+[OCR page 1]
+recognized page-1.png with stdout --dpi 300 --psm 3 -l ita+eng
+
+[OCR page 2]
+recognized page-2.png with stdout --dpi 300 --psm 3 -l ita+eng",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
