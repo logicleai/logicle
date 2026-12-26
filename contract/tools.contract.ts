@@ -246,6 +246,8 @@ describe('OpenAPI', () => {
     })
     expect(run.serviceRequests[0].body).toEqual({ name: 'Pen', tags: ['a', 'b'] })
     expect(run.reply.text).not.toContain('orders-secret')
+    expect(world.backend.logs().includes('Invoking post at')).toBe(true)
+    expect(world.backend.logs().includes('orders-secret')).toBe(false)
     expect(JSON.stringify(run.modelRequests.map(({ body }) => body))).not.toContain('orders-secret')
   })
 
