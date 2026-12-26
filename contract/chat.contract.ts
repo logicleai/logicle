@@ -8,7 +8,6 @@ import {
   uploadFile,
   userMessage,
 } from './harness/fixtures'
-import { changeDatabase } from './harness/database'
 import { expectReply, expectRows, useWorld } from './harness/world'
 
 const world = useWorld({ ENABLE_CHAT_FOLDERS: '1' })
@@ -27,16 +26,16 @@ describe('chat', () => {
     expectReply(world, reply, 200)
     expect(streamedText(reply.text)).toBe('Echo: Hello')
     expectReply(world, await world.alice.get(`/api/conversations/${id}/messages`), 200)
-    expectRows(
+    await expectRows(
       world,
-      `select id, conversationId, parent, role, content, version from Message
-       where conversationId = ? order by sentAt, parent is not null`,
+      `select id, "conversationId", parent, role, content, version from "Message"
+       where "conversationId" = ? order by "sentAt", parent is not null`,
       id
     )
-    expectRows(
+    await expectRows(
       world,
-      `select type, userId, assistantId, conversationId, tokens, model, errors from MessageAudit
-       where conversationId = ? order by type desc, sentAt`,
+      `select type, "userId", "assistantId", "conversationId", tokens, model, errors from "MessageAudit"
+       where "conversationId" = ? order by type desc, "sentAt"`,
       id
     )
   })
@@ -281,8 +280,7 @@ describe('messages of the same millisecond', () => {
     async (questionId) => {
       const id = await createConversation(world.alice, assistantId, 'Tie')
       await world.alice.post('/api/chat', userMessage(id, questionId, 'Same millisecond'))
-      changeDatabase(
-        world.backend.sqlitePath,
+      await world.backend.database.change(
         'update "Message" set "sentAt" = ? where "conversationId" = ?',
         '2026-01-01T00:00:00.000Z',
         id

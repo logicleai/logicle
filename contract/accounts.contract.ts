@@ -76,11 +76,11 @@ describe('sessions', () => {
     expect((await world.alice.get('/api/me/profile')).status).toBe(200)
   })
 
-  it('store client metadata', () => {
-    expectRows(
+  it('store client metadata', async () => {
+    await expectRows(
       world,
-      `select userId, authMethod, userAgent, ipAddress from Session
-       where userId = ? order by createdAt limit 1`,
+      `select "userId", "authMethod", "userAgent", "ipAddress" from "Session"
+       where "userId" = ? order by "createdAt" limit 1`,
       world.aliceId
     )
   })
@@ -163,7 +163,11 @@ describe('user administration', () => {
   })
 
   it('lists everybody', async () => {
-    expectReply(world, await world.admin.get('/api/users'), 200)
+    const reply = await world.admin.get('/api/users')
+    expect(reply.status).toBe(200)
+    // The API does not promise an order, and PostgreSQL moves a row it updates.
+    const users = reply.json().sort((a: any, b: any) => a.email.localeCompare(b.email))
+    expect(world.normalizer.value(users)).toMatchSnapshot()
   })
 
   it('locks out disabled users immediately', async () => {
@@ -274,7 +278,7 @@ describe('personal data', () => {
     expectReply(world, duplicate, duplicate.status)
     const listed = expectReply(world, await world.alice.get('/api/me/secrets'), 200)
     expect(listed.text).not.toContain('top-secret-value')
-    const [row] = expectRowsWithoutSecret()
+    const [row] = await expectRowsWithoutSecret()
     expect(JSON.stringify(row)).not.toContain('top-secret-value')
     const { id } = created.json()
     const foreign = await world.bob.delete(`/api/me/secrets/${id}`)
@@ -284,7 +288,7 @@ describe('personal data', () => {
   })
 
   const expectRowsWithoutSecret = () =>
-    expectRows(world, 'select userId, context, type, label from UserSecret')
+    expectRows(world, 'select "userId", context, type, label from "UserSecret"')
 
   it('organises folders', async () => {
     const created = expectReply(

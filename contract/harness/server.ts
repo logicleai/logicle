@@ -2,15 +2,23 @@ import { type ChildProcess, spawn } from 'node:child_process'
 import { closeSync, mkdtempSync, openSync, readFileSync, rmSync } from 'node:fs'
 import net from 'node:net'
 import path from 'node:path'
+import { createDatabase, type TestDatabase } from './database'
 import { repoRoot, temporaryRoot } from './paths'
 
 const STARTUP_TIMEOUT_MS = 60_000
 const SHUTDOWN_TIMEOUT_MS = 5_000
 
+/** What outlives a server process: its database and its files. */
+export interface Storage {
+  dataDir: string
+  database: TestDatabase
+  dispose: () => Promise<void>
+}
+
 export interface Backend {
   origin: string
   dataDir: string
-  sqlitePath: string
+  database: TestDatabase
   logs: () => string
   stop: () => Promise<void>
 }
@@ -64,15 +72,25 @@ const waitForExit = (child: ChildProcess, timeoutMs: number) =>
     })
   })
 
+export const createStorage = async (): Promise<Storage> => {
+  const dataDir = mkdtempSync(path.join(temporaryRoot, 'logicle-contract-'))
+  const database = await createDatabase(dataDir)
+  const dispose = async () => {
+    await database.dispose()
+    rmSync(dataDir, { recursive: true, force: true })
+  }
+  return { dataDir, database, dispose }
+}
+
+/** Starts a server on the given storage, or on a new one that stop() removes. */
 export async function startBackend(
   overrides: Record<string, string> = {},
-  options: { dataDir?: string } = {}
+  existing?: Storage
 ): Promise<Backend> {
   const port = await freePort()
   const origin = `http://localhost:${port}`
-  const ownsDataDir = options.dataDir === undefined
-  const dataDir = options.dataDir ?? mkdtempSync(path.join(temporaryRoot, 'logicle-contract-'))
-  const sqlitePath = path.join(dataDir, 'logicle.sqlite')
+  const storage = existing ?? (await createStorage())
+  const { dataDir, database } = storage
   const logPath = path.join(dataDir, `server-${port}.log`)
   const logFd = openSync(logPath, 'a')
 
@@ -86,7 +104,7 @@ export async function startBackend(
       ...baseEnvironment(),
       PORT: String(port),
       APP_URL: origin,
-      DATABASE_URL: `file://${sqlitePath}`,
+      DATABASE_URL: database.url,
       FILE_STORAGE_LOCATION: path.join(dataDir, 'files'),
       ...overrides,
     } as unknown as NodeJS.ProcessEnv,
@@ -105,7 +123,7 @@ export async function startBackend(
   const stop = async () => {
     signalGroup('SIGTERM')
     if (!(await waitForExit(child, SHUTDOWN_TIMEOUT_MS))) signalGroup('SIGKILL')
-    if (ownsDataDir) rmSync(dataDir, { recursive: true, force: true })
+    if (!existing) await storage.dispose()
   }
 
   const deadline = Date.now() + STARTUP_TIMEOUT_MS
@@ -113,7 +131,7 @@ export async function startBackend(
     if (child.exitCode !== null) break
     try {
       const health = await fetch(`${origin}/api/health`, { signal: AbortSignal.timeout(2_000) })
-      if (health.ok) return { origin, dataDir, sqlitePath, logs, stop }
+      if (health.ok) return { origin, dataDir, database, logs, stop }
     } catch {
       // Not listening yet.
     }

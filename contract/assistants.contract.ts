@@ -61,10 +61,10 @@ describe('assistant lifecycle', () => {
     expectReply(world, await world.alice.get(url), 200)
     expectReply(world, await world.alice.patch(url, { versionName: 'Renamed' }), 204)
     expectReply(world, await world.bob.get(url), 403)
-    expectRows(
+    await expectRows(
       world,
-      `select id, assistantId, name, versionName, model, tags, prompts from AssistantVersion
-       where assistantId = ? order by name`,
+      `select id, "assistantId", name, "versionName", model, tags, prompts from "AssistantVersion"
+       where "assistantId" = ? order by name`,
       assistantId
     )
   })
@@ -184,6 +184,6 @@ describe('evaluation', () => {
     const estimate = '/api/assistants/tokens/estimate'
     expectReply(world, await world.alice.post('/api/assistants/evaluate', request), 200)
     expectReply(world, await world.alice.post(`${estimate}?detail=true`, request), 200)
-    expectRows(world, `select count(*) as saved from Message where id like 'evaluation%'`)
+    await expectRows(world, `select count(*) as saved from "Message" where id like 'evaluation%'`)
   })
 })

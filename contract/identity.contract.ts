@@ -95,7 +95,7 @@ describe('OIDC login', () => {
     expect(code_verifier.length).toBeGreaterThanOrEqual(43)
     expect(parameters).toMatchSnapshot()
     expectReply(world, await client.get('/api/me/profile'), 200)
-    expectRows(world, `select authMethod from Session order by createdAt desc limit 1`)
+    await expectRows(world, `select "authMethod" from "Session" order by "createdAt" desc limit 1`)
   })
 
   it('rejects a forged state', async () => {

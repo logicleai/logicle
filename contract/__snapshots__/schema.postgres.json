@@ -1,0 +1,2756 @@
+[
+  {
+    "type": "column",
+    "table": "Account",
+    "name": "access_token",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "Account",
+    "name": "expires_at",
+    "definition": "float4"
+  },
+  {
+    "type": "column",
+    "table": "Account",
+    "name": "expires_in",
+    "definition": "float4"
+  },
+  {
+    "type": "column",
+    "table": "Account",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Account",
+    "name": "id_token",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "Account",
+    "name": "provider",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Account",
+    "name": "providerAccountId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Account",
+    "name": "refresh_token",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "Account",
+    "name": "scope",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "Account",
+    "name": "session_state",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "Account",
+    "name": "token_type",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "Account",
+    "name": "type",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Account",
+    "name": "userId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "ApiKey",
+    "name": "createdAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "ApiKey",
+    "name": "description",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "ApiKey",
+    "name": "enabled",
+    "definition": "int4 not null default 1"
+  },
+  {
+    "type": "column",
+    "table": "ApiKey",
+    "name": "expiresAt",
+    "definition": "timestamp"
+  },
+  {
+    "type": "column",
+    "table": "ApiKey",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "ApiKey",
+    "name": "key",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "ApiKey",
+    "name": "provisioned",
+    "definition": "int4 not null default 0"
+  },
+  {
+    "type": "column",
+    "table": "ApiKey",
+    "name": "scope",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "ApiKey",
+    "name": "userId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Assistant",
+    "name": "deleted",
+    "definition": "int4 not null"
+  },
+  {
+    "type": "column",
+    "table": "Assistant",
+    "name": "draftVersionId",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "Assistant",
+    "name": "hidden",
+    "definition": "int4 not null default 0"
+  },
+  {
+    "type": "column",
+    "table": "Assistant",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Assistant",
+    "name": "owner",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Assistant",
+    "name": "provisioned",
+    "definition": "int4 not null"
+  },
+  {
+    "type": "column",
+    "table": "Assistant",
+    "name": "publishedVersionId",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "AssistantSharing",
+    "name": "assistantId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantSharing",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantSharing",
+    "name": "provisioned",
+    "definition": "int4 not null default 0"
+  },
+  {
+    "type": "column",
+    "table": "AssistantSharing",
+    "name": "workspaceId",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "AssistantUserData",
+    "name": "assistantId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantUserData",
+    "name": "lastUsed",
+    "definition": "timestamp"
+  },
+  {
+    "type": "column",
+    "table": "AssistantUserData",
+    "name": "pinned",
+    "definition": "int4 not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantUserData",
+    "name": "userId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersion",
+    "name": "assistantId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersion",
+    "name": "backendId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersion",
+    "name": "contextCompression",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersion",
+    "name": "createdAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersion",
+    "name": "description",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersion",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersion",
+    "name": "imageId",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersion",
+    "name": "model",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersion",
+    "name": "name",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersion",
+    "name": "prompts",
+    "definition": "json not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersion",
+    "name": "reasoning_effort",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersion",
+    "name": "subAssistants",
+    "definition": "jsonb"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersion",
+    "name": "systemPrompt",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersion",
+    "name": "tags",
+    "definition": "json not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersion",
+    "name": "temperature",
+    "definition": "float4 not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersion",
+    "name": "tokenLimit",
+    "definition": "int4 not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersion",
+    "name": "updatedAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersion",
+    "name": "versionName",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersionFile",
+    "name": "assistantVersionId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersionFile",
+    "name": "fileId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersionFile",
+    "name": "order",
+    "definition": "int4"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersionSatelliteAssociation",
+    "name": "assistantVersionId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersionSatelliteAssociation",
+    "name": "satelliteId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersionToolAssociation",
+    "name": "assistantVersionId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "AssistantVersionToolAssociation",
+    "name": "toolId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Backend",
+    "name": "configuration",
+    "definition": "json not null default '{}'::json"
+  },
+  {
+    "type": "column",
+    "table": "Backend",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Backend",
+    "name": "name",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Backend",
+    "name": "providerType",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Backend",
+    "name": "provisioned",
+    "definition": "int4 not null default 0"
+  },
+  {
+    "type": "column",
+    "table": "CompressedMessage",
+    "name": "compressionVersion",
+    "definition": "int4 not null"
+  },
+  {
+    "type": "column",
+    "table": "CompressedMessage",
+    "name": "content",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "CompressedMessage",
+    "name": "createdAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "CompressedMessage",
+    "name": "sourceMessageId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "CompressedMessage",
+    "name": "updatedAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "CompressedMessage",
+    "name": "version",
+    "definition": "int4"
+  },
+  {
+    "type": "column",
+    "table": "Conversation",
+    "name": "assistantId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Conversation",
+    "name": "createdAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "Conversation",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Conversation",
+    "name": "lastMsgSentAt",
+    "definition": "timestamp"
+  },
+  {
+    "type": "column",
+    "table": "Conversation",
+    "name": "name",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Conversation",
+    "name": "ownerId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "ConversationFolder",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "ConversationFolder",
+    "name": "name",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "ConversationFolder",
+    "name": "ownerId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "ConversationFolderMembership",
+    "name": "conversationId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "ConversationFolderMembership",
+    "name": "folderId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "ConversationSharing",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "ConversationSharing",
+    "name": "lastMessageId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "File",
+    "name": "createdAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "File",
+    "name": "encrypted",
+    "definition": "int4 not null default 0"
+  },
+  {
+    "type": "column",
+    "table": "File",
+    "name": "fileBlobId",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "File",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "File",
+    "name": "name",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "File",
+    "name": "origin",
+    "definition": "FileOrigin"
+  },
+  {
+    "type": "column",
+    "table": "File",
+    "name": "ownerId",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "File",
+    "name": "ownerType",
+    "definition": "FileOwnerType"
+  },
+  {
+    "type": "column",
+    "table": "File",
+    "name": "path",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "File",
+    "name": "size",
+    "definition": "int8 not null"
+  },
+  {
+    "type": "column",
+    "table": "File",
+    "name": "type",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "File",
+    "name": "uploaded",
+    "definition": "int4 not null"
+  },
+  {
+    "type": "column",
+    "table": "FileAnalysis",
+    "name": "analyzerVersion",
+    "definition": "int4 not null"
+  },
+  {
+    "type": "column",
+    "table": "FileAnalysis",
+    "name": "createdAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "FileAnalysis",
+    "name": "error",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "FileAnalysis",
+    "name": "fileId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "FileAnalysis",
+    "name": "kind",
+    "definition": "FileAnalysisKind not null"
+  },
+  {
+    "type": "column",
+    "table": "FileAnalysis",
+    "name": "payload",
+    "definition": "jsonb"
+  },
+  {
+    "type": "column",
+    "table": "FileAnalysis",
+    "name": "status",
+    "definition": "FileAnalysisStatus not null"
+  },
+  {
+    "type": "column",
+    "table": "FileAnalysis",
+    "name": "updatedAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "FileBlob",
+    "name": "contentHash",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "FileBlob",
+    "name": "createdAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "FileBlob",
+    "name": "encryption",
+    "definition": "FileEncryption"
+  },
+  {
+    "type": "column",
+    "table": "FileBlob",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "FileBlob",
+    "name": "path",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "FileBlob",
+    "name": "size",
+    "definition": "int4 not null"
+  },
+  {
+    "type": "column",
+    "table": "FileBlob",
+    "name": "type",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "IdpConnection",
+    "name": "config",
+    "definition": "text not null default '{}'::text"
+  },
+  {
+    "type": "column",
+    "table": "IdpConnection",
+    "name": "description",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "IdpConnection",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "IdpConnection",
+    "name": "name",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "IdpConnection",
+    "name": "type",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Image",
+    "name": "data",
+    "definition": "bytea not null"
+  },
+  {
+    "type": "column",
+    "table": "Image",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Image",
+    "name": "mimeType",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "JacksonIndex",
+    "name": "index",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "JacksonIndex",
+    "name": "key",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "JacksonStore",
+    "name": "createdAt",
+    "definition": "timestamp"
+  },
+  {
+    "type": "column",
+    "table": "JacksonStore",
+    "name": "expiresAt",
+    "definition": "timestamp"
+  },
+  {
+    "type": "column",
+    "table": "JacksonStore",
+    "name": "iv",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "JacksonStore",
+    "name": "key",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "JacksonStore",
+    "name": "namespace",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "JacksonStore",
+    "name": "tag",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "JacksonStore",
+    "name": "value",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeBoxDocument",
+    "name": "boxId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeBoxDocument",
+    "name": "chunkCount",
+    "definition": "int4 not null"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeBoxDocument",
+    "name": "configHash",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeBoxDocument",
+    "name": "contentHash",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeBoxDocument",
+    "name": "createdAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeBoxDocument",
+    "name": "error",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeBoxDocument",
+    "name": "fileId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeBoxDocument",
+    "name": "ingestVersion",
+    "definition": "int4 not null"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeBoxDocument",
+    "name": "status",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeBoxDocument",
+    "name": "updatedAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeChunk",
+    "name": "boxId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeChunk",
+    "name": "fileId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeChunk",
+    "name": "heading",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeChunk",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeChunk",
+    "name": "seq",
+    "definition": "int4 not null"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeChunk",
+    "name": "text",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeProjection",
+    "name": "answer",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeProjection",
+    "name": "boxId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeProjection",
+    "name": "createdAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeProjection",
+    "name": "fileId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeProjection",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeProjection",
+    "name": "questionId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "KnowledgeProjection",
+    "name": "updatedAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "Message",
+    "name": "content",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Message",
+    "name": "conversationId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Message",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Message",
+    "name": "parent",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "Message",
+    "name": "role",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Message",
+    "name": "sentAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "Message",
+    "name": "version",
+    "definition": "int4"
+  },
+  {
+    "type": "column",
+    "table": "MessageAudit",
+    "name": "assistantId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "MessageAudit",
+    "name": "conversationId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "MessageAudit",
+    "name": "errors",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "MessageAudit",
+    "name": "messageId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "MessageAudit",
+    "name": "model",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "MessageAudit",
+    "name": "sentAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "MessageAudit",
+    "name": "tokenDetails",
+    "definition": "jsonb"
+  },
+  {
+    "type": "column",
+    "table": "MessageAudit",
+    "name": "tokens",
+    "definition": "int4 not null"
+  },
+  {
+    "type": "column",
+    "table": "MessageAudit",
+    "name": "type",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "MessageAudit",
+    "name": "userId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "MessageFeedback",
+    "name": "comment",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "MessageFeedback",
+    "name": "createdAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "MessageFeedback",
+    "name": "messageId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "MessageFeedback",
+    "name": "positive",
+    "definition": "int4 not null"
+  },
+  {
+    "type": "column",
+    "table": "MessageFeedback",
+    "name": "updatedAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "MessageFeedback",
+    "name": "userId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Parameter",
+    "name": "defaultValue",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "Parameter",
+    "name": "description",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Parameter",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Parameter",
+    "name": "name",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Parameter",
+    "name": "provisioned",
+    "definition": "int4 not null default 0"
+  },
+  {
+    "type": "column",
+    "table": "PdfOcrResult",
+    "name": "contentHash",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "PdfOcrResult",
+    "name": "encryption",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "PdfOcrResult",
+    "name": "fileBlobId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "PdfOcrResult",
+    "name": "textPath",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "PdfOcrResult",
+    "name": "version",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "PermissionTarget",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "PermissionTarget",
+    "name": "sharing",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "PermissionTargetWorkspace",
+    "name": "permissionTargetId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "PermissionTargetWorkspace",
+    "name": "workspaceId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Prompt",
+    "name": "content",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Prompt",
+    "name": "description",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Prompt",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Prompt",
+    "name": "name",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Prompt",
+    "name": "ownerId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Property",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Property",
+    "name": "name",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Property",
+    "name": "value",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Satellite",
+    "name": "createdAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "Satellite",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Satellite",
+    "name": "name",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Satellite",
+    "name": "secret",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "Satellite",
+    "name": "updatedAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "Satellite",
+    "name": "userId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Session",
+    "name": "authMethod",
+    "definition": "text not null default 'password'::text"
+  },
+  {
+    "type": "column",
+    "table": "Session",
+    "name": "createdAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "Session",
+    "name": "expiresAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "Session",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Session",
+    "name": "idpConnectionId",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "Session",
+    "name": "ipAddress",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "Session",
+    "name": "lastSeenAt",
+    "definition": "timestamp"
+  },
+  {
+    "type": "column",
+    "table": "Session",
+    "name": "userAgent",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "Session",
+    "name": "userId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Tool",
+    "name": "capability",
+    "definition": "int4 not null default 0"
+  },
+  {
+    "type": "column",
+    "table": "Tool",
+    "name": "configuration",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Tool",
+    "name": "createdAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "Tool",
+    "name": "description",
+    "definition": "text not null default ''::text"
+  },
+  {
+    "type": "column",
+    "table": "Tool",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Tool",
+    "name": "imageId",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "Tool",
+    "name": "name",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Tool",
+    "name": "promptFragment",
+    "definition": "text not null default ''::text"
+  },
+  {
+    "type": "column",
+    "table": "Tool",
+    "name": "provisioned",
+    "definition": "int4 not null default 0"
+  },
+  {
+    "type": "column",
+    "table": "Tool",
+    "name": "tags",
+    "definition": "json not null default '[]'::json"
+  },
+  {
+    "type": "column",
+    "table": "Tool",
+    "name": "type",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Tool",
+    "name": "updatedAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "ToolFile",
+    "name": "externalId",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "ToolFile",
+    "name": "fileId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "ToolFile",
+    "name": "status",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "ToolFile",
+    "name": "toolId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "ToolSecret",
+    "name": "createdAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "ToolSecret",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "ToolSecret",
+    "name": "key",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "ToolSecret",
+    "name": "toolId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "ToolSecret",
+    "name": "updatedAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "ToolSecret",
+    "name": "value",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "User",
+    "name": "createdAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "User",
+    "name": "email",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "User",
+    "name": "enabled",
+    "definition": "int4 not null default 1"
+  },
+  {
+    "type": "column",
+    "table": "User",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "User",
+    "name": "imageId",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "User",
+    "name": "name",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "User",
+    "name": "password",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "User",
+    "name": "preferences",
+    "definition": "json not null default '{}'::json"
+  },
+  {
+    "type": "column",
+    "table": "User",
+    "name": "provisioned",
+    "definition": "int4 not null default 0"
+  },
+  {
+    "type": "column",
+    "table": "User",
+    "name": "role",
+    "definition": "text not null default 'MEMBER'::text"
+  },
+  {
+    "type": "column",
+    "table": "User",
+    "name": "ssoUser",
+    "definition": "int4 not null default 0"
+  },
+  {
+    "type": "column",
+    "table": "User",
+    "name": "updatedAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "UserParameterValue",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "UserParameterValue",
+    "name": "parameterId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "UserParameterValue",
+    "name": "userId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "UserParameterValue",
+    "name": "value",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "UserSecret",
+    "name": "context",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "UserSecret",
+    "name": "createdAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "UserSecret",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "UserSecret",
+    "name": "label",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "UserSecret",
+    "name": "type",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "UserSecret",
+    "name": "updatedAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "UserSecret",
+    "name": "userId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "UserSecret",
+    "name": "value",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "UserTokenWindow",
+    "name": "tokenWindowAccumulated",
+    "definition": "int4 not null default 0"
+  },
+  {
+    "type": "column",
+    "table": "UserTokenWindow",
+    "name": "tokenWindowStart",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "UserTokenWindow",
+    "name": "userId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Workspace",
+    "name": "createdAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "Workspace",
+    "name": "domain",
+    "definition": "text"
+  },
+  {
+    "type": "column",
+    "table": "Workspace",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Workspace",
+    "name": "name",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Workspace",
+    "name": "slug",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "Workspace",
+    "name": "updatedAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "WorkspaceMember",
+    "name": "createdAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "WorkspaceMember",
+    "name": "id",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "WorkspaceMember",
+    "name": "role",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "WorkspaceMember",
+    "name": "updatedAt",
+    "definition": "timestamp not null"
+  },
+  {
+    "type": "column",
+    "table": "WorkspaceMember",
+    "name": "userId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "WorkspaceMember",
+    "name": "workspaceId",
+    "definition": "text not null"
+  },
+  {
+    "type": "column",
+    "table": "kysely_migration",
+    "name": "name",
+    "definition": "varchar not null"
+  },
+  {
+    "type": "column",
+    "table": "kysely_migration",
+    "name": "timestamp",
+    "definition": "varchar not null"
+  },
+  {
+    "type": "column",
+    "table": "kysely_migration_lock",
+    "name": "id",
+    "definition": "varchar not null"
+  },
+  {
+    "type": "column",
+    "table": "kysely_migration_lock",
+    "name": "is_locked",
+    "definition": "int4 not null default 0"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Account\"",
+    "name": "Account_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Account\"",
+    "name": "fk_Account_User",
+    "definition": "FOREIGN KEY (\"userId\") REFERENCES \"User\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"ApiKey\"",
+    "name": "ApiKey_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"ApiKey\"",
+    "name": "ApiKey_userId_fkey",
+    "definition": "FOREIGN KEY (\"userId\") REFERENCES \"User\"(id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Assistant\"",
+    "name": "Assistant_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"AssistantSharing\"",
+    "name": "AssistantSharing_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"AssistantSharing\"",
+    "name": "fk_AssistantSharing_Assistant",
+    "definition": "FOREIGN KEY (\"assistantId\") REFERENCES \"Assistant\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"AssistantSharing\"",
+    "name": "fk_AssistantSharing_Workspace",
+    "definition": "FOREIGN KEY (\"workspaceId\") REFERENCES \"Workspace\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"AssistantUserData\"",
+    "name": "fk_AssistantUserData_Assistant",
+    "definition": "FOREIGN KEY (\"assistantId\") REFERENCES \"Assistant\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"AssistantUserData\"",
+    "name": "fk_AssistantUserData_User",
+    "definition": "FOREIGN KEY (\"userId\") REFERENCES \"User\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"AssistantUserData\"",
+    "name": "pk_AssistantUserData",
+    "definition": "PRIMARY KEY (\"userId\", \"assistantId\")"
+  },
+  {
+    "type": "constraint",
+    "table": "\"AssistantVersion\"",
+    "name": "AssistantVersion_imageId_fkey",
+    "definition": "FOREIGN KEY (\"imageId\") REFERENCES \"Image\"(id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"AssistantVersion\"",
+    "name": "AssistantVersion_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"AssistantVersion\"",
+    "name": "fk_AssistantVersion_AssistantId",
+    "definition": "FOREIGN KEY (\"assistantId\") REFERENCES \"Assistant\"(id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"AssistantVersion\"",
+    "name": "fk_AssistantVersion_Backend",
+    "definition": "FOREIGN KEY (\"backendId\") REFERENCES \"Backend\"(id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"AssistantVersionFile\"",
+    "name": "fk_AssistantVersionFile_Assistant",
+    "definition": "FOREIGN KEY (\"assistantVersionId\") REFERENCES \"AssistantVersion\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"AssistantVersionFile\"",
+    "name": "fk_AssistantVersionFile_File",
+    "definition": "FOREIGN KEY (\"fileId\") REFERENCES \"File\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"AssistantVersionSatelliteAssociation\"",
+    "name": "fk_AssistantVersionSatelliteAssociation_AssistantVersion",
+    "definition": "FOREIGN KEY (\"assistantVersionId\") REFERENCES \"AssistantVersion\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"AssistantVersionSatelliteAssociation\"",
+    "name": "fk_AssistantVersionSatelliteAssociation_Satellite",
+    "definition": "FOREIGN KEY (\"satelliteId\") REFERENCES \"Satellite\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"AssistantVersionSatelliteAssociation\"",
+    "name": "primary_AssistantVersion_Satellite",
+    "definition": "PRIMARY KEY (\"assistantVersionId\", \"satelliteId\")"
+  },
+  {
+    "type": "constraint",
+    "table": "\"AssistantVersionToolAssociation\"",
+    "name": "fk_AssistantVersionToolAssociation_Assistant",
+    "definition": "FOREIGN KEY (\"assistantVersionId\") REFERENCES \"AssistantVersion\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"AssistantVersionToolAssociation\"",
+    "name": "fk_AssistantVersionToolAssociation_Tool",
+    "definition": "FOREIGN KEY (\"toolId\") REFERENCES \"Tool\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"AssistantVersionToolAssociation\"",
+    "name": "primary_AssistantVersion_Tool",
+    "definition": "PRIMARY KEY (\"assistantVersionId\", \"toolId\")"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Backend\"",
+    "name": "Backend_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Conversation\"",
+    "name": "Conversation_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Conversation\"",
+    "name": "fk_Conversation_Assistant",
+    "definition": "FOREIGN KEY (\"assistantId\") REFERENCES \"Assistant\"(id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Conversation\"",
+    "name": "fk_Conversation_User",
+    "definition": "FOREIGN KEY (\"ownerId\") REFERENCES \"User\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"ConversationFolder\"",
+    "name": "ConversationFolder_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"ConversationFolder\"",
+    "name": "fk_ConversationFolder_User",
+    "definition": "FOREIGN KEY (\"ownerId\") REFERENCES \"User\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"ConversationFolderMembership\"",
+    "name": "ConversationFolderMembership_conversationId_key",
+    "definition": "UNIQUE (\"conversationId\")"
+  },
+  {
+    "type": "constraint",
+    "table": "\"ConversationFolderMembership\"",
+    "name": "fk_ConversationFolderMembership_Conversation",
+    "definition": "FOREIGN KEY (\"conversationId\") REFERENCES \"Conversation\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"ConversationFolderMembership\"",
+    "name": "fk_ConversationFolderMembership_Folder",
+    "definition": "FOREIGN KEY (\"folderId\") REFERENCES \"ConversationFolder\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"ConversationFolderMembership\"",
+    "name": "primary_key",
+    "definition": "PRIMARY KEY (\"folderId\", \"conversationId\")"
+  },
+  {
+    "type": "constraint",
+    "table": "\"ConversationSharing\"",
+    "name": "ConversationSharing_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"File\"",
+    "name": "File_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"File\"",
+    "name": "fk_File_fileBlobId",
+    "definition": "FOREIGN KEY (\"fileBlobId\") REFERENCES \"FileBlob\"(id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"FileAnalysis\"",
+    "name": "FileAnalysis_pkey",
+    "definition": "PRIMARY KEY (\"fileId\")"
+  },
+  {
+    "type": "constraint",
+    "table": "\"FileAnalysis\"",
+    "name": "fk_FileAnalysis_File",
+    "definition": "FOREIGN KEY (\"fileId\") REFERENCES \"File\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"FileBlob\"",
+    "name": "FileBlob_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"IdpConnection\"",
+    "name": "IdpConnection_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Image\"",
+    "name": "Image_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"JacksonIndex\"",
+    "name": "fk_JacksonIndex_JacksonStore",
+    "definition": "FOREIGN KEY (key) REFERENCES \"JacksonStore\"(key) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"JacksonStore\"",
+    "name": "JacksonStore_pkey",
+    "definition": "PRIMARY KEY (key)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"KnowledgeBoxDocument\"",
+    "name": "fk_KnowledgeBoxDocument_File",
+    "definition": "FOREIGN KEY (\"fileId\") REFERENCES \"File\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"KnowledgeBoxDocument\"",
+    "name": "fk_KnowledgeBoxDocument_Tool",
+    "definition": "FOREIGN KEY (\"boxId\") REFERENCES \"Tool\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"KnowledgeChunk\"",
+    "name": "KnowledgeChunk_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"KnowledgeChunk\"",
+    "name": "fk_KnowledgeChunk_File",
+    "definition": "FOREIGN KEY (\"fileId\") REFERENCES \"File\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"KnowledgeChunk\"",
+    "name": "fk_KnowledgeChunk_Tool",
+    "definition": "FOREIGN KEY (\"boxId\") REFERENCES \"Tool\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"KnowledgeProjection\"",
+    "name": "KnowledgeProjection_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"KnowledgeProjection\"",
+    "name": "fk_KnowledgeProjection_File",
+    "definition": "FOREIGN KEY (\"fileId\") REFERENCES \"File\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"KnowledgeProjection\"",
+    "name": "fk_KnowledgeProjection_Tool",
+    "definition": "FOREIGN KEY (\"boxId\") REFERENCES \"Tool\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Message\"",
+    "name": "Message_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Message\"",
+    "name": "fk_Message_Conversation",
+    "definition": "FOREIGN KEY (\"conversationId\") REFERENCES \"Conversation\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Message\"",
+    "name": "fk_Message_parent_Message",
+    "definition": "FOREIGN KEY (parent) REFERENCES \"Message\"(id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"MessageFeedback\"",
+    "name": "fk_MessageFeedback_Message",
+    "definition": "FOREIGN KEY (\"messageId\") REFERENCES \"Message\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"MessageFeedback\"",
+    "name": "pk_MessageFeedback",
+    "definition": "PRIMARY KEY (\"messageId\", \"userId\")"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Parameter\"",
+    "name": "Parameter_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Parameter\"",
+    "name": "unique_Parameter_name",
+    "definition": "UNIQUE (name)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"PdfOcrResult\"",
+    "name": "PdfOcrResult_fileBlobId_fkey",
+    "definition": "FOREIGN KEY (\"fileBlobId\") REFERENCES \"FileBlob\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"PdfOcrResult\"",
+    "name": "PdfOcrResult_pkey",
+    "definition": "PRIMARY KEY (\"fileBlobId\")"
+  },
+  {
+    "type": "constraint",
+    "table": "\"PermissionTarget\"",
+    "name": "PermissionTarget_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"PermissionTargetWorkspace\"",
+    "name": "fk_PermissionTargetWorkspace_Target",
+    "definition": "FOREIGN KEY (\"permissionTargetId\") REFERENCES \"PermissionTarget\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"PermissionTargetWorkspace\"",
+    "name": "fk_PermissionTargetWorkspace_Workspace",
+    "definition": "FOREIGN KEY (\"workspaceId\") REFERENCES \"Workspace\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"PermissionTargetWorkspace\"",
+    "name": "primary_PermissionTargetWorkspace",
+    "definition": "PRIMARY KEY (\"permissionTargetId\", \"workspaceId\")"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Prompt\"",
+    "name": "Prompt_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Prompt\"",
+    "name": "fk_Prompt_User",
+    "definition": "FOREIGN KEY (\"ownerId\") REFERENCES \"User\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Property\"",
+    "name": "Property_name_key",
+    "definition": "UNIQUE (name)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Property\"",
+    "name": "Property_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Satellite\"",
+    "name": "Satellite_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Satellite\"",
+    "name": "fk_Satellite_PermissionTarget",
+    "definition": "FOREIGN KEY (id) REFERENCES \"PermissionTarget\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Satellite\"",
+    "name": "fk_Satellite_User",
+    "definition": "FOREIGN KEY (\"userId\") REFERENCES \"User\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Session\"",
+    "name": "Session_idpConnectionId_fkey",
+    "definition": "FOREIGN KEY (\"idpConnectionId\") REFERENCES \"IdpConnection\"(id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Session\"",
+    "name": "Session_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Session\"",
+    "name": "fk_Session_IdpConnection",
+    "definition": "FOREIGN KEY (\"idpConnectionId\") REFERENCES \"IdpConnection\"(id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Session\"",
+    "name": "fk_Session_User",
+    "definition": "FOREIGN KEY (\"userId\") REFERENCES \"User\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Tool\"",
+    "name": "Tool_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Tool\"",
+    "name": "fk_Tool_PermissionTarget",
+    "definition": "FOREIGN KEY (id) REFERENCES \"PermissionTarget\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"ToolFile\"",
+    "name": "fk_ToolFile_File",
+    "definition": "FOREIGN KEY (\"fileId\") REFERENCES \"File\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"ToolFile\"",
+    "name": "fk_ToolFile_Tool",
+    "definition": "FOREIGN KEY (\"toolId\") REFERENCES \"Tool\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"ToolSecret\"",
+    "name": "ToolSecret_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"ToolSecret\"",
+    "name": "fk_ToolSecret_Tool",
+    "definition": "FOREIGN KEY (\"toolId\") REFERENCES \"Tool\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"ToolSecret\"",
+    "name": "unique_ToolSecret_toolId_key",
+    "definition": "UNIQUE (\"toolId\", key)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"User\"",
+    "name": "User_email_key",
+    "definition": "UNIQUE (email)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"User\"",
+    "name": "User_imageId_fkey",
+    "definition": "FOREIGN KEY (\"imageId\") REFERENCES \"Image\"(id) ON DELETE SET NULL"
+  },
+  {
+    "type": "constraint",
+    "table": "\"User\"",
+    "name": "User_name_key",
+    "definition": "UNIQUE (name)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"User\"",
+    "name": "User_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"UserParameterValue\"",
+    "name": "UserParameterValue_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"UserParameterValue\"",
+    "name": "fk_UserParameterValue_Parameter",
+    "definition": "FOREIGN KEY (\"parameterId\") REFERENCES \"Parameter\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"UserParameterValue\"",
+    "name": "fk_UserParameterValue_User",
+    "definition": "FOREIGN KEY (\"userId\") REFERENCES \"User\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"UserParameterValue\"",
+    "name": "unique_UserParameterValue_userId_parameterId",
+    "definition": "UNIQUE (\"userId\", \"parameterId\")"
+  },
+  {
+    "type": "constraint",
+    "table": "\"UserSecret\"",
+    "name": "UserSecret_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"UserSecret\"",
+    "name": "fk_UserSecret_User",
+    "definition": "FOREIGN KEY (\"userId\") REFERENCES \"User\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"UserSecret\"",
+    "name": "unique_UserSecret_userId_context_type",
+    "definition": "UNIQUE (\"userId\", context, type)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"UserTokenWindow\"",
+    "name": "UserTokenWindow_pkey",
+    "definition": "PRIMARY KEY (\"userId\")"
+  },
+  {
+    "type": "constraint",
+    "table": "\"UserTokenWindow\"",
+    "name": "fk_UserTokenWindow_User",
+    "definition": "FOREIGN KEY (\"userId\") REFERENCES \"User\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Workspace\"",
+    "name": "Workspace_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"Workspace\"",
+    "name": "Workspace_slug_key",
+    "definition": "UNIQUE (slug)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"WorkspaceMember\"",
+    "name": "WorkspaceMember_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "constraint",
+    "table": "\"WorkspaceMember\"",
+    "name": "fk_WorkspaceMember_User",
+    "definition": "FOREIGN KEY (\"userId\") REFERENCES \"User\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "\"WorkspaceMember\"",
+    "name": "fk_WorkspaceMember_Workspace",
+    "definition": "FOREIGN KEY (\"workspaceId\") REFERENCES \"Workspace\"(id) ON DELETE CASCADE"
+  },
+  {
+    "type": "constraint",
+    "table": "kysely_migration",
+    "name": "kysely_migration_pkey",
+    "definition": "PRIMARY KEY (name)"
+  },
+  {
+    "type": "constraint",
+    "table": "kysely_migration_lock",
+    "name": "kysely_migration_lock_pkey",
+    "definition": "PRIMARY KEY (id)"
+  },
+  {
+    "type": "enum",
+    "table": "",
+    "name": "FileAnalysisKind",
+    "definition": "pdf, image, spreadsheet, presentation, word, unknown"
+  },
+  {
+    "type": "enum",
+    "table": "",
+    "name": "FileAnalysisStatus",
+    "definition": "ready, failed, unavailable"
+  },
+  {
+    "type": "enum",
+    "table": "",
+    "name": "FileEncryption",
+    "definition": "pgp, aead"
+  },
+  {
+    "type": "enum",
+    "table": "",
+    "name": "FileOrigin",
+    "definition": "uploaded, generated"
+  },
+  {
+    "type": "enum",
+    "table": "",
+    "name": "FileOwnerType",
+    "definition": "USER, CHAT, ASSISTANT, TOOL"
+  },
+  {
+    "type": "index",
+    "table": "Account",
+    "name": "Account_pkey",
+    "definition": "CREATE UNIQUE INDEX \"Account_pkey\" ON public.\"Account\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "ApiKey",
+    "name": "ApiKey_pkey",
+    "definition": "CREATE UNIQUE INDEX \"ApiKey_pkey\" ON public.\"ApiKey\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "Assistant",
+    "name": "Assistant_pkey",
+    "definition": "CREATE UNIQUE INDEX \"Assistant_pkey\" ON public.\"Assistant\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "AssistantSharing",
+    "name": "AssistantSharing_assistantId_workspaceId",
+    "definition": "CREATE INDEX \"AssistantSharing_assistantId_workspaceId\" ON public.\"AssistantSharing\" USING btree (\"assistantId\", \"workspaceId\")"
+  },
+  {
+    "type": "index",
+    "table": "AssistantSharing",
+    "name": "AssistantSharing_pkey",
+    "definition": "CREATE UNIQUE INDEX \"AssistantSharing_pkey\" ON public.\"AssistantSharing\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "AssistantUserData",
+    "name": "pk_AssistantUserData",
+    "definition": "CREATE UNIQUE INDEX \"pk_AssistantUserData\" ON public.\"AssistantUserData\" USING btree (\"userId\", \"assistantId\")"
+  },
+  {
+    "type": "index",
+    "table": "AssistantVersion",
+    "name": "AssistantVersion_pkey",
+    "definition": "CREATE UNIQUE INDEX \"AssistantVersion_pkey\" ON public.\"AssistantVersion\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "AssistantVersionSatelliteAssociation",
+    "name": "primary_AssistantVersion_Satellite",
+    "definition": "CREATE UNIQUE INDEX \"primary_AssistantVersion_Satellite\" ON public.\"AssistantVersionSatelliteAssociation\" USING btree (\"assistantVersionId\", \"satelliteId\")"
+  },
+  {
+    "type": "index",
+    "table": "AssistantVersionToolAssociation",
+    "name": "primary_AssistantVersion_Tool",
+    "definition": "CREATE UNIQUE INDEX \"primary_AssistantVersion_Tool\" ON public.\"AssistantVersionToolAssociation\" USING btree (\"assistantVersionId\", \"toolId\")"
+  },
+  {
+    "type": "index",
+    "table": "Backend",
+    "name": "Backend_pkey",
+    "definition": "CREATE UNIQUE INDEX \"Backend_pkey\" ON public.\"Backend\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "CompressedMessage",
+    "name": "CompressedMessage_sourceMessageId_compressionVersion_unique",
+    "definition": "CREATE UNIQUE INDEX \"CompressedMessage_sourceMessageId_compressionVersion_unique\" ON public.\"CompressedMessage\" USING btree (\"sourceMessageId\", \"compressionVersion\")"
+  },
+  {
+    "type": "index",
+    "table": "Conversation",
+    "name": "Conversation_assistantId",
+    "definition": "CREATE INDEX \"Conversation_assistantId\" ON public.\"Conversation\" USING btree (\"assistantId\")"
+  },
+  {
+    "type": "index",
+    "table": "Conversation",
+    "name": "Conversation_pkey",
+    "definition": "CREATE UNIQUE INDEX \"Conversation_pkey\" ON public.\"Conversation\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "Conversation",
+    "name": "conversation_ownerId_lastMsgSentAt",
+    "definition": "CREATE INDEX \"conversation_ownerId_lastMsgSentAt\" ON public.\"Conversation\" USING btree (\"ownerId\", \"lastMsgSentAt\")"
+  },
+  {
+    "type": "index",
+    "table": "ConversationFolder",
+    "name": "ConversationFolder_pkey",
+    "definition": "CREATE UNIQUE INDEX \"ConversationFolder_pkey\" ON public.\"ConversationFolder\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "ConversationFolderMembership",
+    "name": "ConversationFolderMembership_conversationId_key",
+    "definition": "CREATE UNIQUE INDEX \"ConversationFolderMembership_conversationId_key\" ON public.\"ConversationFolderMembership\" USING btree (\"conversationId\")"
+  },
+  {
+    "type": "index",
+    "table": "ConversationFolderMembership",
+    "name": "primary_key",
+    "definition": "CREATE UNIQUE INDEX primary_key ON public.\"ConversationFolderMembership\" USING btree (\"folderId\", \"conversationId\")"
+  },
+  {
+    "type": "index",
+    "table": "ConversationSharing",
+    "name": "ConversationSharing_pkey",
+    "definition": "CREATE UNIQUE INDEX \"ConversationSharing_pkey\" ON public.\"ConversationSharing\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "File",
+    "name": "File_pkey",
+    "definition": "CREATE UNIQUE INDEX \"File_pkey\" ON public.\"File\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "File",
+    "name": "idx_File_fileBlobId",
+    "definition": "CREATE INDEX \"idx_File_fileBlobId\" ON public.\"File\" USING btree (\"fileBlobId\")"
+  },
+  {
+    "type": "index",
+    "table": "File",
+    "name": "idx_File_origin",
+    "definition": "CREATE INDEX \"idx_File_origin\" ON public.\"File\" USING btree (origin)"
+  },
+  {
+    "type": "index",
+    "table": "File",
+    "name": "idx_File_ownerType_ownerId",
+    "definition": "CREATE INDEX \"idx_File_ownerType_ownerId\" ON public.\"File\" USING btree (\"ownerType\", \"ownerId\")"
+  },
+  {
+    "type": "index",
+    "table": "FileAnalysis",
+    "name": "FileAnalysis_pkey",
+    "definition": "CREATE UNIQUE INDEX \"FileAnalysis_pkey\" ON public.\"FileAnalysis\" USING btree (\"fileId\")"
+  },
+  {
+    "type": "index",
+    "table": "FileBlob",
+    "name": "FileBlob_pkey",
+    "definition": "CREATE UNIQUE INDEX \"FileBlob_pkey\" ON public.\"FileBlob\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "FileBlob",
+    "name": "idx_FileBlob_contentHash",
+    "definition": "CREATE UNIQUE INDEX \"idx_FileBlob_contentHash\" ON public.\"FileBlob\" USING btree (\"contentHash\")"
+  },
+  {
+    "type": "index",
+    "table": "IdpConnection",
+    "name": "IdpConnection_pkey",
+    "definition": "CREATE UNIQUE INDEX \"IdpConnection_pkey\" ON public.\"IdpConnection\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "Image",
+    "name": "Image_pkey",
+    "definition": "CREATE UNIQUE INDEX \"Image_pkey\" ON public.\"Image\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "JacksonIndex",
+    "name": "JacksonIndex_index",
+    "definition": "CREATE INDEX \"JacksonIndex_index\" ON public.\"JacksonIndex\" USING btree (index)"
+  },
+  {
+    "type": "index",
+    "table": "JacksonIndex",
+    "name": "JacksonIndex_key",
+    "definition": "CREATE INDEX \"JacksonIndex_key\" ON public.\"JacksonIndex\" USING btree (key)"
+  },
+  {
+    "type": "index",
+    "table": "JacksonStore",
+    "name": "JacksonStore_createdAt",
+    "definition": "CREATE INDEX \"JacksonStore_createdAt\" ON public.\"JacksonStore\" USING btree (\"createdAt\")"
+  },
+  {
+    "type": "index",
+    "table": "JacksonStore",
+    "name": "JacksonStore_expiresAt",
+    "definition": "CREATE INDEX \"JacksonStore_expiresAt\" ON public.\"JacksonStore\" USING btree (\"expiresAt\")"
+  },
+  {
+    "type": "index",
+    "table": "JacksonStore",
+    "name": "JacksonStore_pkey",
+    "definition": "CREATE UNIQUE INDEX \"JacksonStore_pkey\" ON public.\"JacksonStore\" USING btree (key)"
+  },
+  {
+    "type": "index",
+    "table": "KnowledgeBoxDocument",
+    "name": "KnowledgeBoxDocument_boxId_fileId_unique",
+    "definition": "CREATE UNIQUE INDEX \"KnowledgeBoxDocument_boxId_fileId_unique\" ON public.\"KnowledgeBoxDocument\" USING btree (\"boxId\", \"fileId\")"
+  },
+  {
+    "type": "index",
+    "table": "KnowledgeBoxDocument",
+    "name": "KnowledgeBoxDocument_status",
+    "definition": "CREATE INDEX \"KnowledgeBoxDocument_status\" ON public.\"KnowledgeBoxDocument\" USING btree (status)"
+  },
+  {
+    "type": "index",
+    "table": "KnowledgeChunk",
+    "name": "KnowledgeChunk_boxId",
+    "definition": "CREATE INDEX \"KnowledgeChunk_boxId\" ON public.\"KnowledgeChunk\" USING btree (\"boxId\")"
+  },
+  {
+    "type": "index",
+    "table": "KnowledgeChunk",
+    "name": "KnowledgeChunk_boxId_fileId_seq_unique",
+    "definition": "CREATE UNIQUE INDEX \"KnowledgeChunk_boxId_fileId_seq_unique\" ON public.\"KnowledgeChunk\" USING btree (\"boxId\", \"fileId\", seq)"
+  },
+  {
+    "type": "index",
+    "table": "KnowledgeChunk",
+    "name": "KnowledgeChunk_pkey",
+    "definition": "CREATE UNIQUE INDEX \"KnowledgeChunk_pkey\" ON public.\"KnowledgeChunk\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "KnowledgeProjection",
+    "name": "KnowledgeProjection_boxId_fileId_questionId_unique",
+    "definition": "CREATE UNIQUE INDEX \"KnowledgeProjection_boxId_fileId_questionId_unique\" ON public.\"KnowledgeProjection\" USING btree (\"boxId\", \"fileId\", \"questionId\")"
+  },
+  {
+    "type": "index",
+    "table": "KnowledgeProjection",
+    "name": "KnowledgeProjection_pkey",
+    "definition": "CREATE UNIQUE INDEX \"KnowledgeProjection_pkey\" ON public.\"KnowledgeProjection\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "Message",
+    "name": "Message_conversationId",
+    "definition": "CREATE INDEX \"Message_conversationId\" ON public.\"Message\" USING btree (\"conversationId\")"
+  },
+  {
+    "type": "index",
+    "table": "Message",
+    "name": "Message_pkey",
+    "definition": "CREATE UNIQUE INDEX \"Message_pkey\" ON public.\"Message\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "Message",
+    "name": "Message_sentAt",
+    "definition": "CREATE INDEX \"Message_sentAt\" ON public.\"Message\" USING btree (\"sentAt\")"
+  },
+  {
+    "type": "index",
+    "table": "MessageFeedback",
+    "name": "pk_MessageFeedback",
+    "definition": "CREATE UNIQUE INDEX \"pk_MessageFeedback\" ON public.\"MessageFeedback\" USING btree (\"messageId\", \"userId\")"
+  },
+  {
+    "type": "index",
+    "table": "Parameter",
+    "name": "Parameter_pkey",
+    "definition": "CREATE UNIQUE INDEX \"Parameter_pkey\" ON public.\"Parameter\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "Parameter",
+    "name": "unique_Parameter_name",
+    "definition": "CREATE UNIQUE INDEX \"unique_Parameter_name\" ON public.\"Parameter\" USING btree (name)"
+  },
+  {
+    "type": "index",
+    "table": "PdfOcrResult",
+    "name": "PdfOcrResult_pkey",
+    "definition": "CREATE UNIQUE INDEX \"PdfOcrResult_pkey\" ON public.\"PdfOcrResult\" USING btree (\"fileBlobId\")"
+  },
+  {
+    "type": "index",
+    "table": "PermissionTarget",
+    "name": "PermissionTarget_pkey",
+    "definition": "CREATE UNIQUE INDEX \"PermissionTarget_pkey\" ON public.\"PermissionTarget\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "PermissionTargetWorkspace",
+    "name": "PermissionTargetWorkspace_workspaceId",
+    "definition": "CREATE INDEX \"PermissionTargetWorkspace_workspaceId\" ON public.\"PermissionTargetWorkspace\" USING btree (\"workspaceId\")"
+  },
+  {
+    "type": "index",
+    "table": "PermissionTargetWorkspace",
+    "name": "primary_PermissionTargetWorkspace",
+    "definition": "CREATE UNIQUE INDEX \"primary_PermissionTargetWorkspace\" ON public.\"PermissionTargetWorkspace\" USING btree (\"permissionTargetId\", \"workspaceId\")"
+  },
+  {
+    "type": "index",
+    "table": "Prompt",
+    "name": "Prompt_pkey",
+    "definition": "CREATE UNIQUE INDEX \"Prompt_pkey\" ON public.\"Prompt\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "Property",
+    "name": "Property_name_key",
+    "definition": "CREATE UNIQUE INDEX \"Property_name_key\" ON public.\"Property\" USING btree (name)"
+  },
+  {
+    "type": "index",
+    "table": "Property",
+    "name": "Property_pkey",
+    "definition": "CREATE UNIQUE INDEX \"Property_pkey\" ON public.\"Property\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "Satellite",
+    "name": "Satellite_pkey",
+    "definition": "CREATE UNIQUE INDEX \"Satellite_pkey\" ON public.\"Satellite\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "Satellite",
+    "name": "Satellite_userId",
+    "definition": "CREATE INDEX \"Satellite_userId\" ON public.\"Satellite\" USING btree (\"userId\")"
+  },
+  {
+    "type": "index",
+    "table": "Session",
+    "name": "Session_pkey",
+    "definition": "CREATE UNIQUE INDEX \"Session_pkey\" ON public.\"Session\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "Tool",
+    "name": "Tool_pkey",
+    "definition": "CREATE UNIQUE INDEX \"Tool_pkey\" ON public.\"Tool\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "ToolSecret",
+    "name": "ToolSecret_pkey",
+    "definition": "CREATE UNIQUE INDEX \"ToolSecret_pkey\" ON public.\"ToolSecret\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "ToolSecret",
+    "name": "idx_ToolSecret_toolId",
+    "definition": "CREATE INDEX \"idx_ToolSecret_toolId\" ON public.\"ToolSecret\" USING btree (\"toolId\")"
+  },
+  {
+    "type": "index",
+    "table": "ToolSecret",
+    "name": "unique_ToolSecret_toolId_key",
+    "definition": "CREATE UNIQUE INDEX \"unique_ToolSecret_toolId_key\" ON public.\"ToolSecret\" USING btree (\"toolId\", key)"
+  },
+  {
+    "type": "index",
+    "table": "User",
+    "name": "User_email_key",
+    "definition": "CREATE UNIQUE INDEX \"User_email_key\" ON public.\"User\" USING btree (email)"
+  },
+  {
+    "type": "index",
+    "table": "User",
+    "name": "User_name_key",
+    "definition": "CREATE UNIQUE INDEX \"User_name_key\" ON public.\"User\" USING btree (name)"
+  },
+  {
+    "type": "index",
+    "table": "User",
+    "name": "User_pkey",
+    "definition": "CREATE UNIQUE INDEX \"User_pkey\" ON public.\"User\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "UserParameterValue",
+    "name": "UserParameterValue_pkey",
+    "definition": "CREATE UNIQUE INDEX \"UserParameterValue_pkey\" ON public.\"UserParameterValue\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "UserParameterValue",
+    "name": "unique_UserParameterValue_userId_parameterId",
+    "definition": "CREATE UNIQUE INDEX \"unique_UserParameterValue_userId_parameterId\" ON public.\"UserParameterValue\" USING btree (\"userId\", \"parameterId\")"
+  },
+  {
+    "type": "index",
+    "table": "UserSecret",
+    "name": "UserSecret_pkey",
+    "definition": "CREATE UNIQUE INDEX \"UserSecret_pkey\" ON public.\"UserSecret\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "UserSecret",
+    "name": "idx_UserSecret_context",
+    "definition": "CREATE INDEX \"idx_UserSecret_context\" ON public.\"UserSecret\" USING btree (context)"
+  },
+  {
+    "type": "index",
+    "table": "UserSecret",
+    "name": "idx_UserSecret_label",
+    "definition": "CREATE INDEX \"idx_UserSecret_label\" ON public.\"UserSecret\" USING btree (label)"
+  },
+  {
+    "type": "index",
+    "table": "UserSecret",
+    "name": "unique_UserSecret_userId_context_type",
+    "definition": "CREATE UNIQUE INDEX \"unique_UserSecret_userId_context_type\" ON public.\"UserSecret\" USING btree (\"userId\", context, type)"
+  },
+  {
+    "type": "index",
+    "table": "UserTokenWindow",
+    "name": "UserTokenWindow_pkey",
+    "definition": "CREATE UNIQUE INDEX \"UserTokenWindow_pkey\" ON public.\"UserTokenWindow\" USING btree (\"userId\")"
+  },
+  {
+    "type": "index",
+    "table": "Workspace",
+    "name": "Workspace_pkey",
+    "definition": "CREATE UNIQUE INDEX \"Workspace_pkey\" ON public.\"Workspace\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "Workspace",
+    "name": "Workspace_slug_key",
+    "definition": "CREATE UNIQUE INDEX \"Workspace_slug_key\" ON public.\"Workspace\" USING btree (slug)"
+  },
+  {
+    "type": "index",
+    "table": "WorkspaceMember",
+    "name": "WorkspaceMember_pkey",
+    "definition": "CREATE UNIQUE INDEX \"WorkspaceMember_pkey\" ON public.\"WorkspaceMember\" USING btree (id)"
+  },
+  {
+    "type": "index",
+    "table": "kysely_migration",
+    "name": "kysely_migration_pkey",
+    "definition": "CREATE UNIQUE INDEX kysely_migration_pkey ON public.kysely_migration USING btree (name)"
+  },
+  {
+    "type": "index",
+    "table": "kysely_migration_lock",
+    "name": "kysely_migration_lock_pkey",
+    "definition": "CREATE UNIQUE INDEX kysely_migration_lock_pkey ON public.kysely_migration_lock USING btree (id)"
+  }
+]

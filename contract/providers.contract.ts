@@ -231,10 +231,10 @@ describe.each(cases)('$name', (testCase) => {
     expect((await world.alice.post('/api/chat', second)).status).toBe(200)
     expect(upstream.requests.length).toBeGreaterThanOrEqual(2)
     expect(describeUpstream(upstream.requests)).toMatchSnapshot()
-    expectRows(
+    await expectRows(
       world,
-      `select type, tokens, tokenDetails, model, errors from MessageAudit
-       where conversationId = ? order by type desc, sentAt`,
+      `select type, tokens, "tokenDetails", model, errors from "MessageAudit"
+       where "conversationId" = ? order by type desc, "sentAt"`,
       id
     )
   })

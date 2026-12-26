@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, beforeEach, expect } from 'vitest'
 import { Client, describeReply, type Reply } from './client'
-import { describeRows, queryDatabase } from './database'
+import { describeRows } from './database'
 import { Normalizer } from './normalize'
 import { type Backend, startBackend } from './server'
 
@@ -93,8 +93,8 @@ export const expectReply = (world: World, reply: Reply, status: number) => {
   return reply
 }
 
-export const expectRows = (world: World, sql: string, ...params: unknown[]) => {
-  const rows = queryDatabase(world.backend.sqlitePath, sql, ...params)
+export const expectRows = async (world: World, sql: string, ...params: unknown[]) => {
+  const rows = await world.backend.database.query(sql, ...params)
   expect(describeRows(rows, world.normalizer)).toMatchSnapshot()
   return rows
 }

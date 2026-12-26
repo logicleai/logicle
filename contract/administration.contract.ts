@@ -171,7 +171,7 @@ describe('settings', () => {
     const updated = await world.admin.patch('/api/settings', update)
     expectReply(world, updated, 204)
     expectReply(world, await world.admin.get('/api/settings'), 200)
-    expectRows(world, 'select name, value from Property order by name')
+    await expectRows(world, 'select name, value from "Property" order by name')
   })
 })
 
