@@ -1,7 +1,8 @@
-import { TextRun } from 'docx'
+import { MathRun, TextRun, XmlComponent } from 'docx'
 import type { IRunOptions } from 'docx'
 import { getFileWithId } from '@/models/file'
 import { canAccessFile } from '@/backend/lib/files/authorization'
+import { logger } from '@/lib/logging'
 import { storage } from '@/lib/storage'
 import { fileReadOptions } from '@/lib/storage/file-options'
 import { safeFetch } from '@/backend/lib/net/safeFetch'
@@ -308,6 +309,75 @@ function createLoadImageData(principal: AccessPrincipal) {
   }
 }
 
+/** Code without a language, or in an unknown one, is highlighted as plain text. */
+const codePlugin = (): RemarkDocxPlugin => {
+  const highlight = shikiPlugin({ theme: 'github-light' })
+  return async (pluginCtx) => {
+    const { code } = await highlight(pluginCtx)
+    if (!code) return {}
+    return {
+      code: (node, ctx) => code(node, ctx) ?? code({ ...node, lang: 'text' }, ctx),
+    }
+  }
+}
+
+/** Letters outside of a run, which the conversion of formulas leaves after an
+ * integral or a sum, are invisible in Word. */
+const putTextInRuns = (component: XmlComponent) => {
+  const { rootKey, root } = component as unknown as { rootKey: string; root: unknown[] }
+  if (rootKey === 'm:t') return
+  root.forEach((child, index) => {
+    if (child instanceof XmlComponent) putTextInRuns(child)
+    else if (typeof child === 'string' && rootKey.startsWith('m:')) root[index] = new MathRun(child)
+  })
+}
+
+const formulaPlugin = (): RemarkDocxPlugin => {
+  const convert = latexPlugin()
+  return async (pluginCtx) => {
+    const { math, inlineMath } = await convert(pluginCtx)
+    const repair = <T>(result: T): T => {
+      for (const component of [result].flat()) {
+        if (component instanceof XmlComponent) putTextInRuns(component)
+      }
+      return result
+    }
+    return {
+      math: math && ((node, ctx) => repair(math(node, ctx))),
+      inlineMath: inlineMath && ((node, ctx) => repair(inlineMath(node, ctx))),
+    }
+  }
+}
+
+/** Loads each picture on its own: one that cannot be read is left out. */
+const picturePlugin = (principal: AccessPrincipal): RemarkDocxPlugin => {
+  const include = imagePlugin({
+    load: createLoadImageData(principal),
+    fallbackSvg: fallbackSvgToBuffer,
+  })
+  return async (pluginCtx) => {
+    const pictures = new Map<string, MdastImage>()
+    visit(pluginCtx.root, 'image', (node: MdastImage) => {
+      pictures.set(node.url, node)
+    })
+    visit(pluginCtx.root, 'imageReference', (node) => {
+      const url = pluginCtx.definition(node.identifier)?.url
+      if (url) pictures.set(url, { type: 'image', url })
+    })
+    await Promise.all(
+      [...pictures.values()].map(async (picture) => {
+        const root: Root = { type: 'root', children: [picture as unknown as RootContent] }
+        try {
+          await include({ ...pluginCtx, root })
+        } catch (e) {
+          logger.warn('A picture cannot be read and is not in the exported document', e)
+        }
+      })
+    )
+    return {}
+  }
+}
+
 async function fallbackSvgToBuffer({ buffer }: { buffer: ArrayBuffer }) {
   return buffer
 }
@@ -327,9 +397,9 @@ export async function renderDocxFromMarkdown(
       thematicBreak: 'line',
       plugins: [
         coloredHtmlPlugin(),
-        latexPlugin(),
-        shikiPlugin({ theme: 'github-light' }),
-        imagePlugin({ load: createLoadImageData(principal), fallbackSvg: fallbackSvgToBuffer }),
+        formulaPlugin(),
+        codePlugin(),
+        picturePlugin(principal),
       ],
     })
 
