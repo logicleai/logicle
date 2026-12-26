@@ -21,6 +21,9 @@ const BCRYPT = /\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}/g
  */
 const looksRandom = (value: string) => /\d/.test(value) || (value.match(/[A-Z]/g)?.length ?? 0) >= 5
 
+/** The AI SDK makes ids of 16 letters and digits. Used only where an id is expected. */
+const isShortId = (value: string) => /^[A-Za-z0-9]{16}$/.test(value) && /[A-Z].*[A-Z]/.test(value)
+
 const isIdKey = (key: string) => /^(id|.*Id|ownerId|parent)$/.test(key)
 
 export class Normalizer {
@@ -70,7 +73,9 @@ export class Normalizer {
       // Generated ids that do not follow a known format are still ids.
       if (!isIdKey(key) || text !== input) return text
       const generated =
-        /^[\w-]{21}$/.test(input) || (/^[\w-]{16,}$/.test(input) && looksRandom(input))
+        /^[\w-]{21}$/.test(input) ||
+        isShortId(input) ||
+        (/^[\w-]{16,}$/.test(input) && looksRandom(input))
       return generated ? this.idPlaceholder(input) : text
     }
     if (Array.isArray(input)) return input.map((item) => this.value(item, key))
