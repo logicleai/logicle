@@ -254,3 +254,28 @@ describe('the estimate of a message', () => {
     expect(Math.abs((await draftOf([foreign])) - 565)).toBeLessThan(15)
   })
 })
+
+describe('an assistant update', () => {
+  it('keeps the fields that an update leaves out', async () => {
+    const contextCompression = { preset: 'aggressive', triggerAtTokens: 500 }
+    const draft = { name: 'Long talks', contextCompression, versionName: 'v1' }
+    const { assistantId } = await createAssistant(world.alice, backendId, draft)
+    const url = `/api/assistants/${assistantId}`
+    const before = (await world.alice.get(url)).json()
+
+    // Nothing to change: the draft stays the published version.
+    expect((await world.alice.patch(url, {})).status).toBe(204)
+    expect((await world.alice.get(url)).json()).toEqual(before)
+
+    expect((await world.alice.patch(url, { name: 'Longer talks' })).status).toBe(204)
+    const { id, updatedAt, ...after } = (await world.alice.get(url)).json()
+    expect(after).toEqual({
+      ...Object.fromEntries(Object.entries(before).filter(([key]) => key in after)),
+      name: 'Longer talks',
+      pendingChanges: true,
+    })
+    expect(after.contextCompression).toEqual(contextCompression)
+    expect((await world.alice.patch(url, { contextCompression: null })).status).toBe(204)
+    expect((await world.alice.get(url)).json().contextCompression).toBeNull()
+  })
+})

@@ -123,6 +123,10 @@ export const insertableAssistantDraftSchema = assistantDraftSchema
 
 export const updateableAssistantDraftSchema = insertableAssistantDraftSchema
   .partial()
+  .extend({
+    // Without the default, which would remove the compression in every update.
+    contextCompression: contextCompressionConfigSchema.optional(),
+  })
   .meta({ id: 'UpdateableAssistantDraft' })
 
 export const updateableAssistantVisibilitySchema = z
