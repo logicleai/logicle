@@ -98,6 +98,48 @@ describe('OIDC login', () => {
     await expectRows(world, `select "authMethod" from "Session" order by "createdAt" desc limit 1`)
   })
 
+  const logInAs = async (claims: Record<string, unknown>) => {
+    oidc.setClaims(claims)
+    const { client, location } = await begin()
+    const state = location.searchParams.get('state')
+    const reply = await client.get(`/api/oauth/oidc?code=c&state=${state}`)
+    return { client, reply }
+  }
+  const nameAfter = async (claims: Record<string, unknown>) => {
+    const { client, reply } = await logInAs(claims)
+    expect(reply.status, reply.text).toBe(303)
+    const { id, name, email } = (await client.get('/api/me/profile')).json()
+    return { id: id as string, name, email }
+  }
+
+  it('names the user as the provider does', async () => {
+    const parts = { sub: 'p', email: 'parts@example.com', given_name: 'Ada', family_name: ' King ' }
+    expect(await nameAfter(parts)).toMatchObject({ name: 'Ada King' })
+  })
+
+  it('completes a missing name later, and respects the one given by the administrator', async () => {
+    const email = 'late@example.com'
+    const { id, name } = await nameAfter({ sub: 'l', email })
+    expect(name).toBe('late')
+    expect((await nameAfter({ sub: 'l', email, name: 'Late  Name' })).name).toBe('Late Name')
+    const renamed = await world.admin.patch(`/api/users/${id}`, { name: 'Chosen' })
+    expect(renamed.status, renamed.text).toBeLessThan(300)
+    expect(await nameAfter({ sub: 'l', email, name: 'Another' })).toMatchObject({ id, name: 'Chosen' })
+  })
+
+  it('lets two people have the same name', async () => {
+    const claims = { sub: 'h1', email: 'homonym-1@example.com', name: 'Same Name' }
+    expect((await nameAfter(claims)).name).toBe('Same Name')
+    const second = { sub: 'h2', email: 'homonym-2@example.com', name: 'Same Name' }
+    expect((await nameAfter(second)).name).toMatch(/^Same Name-[\w-]{8}$/)
+    // The same when the name is learned at a later login.
+    const third = { sub: 'h3', email: 'homonym-3@example.com' }
+    expect((await nameAfter(third)).name).toBe('homonym-3')
+    const { name } = await nameAfter({ ...third, name: 'Same Name' })
+    expect(name).toMatch(/^Same Name-[\w-]{8}$/)
+    expect((await nameAfter({ ...third, name: 'Same Name' })).name).toBe(name)
+  })
+
   it('rejects a forged state', async () => {
     const { client } = await begin()
     expectReply(world, await client.get('/api/oauth/oidc?code=code-1&state=forged'), 400)
