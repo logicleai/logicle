@@ -13,6 +13,16 @@ export const queryDatabase = (sqlitePath: string, sql: string, ...params: unknow
   }
 }
 
+/** Prepares a state that the API can only reach by chance, such as equal timestamps. */
+export const changeDatabase = (sqlitePath: string, sql: string, ...params: unknown[]) => {
+  const db = new Database(sqlitePath)
+  try {
+    db.prepare(sql).run(...params)
+  } finally {
+    db.close()
+  }
+}
+
 const isJsonText = (value: unknown): value is string =>
   typeof value === 'string' && /^[[{]/.test(value)
 

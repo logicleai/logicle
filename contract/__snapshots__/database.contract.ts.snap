@@ -358,7 +358,7 @@ exports[`creates this schema 1`] = `
   },
   {
     "name": "Session",
-    "sql": "CREATE TABLE "Session" ("id" text not null primary key, "userId" text not null, "authMethod" text default 'password' not null, "idpConnectionId" text references "IdpConnection" ("id"), "lastSeenAt" text, "userAgent" text, "ipAddress" text, "createdAt" text default '<date>' not null, "expiresAt" timestamp not null, constraint "fk_Session_User" foreign key ("userId") references "User" ("id") on delete cascade, constraint "fk_Session_IdpConnection" foreign key ("idpConnectionId") references "IdpConnection" ("id"))",
+    "sql": "CREATE TABLE "Session" ("id" text not null primary key, "userId" text not null, "authMethod" text default 'password' not null, "idpConnectionId" text references "IdpConnection" ("id"), "lastSeenAt" text, "userAgent" text, "ipAddress" text, "createdAt" text not null, "expiresAt" timestamp not null, constraint "fk_Session_User" foreign key ("userId") references "User" ("id") on delete cascade, constraint "fk_Session_IdpConnection" foreign key ("idpConnectionId") references "IdpConnection" ("id"))",
     "table": "Session",
     "type": "table",
   },
@@ -487,5 +487,6 @@ exports[`records these migrations 1`] = `
   "20260916-permission_targets",
   "20260916.2-satellite_tool_removal",
   "20261210-pdf-ocr-result",
+  "20261226-session_created_at_default",
 ]
 `;

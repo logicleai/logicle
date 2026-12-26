@@ -747,37 +747,24 @@ exports[`tools > expose the knowledge box status 3`] = `
 }
 `;
 
-exports[`tools > validate the configuration on update but not on creation 1`] = `
+exports[`tools > validate the configuration on creation and on update 1`] = `
 {
   "body": {
-    "capability": false,
-    "configuration": {},
-    "createdAt": "<date>",
-    "description": "Tells the time",
-    "icon": null,
-    "id": "<id:1>",
-    "name": "Clock",
-    "promptFragment": "Use the clock.",
-    "provisioned": false,
-    "sharing": {
-      "type": "public",
+    "error": {
+      "message": "Invalid tool configuration",
+      "values": {},
     },
-    "tags": [
-      "time",
-    ],
-    "type": "mcp",
-    "updatedAt": "<date>",
   },
   "headers": {
     "content-type": "application/json",
     "x-robots-tag": "noindex, nofollow, noarchive",
   },
   "request": "POST /api/tools",
-  "status": 201,
+  "status": 400,
 }
 `;
 
-exports[`tools > validate the configuration on update but not on creation 2`] = `
+exports[`tools > validate the configuration on creation and on update 2`] = `
 {
   "body": {
     "error": {
@@ -997,7 +984,7 @@ exports[`workspaces > cover the whole lifecycle 11`] = `
 {
   "body": {
     "error": {
-      "message": "Internal server error",
+      "message": "Requested data is not available",
       "values": {},
     },
   },
@@ -1006,6 +993,74 @@ exports[`workspaces > cover the whole lifecycle 11`] = `
     "x-robots-tag": "noindex, nofollow, noarchive",
   },
   "request": "GET /api/workspaces/<id:1>",
-  "status": 500,
+  "status": 404,
+}
+`;
+
+exports[`workspaces > cover the whole lifecycle 12`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/workspaces/<id:1>",
+  "status": 404,
+}
+`;
+
+exports[`workspaces > cover the whole lifecycle 13`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/workspaces/<id:1>/members",
+  "status": 404,
+}
+`;
+
+exports[`workspaces > cover the whole lifecycle 14`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/workspaces/<id:1>/members/<alice>",
+  "status": 404,
+}
+`;
+
+exports[`workspaces > cover the whole lifecycle 15`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/workspaces/<id:1>/members?memberId=<bob>",
+  "status": 404,
 }
 `;

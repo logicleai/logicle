@@ -42,19 +42,6 @@ A run with `CONTRACT_REQUIRE_ALL_ENDPOINTS=1`, as in the scripts above, also
 fails when an endpoint never answered successfully. If a success path cannot be
 reached offline, record the reason in `contract/coverage-exceptions.ts`.
 
-## Defects recorded as current behavior
-
-The suite fixes what the backend does today, including these defects. Correct
-them in a change of their own, not as a side effect of other work.
-
-- `GET /api/workspaces/{id}` answers 500, not 404, for a missing workspace.
-- `GET /api/backends/{id}/models` always returns an empty list: it compares
-  model ids with the provider type.
-- `POST /api/tools` accepts an invalid MCP configuration that `PATCH` rejects.
-- The default of `Session.createdAt` is the moment the migration ran.
-- `getLastSentMessage` orders by `sentAt` alone, so two messages stored in the
-  same millisecond make the shared "last message" ambiguous.
-
 ## Not covered yet
 
 - PostgreSQL: the suite runs on SQLite only. `smoke.ts` covers both.

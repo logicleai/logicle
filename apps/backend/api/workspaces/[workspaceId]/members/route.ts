@@ -1,5 +1,5 @@
 import { KnownDbErrorCode, interpretDbException } from '@/db/exception'
-import { conflict, noBody, ok, operation, responseSpec, errorSpec } from '@/lib/routes'
+import { conflict, noBody, notFound, ok, operation, responseSpec, errorSpec } from '@/lib/routes'
 import {
   addWorkspaceMember,
   getWorkspace,
@@ -27,10 +27,13 @@ export const DELETE = operation({
   querySchema: z.object({
     memberId: z.string().optional(),
   }),
-  responses: [responseSpec(204)] as const,
+  responses: [responseSpec(204), errorSpec(404)] as const,
   implementation: async ({ params, query }) => {
     const memberId = query.memberId ?? ''
     const workspace = await getWorkspace({ workspaceId: params.workspaceId })
+    if (!workspace) {
+      return notFound()
+    }
     await removeWorkspaceMember(workspace.id, memberId)
     return noBody()
   },
@@ -41,9 +44,12 @@ export const POST = operation({
   description: 'Add members to a workspace.',
   authentication: 'admin',
   requestBodySchema: dto.insertableWorkspaceMemberSchema.array(),
-  responses: [responseSpec(204), errorSpec(409)] as const,
+  responses: [responseSpec(204), errorSpec(404), errorSpec(409)] as const,
   implementation: async ({ params, body }) => {
     const workspace = await getWorkspace({ workspaceId: params.workspaceId })
+    if (!workspace) {
+      return notFound()
+    }
     const newMembers = body
     try {
       for (const newMember of newMembers) {

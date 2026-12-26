@@ -140,14 +140,25 @@ export const getConversationWithBackendAssistant = async (
   }
 }
 
+/**
+ * Messages of one turn can share the same millisecond. Among those, the last one
+ * is the one no other continues; the id only makes the choice stable for siblings.
+ */
 export const getLastSentMessage = async (conversationId: dto.Conversation['id']) => {
-  return await db
+  const latest = await db
     .selectFrom('Message')
     .selectAll()
-    .orderBy('sentAt', 'desc')
     .where('conversationId', '=', conversationId)
-    .limit(1)
-    .executeTakeFirst()
+    .where('sentAt', '=', (eb) =>
+      eb
+        .selectFrom('Message as m')
+        .select((e) => e.fn.max('m.sentAt').as('sentAt'))
+        .where('m.conversationId', '=', conversationId)
+    )
+    .orderBy('id')
+    .execute()
+  const continued = new Set(latest.map((message) => message.parent))
+  return latest.find((message) => !continued.has(message.id)) ?? latest[0]
 }
 
 export const getConversationMessage = async (messageId: string) => {

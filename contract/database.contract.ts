@@ -9,8 +9,6 @@ import { signIn, useWorld } from './harness/world'
 const world = useWorld()
 
 it('creates this schema', () => {
-  // Known defect, kept as is: the default of Session.createdAt is the moment the
-  // migration ran, frozen into the schema. The normalizer hides that instant.
   const schema = describeSchema(world.backend.sqlitePath)
   expect(world.normalizer.value(schema)).toMatchSnapshot()
 })

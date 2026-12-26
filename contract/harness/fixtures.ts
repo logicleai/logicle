@@ -59,8 +59,6 @@ export const userMessage = (
   role: 'user',
   content,
   attachments: [],
-  // Clients send this. Without it a mocked answer can share the question's
-  // millisecond, and "the last message" becomes ambiguous.
   sentAt: new Date(Date.now() - 1_000).toISOString(),
   ...overrides,
 })

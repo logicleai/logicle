@@ -8,6 +8,7 @@ import {
   uploadFile,
   userMessage,
 } from './harness/fixtures'
+import { changeDatabase } from './harness/database'
 import { expectReply, expectRows, useWorld } from './harness/world'
 
 const world = useWorld({ ENABLE_CHAT_FOLDERS: '1' })
@@ -270,4 +271,25 @@ describe('analytics', () => {
     expectReply(world, activity, 200)
     expectReply(world, await world.admin.get('/api/analytics/usage?period=custom'), 400)
   })
+})
+
+// Last in the file, because the analytics above count every message.
+describe('messages of the same millisecond', () => {
+  // Ids sort before and after any generated one, so an id cannot decide by luck.
+  it.each(['-first', 'zzzzz-last'])(
+    'are shared up to the last one (question %s)',
+    async (questionId) => {
+      const id = await createConversation(world.alice, assistantId, 'Tie')
+      await world.alice.post('/api/chat', userMessage(id, questionId, 'Same millisecond'))
+      changeDatabase(
+        world.backend.sqlitePath,
+        'update "Message" set "sentAt" = ? where "conversationId" = ?',
+        '2026-01-01T00:00:00.000Z',
+        id
+      )
+      const share = (await world.alice.post(`/api/conversations/${id}/share`)).json()
+      const messages = (await world.bob.get(`/api/share/${share.id}/messages`)).json()
+      expect(messages.map(({ role }: any) => role)).toEqual(['user', 'assistant'])
+    }
+  )
 })

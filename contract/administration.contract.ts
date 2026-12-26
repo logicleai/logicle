@@ -31,8 +31,12 @@ describe('workspaces', () => {
     expectReply(world, removed, removed.status)
     expectReply(world, await world.admin.get(`${url}/members`), 200)
     expectReply(world, await world.admin.delete(url), 204)
-    // Known defect, kept as is: a missing workspace is an internal error, not a 404.
-    expectReply(world, await world.admin.get(url), 500)
+    expectReply(world, await world.admin.get(url), 404)
+    expectReply(world, await world.admin.put(url, { name: 'R&D' }), 404)
+    expectReply(world, await world.admin.post(`${url}/members`, members), 404)
+    const member = `${url}/members/${world.aliceId}`
+    expectReply(world, await world.admin.patch(member, { role: 'ADMIN' }), 404)
+    expectReply(world, await world.admin.delete(`${url}/members?memberId=${world.bobId}`), 404)
   })
 })
 
@@ -53,9 +57,11 @@ describe('backends', () => {
     const updated = await world.admin.patch(url, update)
     expectReply(world, updated, updated.status)
     expect((await world.admin.get(url)).json().name).toBe('OpenAI EU')
-    // Known defect, kept as is: the filter compares model ids with the provider type.
-    expect((await world.alice.get(`${url}/models`)).json()).toEqual([])
-    expect((await world.alice.get('/api/backends/models')).json()).toHaveLength(1)
+    const [{ models }] = (await world.alice.get('/api/backends/models')).json()
+    expect(models.length).toBeGreaterThan(0)
+    expect((await world.alice.get(`${url}/models`)).json()).toEqual(
+      models.map((model: any) => ({ id: model.id, name: model.name, providerType: 'openai' }))
+    )
     expectReply(world, await world.admin.delete(url), 204)
     expectReply(world, await world.admin.get(url), 404)
   })
@@ -128,13 +134,20 @@ describe('tools', () => {
     }
   })
 
-  it('validate the configuration on update but not on creation', async () => {
-    // Known defect, kept as is: creation stores a configuration that update rejects.
+  it('validate the configuration on creation and on update', async () => {
     const invalid = { configuration: {} }
-    const created = await world.admin.post('/api/tools', tool({ type: 'mcp', ...invalid }))
-    expectReply(world, created, 201)
-    const updated = await world.admin.patch(`/api/tools/${created.json().id}`, invalid)
-    expectReply(world, updated, updated.status)
+    const before = (await world.admin.get('/api/tools')).json().length
+    const rejected = await world.admin.post('/api/tools', tool({ type: 'mcp', ...invalid }))
+    expectReply(world, rejected, 400)
+    expect((await world.admin.get('/api/tools')).json()).toHaveLength(before)
+
+    const configuration = {
+      url: 'https://mcp.example.com/mcp',
+      authentication: { type: 'none' },
+    }
+    const created = await world.admin.post('/api/tools', tool({ type: 'mcp', configuration }))
+    expect(created.status).toBe(201)
+    expectReply(world, await world.admin.patch(`/api/tools/${created.json().id}`, invalid), 400)
   })
 
   it('expose the knowledge box status', async () => {

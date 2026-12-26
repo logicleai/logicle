@@ -29,7 +29,7 @@ export const GET = operation({
     }
     return ok(
       llmModels
-        .filter((m) => m.id === backend.providerType)
+        .filter((m) => m.provider === backend.providerType)
         .map((m) => ({ id: m.id, name: m.name, providerType: String(backend.providerType) }))
     )
   },
