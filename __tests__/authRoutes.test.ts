@@ -44,7 +44,8 @@ const mocks = vi.hoisted(() => ({
   setRootSpanUser: vi.fn(),
 }))
 
-vi.mock('openid-client', () => ({
+vi.mock('openid-client', async (importActual) => ({
+  ...(await importActual<typeof import('openid-client')>()),
   discovery: mocks.discovery,
   randomPKCECodeVerifier: mocks.randomPKCECodeVerifier,
   calculatePKCECodeChallenge: mocks.calculatePKCECodeChallenge,
