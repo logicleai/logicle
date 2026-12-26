@@ -175,6 +175,8 @@ export const getConversationMessages = async (conversationId: dto.Conversation['
     .selectFrom('Message')
     .selectAll()
     .where('conversationId', '=', conversationId)
+    .orderBy('sentAt')
+    .orderBy('id')
     .execute()
   return msgs.map(dtoMessageFromDbMessage)
 }
@@ -185,6 +187,8 @@ export const getConversationsMessages = async (conversationIds: dto.Conversation
     .selectFrom('Message')
     .selectAll()
     .where('conversationId', 'in', conversationIds)
+    .orderBy('sentAt')
+    .orderBy('id')
     .execute()
   return msgs.map(dtoMessageFromDbMessage)
 }

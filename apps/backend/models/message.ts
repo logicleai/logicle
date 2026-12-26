@@ -60,7 +60,8 @@ export const getMessages = async (conversationId: string) => {
     .selectFrom('Message')
     .selectAll()
     .where('conversationId', '=', conversationId)
-    .orderBy('sentAt', 'asc')
+    .orderBy('sentAt')
+    .orderBy('id')
     .execute()
   return msgs.map(dtoMessageFromDbMessage)
 }
