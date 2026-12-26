@@ -102,7 +102,7 @@ export const materializeFile = async (params: MaterializeFileParams): Promise<Fi
         id: fileId,
         name: params.name,
         path: fileBlob.path,
-        type: fileBlob.type,
+        type: params.mimeType,
         origin: 'generated',
         size: fileBlob.size,
         uploaded: 1,

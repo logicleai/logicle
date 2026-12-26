@@ -121,6 +121,16 @@ describe('cachingExtractor', () => {
     expect(mockOcr).not.toHaveBeenCalled()
   })
 
+  test('does not reuse the text of a file with the same bytes and another type', async () => {
+    extractor.mockResolvedValueOnce('read as text').mockResolvedValueOnce('read as a sheet')
+    const read = (type: string) =>
+      cachingExtractor.extractFromFile({ id: type, path: '/tmp/shared', name: 'f', type } as any)
+
+    await expect(read('text/plain')).resolves.toBe('read as text')
+    await expect(read('application/vnd.ms-excel')).resolves.toBe('read as a sheet')
+    await expect(read('text/plain')).resolves.toBe('read as text')
+  })
+
   test('returns undefined without caching when extraction produces no text', async () => {
     const { findExtractor } = await import('@/lib/textextraction')
     vi.mocked(findExtractor).mockReturnValueOnce(emptyExtractor as any)

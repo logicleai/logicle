@@ -8,6 +8,9 @@ import { nanoid } from 'nanoid'
  * Inserts or reuses a FileBlob row for the given content hash, then marks the
  * File row as uploaded and links it to the canonical blob. If a blob with the
  * same hash already existed, the redundant storage object is deleted.
+ *
+ * The File keeps its own type: the blob has the type of whoever uploaded those
+ * bytes first, possibly another user who declared something else.
  */
 export const finalizeUploadedFile = async (params: {
   fileId: string
@@ -51,7 +54,6 @@ export const finalizeUploadedFile = async (params: {
       uploaded: 1,
       fileBlobId: blob.id,
       path: blob.path,
-      type: blob.type,
       size: blob.size,
       encrypted: isFileEncrypted(blob.encryption) ? 1 : 0,
     } as any)
