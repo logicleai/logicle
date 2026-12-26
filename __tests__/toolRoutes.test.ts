@@ -16,6 +16,7 @@ vi.mock('@/backend/lib/tools/configSchema', () => ({ toolConfigSchema: mocks.too
 vi.mock('@/backend/lib/tools/configSecrets', () => ({
   extractSecretsFromConfig: mocks.extractSecretsFromConfig,
   maskSecretsInConfig: vi.fn(),
+  restoreMaskedSecrets: (_schema: unknown, config: unknown) => config,
 }))
 vi.mock('@/models/toolSecrets', () => ({ upsertToolSecret: mocks.upsertToolSecret }))
 
