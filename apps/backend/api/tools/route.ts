@@ -1,6 +1,7 @@
 import { error, ok, operation, responseSpec, errorSpec } from '@/lib/routes'
 import { logger } from '@/lib/logging'
 import { createTool, getTools } from '@/models/tool'
+import { toolConfigSchema } from '@/backend/lib/tools/configSchema'
 import { insertableToolSchema, toolSchema } from '@/types/dto/tool'
 
 export const GET = operation({
@@ -18,8 +19,12 @@ export const POST = operation({
   description: 'Create a new tool.',
   authentication: 'admin',
   requestBodySchema: insertableToolSchema,
-  responses: [responseSpec(201, toolSchema), errorSpec(500)] as const,
+  responses: [responseSpec(201, toolSchema), errorSpec(400), errorSpec(500)] as const,
   implementation: async ({ body, session }) => {
+    const schema = await toolConfigSchema(body.type, body.configuration)
+    if (schema && !schema.safeParse(body.configuration).success) {
+      return error(400, 'Invalid tool configuration')
+    }
     try {
       const created = await createTool(body, session.userId)
       return ok(created, 201)
