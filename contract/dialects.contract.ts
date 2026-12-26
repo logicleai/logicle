@@ -101,3 +101,45 @@ it.each([
   expect(reply.status).toBe(200)
   expect(reply.json().items).toHaveLength(count)
 })
+
+it('the messages of a conversation come oldest first', async () => {
+  const id = await createConversation(world.alice, assistantId, 'Chronology')
+  for (const messageId of ['order-b', 'order-a', 'order-c']) {
+    await world.alice.post('/api/chat', userMessage(id, messageId, 'Hello'))
+  }
+  // Rewriting a row moves it to the end of a PostgreSQL table.
+  for (const [messageId, sentAt] of [
+    ['order-c', '2024-01-01T00:00:00.000Z'],
+    ['order-b', '2024-01-02T00:00:00.000Z'],
+    ['order-a', '2024-01-02T00:00:00.000Z'],
+  ]) {
+    await world.backend.database.change(
+      'update "Message" set "sentAt" = ? where id = ?',
+      sentAt,
+      messageId
+    )
+  }
+  const questions = (messages: any[]) =>
+    messages.filter(({ role }) => role === 'user').map((message) => message.id)
+  const expected = ['order-c', 'order-a', 'order-b']
+  const listed = await world.alice.get(`/api/conversations/${id}/messages`)
+  expect(questions(listed.json())).toEqual(expected)
+  const found = await world.alice.post('/api/conversations/search?query=Chronology')
+  expect(questions(found.json()[0].messages)).toEqual(expected)
+})
+
+// Ids sort before and after any generated one, so an id cannot decide by luck.
+it.each(['-question', 'zzzzz-question'])(
+  'an answer of the same millisecond follows its question (%s)',
+  async (questionId) => {
+    const id = await createConversation(world.alice, assistantId, 'Tie')
+    await world.alice.post('/api/chat', userMessage(id, questionId, 'Hello'))
+    await world.backend.database.change(
+      'update "Message" set "sentAt" = ? where "conversationId" = ?',
+      '2024-01-01T00:00:00.000Z',
+      id
+    )
+    const listed = await world.alice.get(`/api/conversations/${id}/messages`)
+    expect(listed.json().map(({ role }: any) => role)).toEqual(['user', 'assistant'])
+  }
+)
