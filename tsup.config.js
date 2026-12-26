@@ -18,6 +18,22 @@ const noExternal = Object.keys(pkg.dependencies ?? {}).filter(
   (dep) => !explicitExternal.includes(dep)
 )
 
+// With code splitting, esbuild exports only `default` from a CommonJS module that is
+// imported dynamically. gaxios (Google authentication) reads a named export that way,
+// and fails when an HTTPS proxy is configured.
+const gaxiosProxyAgent = {
+  name: 'gaxios-proxy-agent',
+  setup(build) {
+    build.onLoad({ filter: /gaxios[\\/]build[\\/].*gaxios\.js$/ }, ({ path }) => ({
+      contents: readFileSync(path, 'utf-8').replace(
+        "await import('https-proxy-agent')",
+        "require('https-proxy-agent')"
+      ),
+      loader: 'js',
+    }))
+  },
+}
+
 export default defineConfig({
   entry: {
     server: 'apps/backend/server.ts',
@@ -41,4 +57,5 @@ export default defineConfig({
   },
   external: [/^next(?:\/.*)?$/, ...explicitExternal.slice(1)],
   noExternal,
+  esbuildPlugins: [gaxiosProxyAgent],
 })

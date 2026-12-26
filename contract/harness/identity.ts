@@ -9,15 +9,15 @@ import path from 'node:path'
 const sha256 = (value: string) => crypto.createHash('sha256').update(value)
 
 /** A throwaway key pair, generated per run so that no private key is committed. */
-export const createCertificate = () => {
+export const createCertificate = (names = ['localhost']) => {
   const directory = mkdtempSync(path.join(os.tmpdir(), 'logicle-contract-tls-'))
   const certificatePath = path.join(directory, 'cert.pem')
   const keyPath = path.join(directory, 'key.pem')
   execFileSync(
     'openssl',
     [
-      ...['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-subj', '/CN=localhost'],
-      ...['-addext', 'subjectAltName=DNS:localhost', '-keyout', keyPath, '-out', certificatePath],
+      ...['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2', '-subj', `/CN=${names[0]}`],
+      ...['-addext', `subjectAltName=${names.map((name) => `DNS:${name}`)}`, '-keyout', keyPath, '-out', certificatePath],
     ],
     { stdio: 'ignore' }
   )

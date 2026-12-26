@@ -1,5 +1,8 @@
 import http from 'node:http'
-import type { AddressInfo } from 'node:net'
+import https from 'node:https'
+import net, { type AddressInfo } from 'node:net'
+import type { Duplex } from 'node:stream'
+import { createCertificate } from './identity'
 import type { Normalizer } from './normalize'
 
 export interface UpstreamRequest {
@@ -19,10 +22,20 @@ export interface UpstreamReply {
 
 type Responder = (request: UpstreamRequest) => UpstreamReply | Promise<UpstreamReply>
 
-/** A service on localhost that records what it receives and plays back a script. */
-export const startUpstream = async (respond: Responder) => {
-  const requests: UpstreamRequest[] = []
-  const server = http.createServer(async (req, res) => {
+const listen = async (server: http.Server) => {
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
+  return (server.address() as AddressInfo).port
+}
+
+const close = (server: http.Server) =>
+  new Promise<void>((resolve) => {
+    server.close(() => resolve())
+    server.closeAllConnections()
+  })
+
+const playback =
+  (respond: Responder, requests: UpstreamRequest[]): http.RequestListener =>
+  async (req, res) => {
     const chunks: Buffer[] = []
     for await (const chunk of req) chunks.push(chunk as Buffer)
     const bytes = Buffer.concat(chunks)
@@ -43,16 +56,64 @@ export const startUpstream = async (respond: Responder) => {
     const { status = 200, headers = {}, body } = reply
     res.writeHead(status, { 'content-type': 'application/json', ...headers })
     res.end(body)
+  }
+
+/** A service on localhost that records what it receives and plays back a script. */
+export const startUpstream = async (respond: Responder) => {
+  const requests: UpstreamRequest[] = []
+  const server = http.createServer(playback(respond, requests))
+  const port = await listen(server)
+  return { origin: `http://127.0.0.1:${port}`, requests, close: () => close(server) }
+}
+
+/**
+ * Plays public hosts whose URLs are fixed in the server under test. The server
+ * reaches them through its HTTPS proxy, which ends the TLS connection here with
+ * a certificate the server was told to trust. Other hosts are refused.
+ */
+export const startInternet = async (hosts: string[], respond: Responder) => {
+  const requests: UpstreamRequest[] = []
+  const certificate = createCertificate(hosts)
+  const tls = { cert: certificate.certificate, key: certificate.key }
+  const server = https.createServer(tls, playback(respond, requests))
+  const port = await listen(server)
+  const tunnels = new Set<Duplex>()
+  const proxy = http.createServer((_req, res) => res.writeHead(502).end())
+  proxy.on('connect', (req, client: Duplex, head) => {
+    const [host] = String(req.url).split(':')
+    if (!hosts.includes(host)) return client.end('HTTP/1.1 502 Unknown host\r\n\r\n')
+    const target = net.connect(port, '127.0.0.1', () => {
+      client.write('HTTP/1.1 200 Connected\r\n\r\n')
+      target.write(head)
+      client.pipe(target).pipe(client)
+    })
+    for (const [socket, other] of [
+      [client, target],
+      [target, client],
+    ]) {
+      tunnels.add(socket)
+      socket.on('error', () => other.destroy())
+      socket.on('close', () => {
+        tunnels.delete(socket)
+        other.destroy()
+      })
+    }
   })
-  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
+  const proxyUrl = `http://127.0.0.1:${await listen(proxy)}`
   return {
-    origin: `http://127.0.0.1:${(server.address() as AddressInfo).port}`,
     requests,
-    close: () =>
-      new Promise<void>((resolve) => {
-        server.close(() => resolve())
-        server.closeAllConnections()
-      }),
+    key: certificate.key,
+    /** Makes a server use this internet. */
+    environment: {
+      HTTPS_PROXY: proxyUrl,
+      NODE_EXTRA_CA_CERTS: certificate.certificatePath,
+      SSL_CERT_FILE: certificate.certificatePath,
+    },
+    close: async () => {
+      for (const tunnel of tunnels) tunnel.destroy()
+      await Promise.all([close(server), close(proxy)])
+      certificate.dispose()
+    },
   }
 }
 
@@ -102,8 +163,11 @@ export const describeUpstream = (requests: UpstreamRequest[], normalizer: Normal
     requests.map(async (request) => {
       const { method, path, headers, body } = request
       const isForm = String(headers['content-type']).startsWith('multipart/form-data')
+      const host = String(headers.host)
       return {
         method,
+        // Services on localhost are told apart by their path.
+        ...(host.startsWith('127.0.0.1') ? {} : { host }),
         path: normalizer.text(path),
         headers: Object.fromEntries(
           RELEVANT_HEADERS.filter((name) => headers[name] !== undefined).map((name) => [

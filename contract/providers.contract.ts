@@ -5,6 +5,8 @@ import { openAiAnswer } from './harness/model'
 import {
   describeUpstream,
   eventStream,
+  json,
+  startInternet,
   startUpstream,
   type UpstreamReply,
   type UpstreamRequest,
@@ -75,11 +77,25 @@ const answerFor = (request: UpstreamRequest, text: string): UpstreamReply => {
 
 let respond: (request: UpstreamRequest) => UpstreamReply
 const upstream = await startUpstream((request) => respond(request))
-afterAll(() => upstream.close())
+const internet = await startInternet(
+  [
+    'api.perplexity.ai',
+    'generativelanguage.googleapis.com',
+    'us-central1-aiplatform.googleapis.com',
+    'oauth2.googleapis.com',
+    'www.googleapis.com',
+  ],
+  (request) => {
+    if (!/token$/.test(request.path)) return respond(request)
+    return json({ access_token: 'vertex-token', token_type: 'Bearer', expires_in: 3600 })
+  }
+)
+afterAll(() => Promise.all([upstream.close(), internet.close()]))
 
 const world = useWorld({
   OPENAI_BASE_URL: `${upstream.origin}/openai/v1`,
   ANTHROPIC_BASE_URL: `${upstream.origin}/anthropic/v1`,
+  ...internet.environment,
 })
 
 const cases = [
@@ -91,17 +107,29 @@ const cases = [
   { name: 'logiclecloud anthropic', provider: 'logiclecloud', owner: 'anthropic' },
   { name: 'logiclecloud google', provider: 'logiclecloud', owner: 'google' },
   { name: 'logiclecloud perplexity', provider: 'logiclecloud', owner: 'perplexity' },
+  { name: 'google ai studio', provider: 'google-ai-studio', model: 'gemini-2.5-pro' },
+  { name: 'google ai studio reasoning', provider: 'google-ai-studio', model: 'gemini-3.1-pro', reasoning: 'low' },
+  { name: 'vertex', provider: 'gcp-vertex', model: 'gemini-2.5-flash' },
+  { name: 'perplexity', provider: 'perplexity', model: 'sonar' },
+  { name: 'perplexity reasoning', provider: 'perplexity', model: 'sonar-reasoning-pro', reasoning: 'high' },
 ] as const
 
+const credentials = JSON.stringify({
+  type: 'service_account',
+  project_id: 'contract-project',
+  private_key_id: 'k1',
+  private_key: internet.key,
+  client_email: 'vertex@contract-project.iam.gserviceaccount.com',
+})
 const backends: Record<string, string> = {}
 let toolId: string
 
 beforeAll(async () => {
-  for (const providerType of ['openai', 'anthropic', 'logiclecloud']) {
+  for (const providerType of new Set(cases.map(({ provider }) => provider))) {
     const reply = await world.admin.post('/api/backends', {
       providerType,
       name: providerType,
-      apiKey: `${providerType}-key`,
+      ...(providerType === 'gcp-vertex' ? { credentials } : { apiKey: `${providerType}-key` }),
       ...(providerType === 'logiclecloud' ? { endPoint: `${upstream.origin}/cloud` } : {}),
     })
     if (reply.status !== 201) throw new Error(reply.text)
@@ -141,6 +169,16 @@ const startChat = async (testCase: (typeof cases)[number]) => {
   return createConversation(world.alice, assistantId, testCase.name)
 }
 
+/** A Google login is a signed claim. Its signature and times differ in every run. */
+const readAssertion = (request: UpstreamRequest): UpstreamRequest => {
+  const form = new URLSearchParams(String(request.bytes))
+  const assertion = form.get('assertion')
+  if (!assertion) return request
+  const claims = JSON.parse(Buffer.from(assertion.split('.')[1], 'base64url').toString('utf8'))
+  expect(claims.exp - claims.iat).toBe(3600)
+  return { ...request, body: { ...claims, iat: '<now>', exp: '<now + 1h>' } }
+}
+
 const slug = (name: string) => name.replaceAll(' ', '-')
 
 describe.each(cases)('$name', (testCase) => {
@@ -148,6 +186,7 @@ describe.each(cases)('$name', (testCase) => {
     respond = (request) => answerFor(request, 'Hello from upstream')
     const id = await startChat(testCase)
     upstream.requests.length = 0
+    internet.requests.length = 0
     const first = userMessage(id, `${slug(testCase.name)}-1`, 'First question')
     const reply = await world.alice.post('/api/chat', first)
     expectReply(world, reply, 200)
@@ -158,8 +197,9 @@ describe.each(cases)('$name', (testCase) => {
       parent: answer.id,
     })
     expect((await world.alice.post('/api/chat', second)).status).toBe(200)
-    expect(upstream.requests.length).toBeGreaterThanOrEqual(2)
-    expect(await describeUpstream(upstream.requests, world.normalizer)).toMatchSnapshot()
+    const requests = [...upstream.requests, ...internet.requests].map(readAssertion)
+    expect(requests.length).toBeGreaterThanOrEqual(2)
+    expect(await describeUpstream(requests, world.normalizer)).toMatchSnapshot()
     await expectRows(
       world,
       `select type, tokens, "tokenDetails", model, errors from "MessageAudit"

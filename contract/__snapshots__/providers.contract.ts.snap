@@ -634,6 +634,602 @@ exports[`'anthropic' > sends the conversation and translates the answer 3`] = `
 ]
 `;
 
+exports[`'google ai studio reasoning' > reports an upstream failure to the user 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "google-ai-studio-reasoning-failure",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "Bad Request",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'google ai studio reasoning' > sends the conversation and translates the answer 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "<id:3>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Hello ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "from ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "upstream",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "7",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'google ai studio reasoning' > sends the conversation and translates the answer 2`] = `
+[
+  {
+    "body": {
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "First question",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "generationConfig": {
+        "thinkingConfig": {
+          "includeThoughts": true,
+          "thinkingLevel": "low",
+        },
+      },
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          },
+        ],
+      },
+      "toolConfig": {
+        "functionCallingConfig": {
+          "mode": "AUTO",
+        },
+      },
+      "tools": [
+        {
+          "functionDeclarations": [
+            {
+              "description": "Retrieve the current time",
+              "name": "Clock__timeOfDay",
+            },
+          ],
+        },
+      ],
+    },
+    "headers": {
+      "accept": "*/*",
+      "content-type": "application/json",
+      "x-goog-api-key": "google-ai-studio-key",
+      "x-litellm-customer-id": "<alice>",
+    },
+    "host": "generativelanguage.googleapis.com",
+    "method": "POST",
+    "path": "/v1beta/models/gemini-3.1-pro-preview:streamGenerateContent?alt=sse",
+  },
+  {
+    "body": {
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "First question",
+            },
+          ],
+          "role": "user",
+        },
+        {
+          "parts": [
+            {
+              "text": "Hello from upstream",
+            },
+          ],
+          "role": "model",
+        },
+        {
+          "parts": [
+            {
+              "text": "Second question",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "generationConfig": {
+        "thinkingConfig": {
+          "includeThoughts": true,
+          "thinkingLevel": "low",
+        },
+      },
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          },
+        ],
+      },
+      "toolConfig": {
+        "functionCallingConfig": {
+          "mode": "AUTO",
+        },
+      },
+      "tools": [
+        {
+          "functionDeclarations": [
+            {
+              "description": "Retrieve the current time",
+              "name": "Clock__timeOfDay",
+            },
+          ],
+        },
+      ],
+    },
+    "headers": {
+      "accept": "*/*",
+      "content-type": "application/json",
+      "x-goog-api-key": "google-ai-studio-key",
+      "x-litellm-customer-id": "<alice>",
+    },
+    "host": "generativelanguage.googleapis.com",
+    "method": "POST",
+    "path": "/v1beta/models/gemini-3.1-pro-preview:streamGenerateContent?alt=sse",
+  },
+]
+`;
+
+exports[`'google ai studio reasoning' > sends the conversation and translates the answer 3`] = `
+[
+  {
+    "errors": null,
+    "model": "gemini-3.1-pro",
+    "tokenDetails": {
+      "json": {
+        "cacheReadTokens": 0,
+        "noCacheTokens": 11,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "gemini-3.1-pro",
+    "tokenDetails": {
+      "json": {
+        "cacheReadTokens": 0,
+        "noCacheTokens": 11,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "gemini-3.1-pro",
+    "tokenDetails": {
+      "json": {
+        "reasoningTokens": 0,
+        "textTokens": 7,
+      },
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+  {
+    "errors": null,
+    "model": "gemini-3.1-pro",
+    "tokenDetails": {
+      "json": {
+        "reasoningTokens": 0,
+        "textTokens": 7,
+      },
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+]
+`;
+
+exports[`'google ai studio' > reports an upstream failure to the user 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "google-ai-studio-failure",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "Bad Request",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'google ai studio' > sends the conversation and translates the answer 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "<id:3>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Hello ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "from ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "upstream",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "7",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'google ai studio' > sends the conversation and translates the answer 2`] = `
+[
+  {
+    "body": {
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "First question",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "generationConfig": {},
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          },
+        ],
+      },
+      "toolConfig": {
+        "functionCallingConfig": {
+          "mode": "AUTO",
+        },
+      },
+      "tools": [
+        {
+          "functionDeclarations": [
+            {
+              "description": "Retrieve the current time",
+              "name": "Clock__timeOfDay",
+            },
+          ],
+        },
+      ],
+    },
+    "headers": {
+      "accept": "*/*",
+      "content-type": "application/json",
+      "x-goog-api-key": "google-ai-studio-key",
+      "x-litellm-customer-id": "<alice>",
+    },
+    "host": "generativelanguage.googleapis.com",
+    "method": "POST",
+    "path": "/v1beta/models/gemini-2.5-pro:streamGenerateContent?alt=sse",
+  },
+  {
+    "body": {
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "First question",
+            },
+          ],
+          "role": "user",
+        },
+        {
+          "parts": [
+            {
+              "text": "Hello from upstream",
+            },
+          ],
+          "role": "model",
+        },
+        {
+          "parts": [
+            {
+              "text": "Second question",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "generationConfig": {},
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          },
+        ],
+      },
+      "toolConfig": {
+        "functionCallingConfig": {
+          "mode": "AUTO",
+        },
+      },
+      "tools": [
+        {
+          "functionDeclarations": [
+            {
+              "description": "Retrieve the current time",
+              "name": "Clock__timeOfDay",
+            },
+          ],
+        },
+      ],
+    },
+    "headers": {
+      "accept": "*/*",
+      "content-type": "application/json",
+      "x-goog-api-key": "google-ai-studio-key",
+      "x-litellm-customer-id": "<alice>",
+    },
+    "host": "generativelanguage.googleapis.com",
+    "method": "POST",
+    "path": "/v1beta/models/gemini-2.5-pro:streamGenerateContent?alt=sse",
+  },
+]
+`;
+
+exports[`'google ai studio' > sends the conversation and translates the answer 3`] = `
+[
+  {
+    "errors": null,
+    "model": "gemini-2.5-pro",
+    "tokenDetails": {
+      "json": {
+        "cacheReadTokens": 0,
+        "noCacheTokens": 11,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "gemini-2.5-pro",
+    "tokenDetails": {
+      "json": {
+        "cacheReadTokens": 0,
+        "noCacheTokens": 11,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "gemini-2.5-pro",
+    "tokenDetails": {
+      "json": {
+        "reasoningTokens": 0,
+        "textTokens": 7,
+      },
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+  {
+    "errors": null,
+    "model": "gemini-2.5-pro",
+    "tokenDetails": {
+      "json": {
+        "reasoningTokens": 0,
+        "textTokens": 7,
+      },
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+]
+`;
+
 exports[`'logiclecloud anthropic' > reports an upstream failure to the user 1`] = `
 {
   "body": [
@@ -2359,6 +2955,807 @@ exports[`'openai' > sends the conversation and translates the answer 3`] = `
   {
     "errors": null,
     "model": "gpt-4o",
+    "tokenDetails": {
+      "json": {
+        "reasoningTokens": 0,
+        "textTokens": 7,
+      },
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+]
+`;
+
+exports[`'perplexity reasoning' > reports an upstream failure to the user 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "perplexity-reasoning-failure",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "Bad Request",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'perplexity reasoning' > sends the conversation and translates the answer 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "<id:3>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Hello ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "from ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "upstream",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "7",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'perplexity reasoning' > sends the conversation and translates the answer 2`] = `
+[
+  {
+    "body": {
+      "messages": [
+        {
+          "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          "role": "system",
+        },
+        {
+          "content": "First question",
+          "role": "user",
+        },
+      ],
+      "model": "sonar-reasoning-pro",
+      "stream": true,
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer perplexity-key",
+      "content-type": "application/json",
+    },
+    "host": "api.perplexity.ai",
+    "method": "POST",
+    "path": "/chat/completions",
+  },
+  {
+    "body": {
+      "messages": [
+        {
+          "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          "role": "system",
+        },
+        {
+          "content": "First question",
+          "role": "user",
+        },
+        {
+          "content": "Hello from upstream",
+          "role": "assistant",
+        },
+        {
+          "content": "Second question",
+          "role": "user",
+        },
+      ],
+      "model": "sonar-reasoning-pro",
+      "stream": true,
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer perplexity-key",
+      "content-type": "application/json",
+    },
+    "host": "api.perplexity.ai",
+    "method": "POST",
+    "path": "/chat/completions",
+  },
+]
+`;
+
+exports[`'perplexity reasoning' > sends the conversation and translates the answer 3`] = `
+[
+  {
+    "errors": null,
+    "model": "sonar-reasoning-pro",
+    "tokenDetails": {
+      "json": {
+        "noCacheTokens": 11,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "sonar-reasoning-pro",
+    "tokenDetails": {
+      "json": {
+        "noCacheTokens": 11,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "sonar-reasoning-pro",
+    "tokenDetails": {
+      "json": {
+        "reasoningTokens": 0,
+        "textTokens": 7,
+      },
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+  {
+    "errors": null,
+    "model": "sonar-reasoning-pro",
+    "tokenDetails": {
+      "json": {
+        "reasoningTokens": 0,
+        "textTokens": 7,
+      },
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+]
+`;
+
+exports[`'perplexity' > reports an upstream failure to the user 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "perplexity-failure",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "Bad Request",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'perplexity' > sends the conversation and translates the answer 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "perplexity-1",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Hello ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "from ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "upstream",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "7",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'perplexity' > sends the conversation and translates the answer 2`] = `
+[
+  {
+    "body": {
+      "messages": [
+        {
+          "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          "role": "system",
+        },
+        {
+          "content": "First question",
+          "role": "user",
+        },
+      ],
+      "model": "sonar",
+      "stream": true,
+      "temperature": 0.2,
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer perplexity-key",
+      "content-type": "application/json",
+    },
+    "host": "api.perplexity.ai",
+    "method": "POST",
+    "path": "/chat/completions",
+  },
+  {
+    "body": {
+      "messages": [
+        {
+          "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          "role": "system",
+        },
+        {
+          "content": "First question",
+          "role": "user",
+        },
+        {
+          "content": "Hello from upstream",
+          "role": "assistant",
+        },
+        {
+          "content": "Second question",
+          "role": "user",
+        },
+      ],
+      "model": "sonar",
+      "stream": true,
+      "temperature": 0.2,
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer perplexity-key",
+      "content-type": "application/json",
+    },
+    "host": "api.perplexity.ai",
+    "method": "POST",
+    "path": "/chat/completions",
+  },
+]
+`;
+
+exports[`'perplexity' > sends the conversation and translates the answer 3`] = `
+[
+  {
+    "errors": null,
+    "model": "sonar",
+    "tokenDetails": {
+      "json": {
+        "noCacheTokens": 11,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "sonar",
+    "tokenDetails": {
+      "json": {
+        "noCacheTokens": 11,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "sonar",
+    "tokenDetails": {
+      "json": {
+        "reasoningTokens": 0,
+        "textTokens": 7,
+      },
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+  {
+    "errors": null,
+    "model": "sonar",
+    "tokenDetails": {
+      "json": {
+        "reasoningTokens": 0,
+        "textTokens": 7,
+      },
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+]
+`;
+
+exports[`'vertex' > reports an upstream failure to the user 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "vertex-failure",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "Bad Request",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'vertex' > sends the conversation and translates the answer 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "vertex-1",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Hello ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "from ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "upstream",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "7",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'vertex' > sends the conversation and translates the answer 2`] = `
+[
+  {
+    "body": {
+      "aud": "https://oauth2.googleapis.com/token",
+      "exp": "<now + 1h>",
+      "iat": "<now>",
+      "iss": "vertex@contract-project.iam.gserviceaccount.com",
+      "scope": "https://www.googleapis.com/auth/cloud-platform",
+    },
+    "headers": {
+      "accept": "application/json",
+      "content-type": "application/x-www-form-urlencoded;charset=UTF-8",
+    },
+    "host": "oauth2.googleapis.com",
+    "method": "POST",
+    "path": "/token",
+  },
+  {
+    "body": {
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "First question",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "generationConfig": {},
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          },
+        ],
+      },
+      "toolConfig": {
+        "functionCallingConfig": {
+          "mode": "AUTO",
+        },
+      },
+      "tools": [
+        {
+          "functionDeclarations": [
+            {
+              "description": "Retrieve the current time",
+              "name": "Clock__timeOfDay",
+            },
+          ],
+        },
+      ],
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer vertex-token",
+      "content-type": "application/json",
+    },
+    "host": "us-central1-aiplatform.googleapis.com",
+    "method": "POST",
+    "path": "/v1beta1/projects/contract-project/locations/us-central1/publishers/google/models/gemini-2.5-flash:streamGenerateContent?alt=sse",
+  },
+  {
+    "body": {
+      "aud": "https://oauth2.googleapis.com/token",
+      "exp": "<now + 1h>",
+      "iat": "<now>",
+      "iss": "vertex@contract-project.iam.gserviceaccount.com",
+      "scope": "https://www.googleapis.com/auth/cloud-platform",
+    },
+    "headers": {
+      "accept": "application/json",
+      "content-type": "application/x-www-form-urlencoded;charset=UTF-8",
+    },
+    "host": "oauth2.googleapis.com",
+    "method": "POST",
+    "path": "/token",
+  },
+  {
+    "body": {
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "First question",
+            },
+          ],
+          "role": "user",
+        },
+        {
+          "parts": [
+            {
+              "text": "Hello from upstream",
+            },
+          ],
+          "role": "model",
+        },
+        {
+          "parts": [
+            {
+              "text": "Second question",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "generationConfig": {},
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Ask the clock.",
+          },
+        ],
+      },
+      "toolConfig": {
+        "functionCallingConfig": {
+          "mode": "AUTO",
+        },
+      },
+      "tools": [
+        {
+          "functionDeclarations": [
+            {
+              "description": "Retrieve the current time",
+              "name": "Clock__timeOfDay",
+            },
+          ],
+        },
+      ],
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer vertex-token",
+      "content-type": "application/json",
+    },
+    "host": "us-central1-aiplatform.googleapis.com",
+    "method": "POST",
+    "path": "/v1beta1/projects/contract-project/locations/us-central1/publishers/google/models/gemini-2.5-flash:streamGenerateContent?alt=sse",
+  },
+]
+`;
+
+exports[`'vertex' > sends the conversation and translates the answer 3`] = `
+[
+  {
+    "errors": null,
+    "model": "gemini-2.5-flash",
+    "tokenDetails": {
+      "json": {
+        "cacheReadTokens": 0,
+        "noCacheTokens": 11,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "gemini-2.5-flash",
+    "tokenDetails": {
+      "json": {
+        "cacheReadTokens": 0,
+        "noCacheTokens": 11,
+      },
+    },
+    "tokens": 11,
+    "type": "user",
+  },
+  {
+    "errors": null,
+    "model": "gemini-2.5-flash",
+    "tokenDetails": {
+      "json": {
+        "reasoningTokens": 0,
+        "textTokens": 7,
+      },
+    },
+    "tokens": 7,
+    "type": "assistant",
+  },
+  {
+    "errors": null,
+    "model": "gemini-2.5-flash",
     "tokenDetails": {
       "json": {
         "reasoningTokens": 0,
