@@ -73,12 +73,16 @@ the tests. Some belong to the SDKs the current backend uses, not to Logicle:
 `OPENAI_BASE_URL`, `ANTHROPIC_BASE_URL`, `TOGETHER_BASE_URL` and
 `AWS_ENDPOINT_URL`.
 
+Text recognition is played by small scripts named in `TESSERACT_BIN`,
+`PDFINFO_BIN` and `PDFTOPPM_BIN`. The command lines are part of the contract,
+the quality of the recognition is not.
+
 ## Not covered yet
 
 - Direct Google AI Studio, Vertex AI and Perplexity backends, and image
   generation with Google and Replicate, whose URLs cannot be redirected.
 - MCP over SSE and stdio, and tools that need a confirmation from the user.
-- Meilisearch, telemetry, usage metering, orphan cleanup, knowledge box
-  ingestion and context compression.
-- Contents of generated Word files, and text extraction beyond a simple PDF.
+- Meilisearch, telemetry and usage metering. Orphan cleanup is disabled in the
+  current backend.
+- Contents of generated Word files, and PDFs with a complex layout.
 - The static frontend and its page access rules, which `smoke.ts` covers.
