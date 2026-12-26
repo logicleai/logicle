@@ -24,6 +24,7 @@ import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/
 import { nanoid } from 'nanoid'
 import env from '@/lib/env'
 import { resolveMcpOAuthToken } from './oauth'
+import { expandToolParameter } from '@/backend/lib/tools/configSecrets'
 import type { ToolAuthParams } from '@/lib/chat/tools'
 import { LlmModel } from '@/lib/chat/models'
 import { LRUCache } from 'lru-cache'
@@ -87,14 +88,7 @@ const computeHeaders = (
   if (!authentication || authentication.type === 'none') {
     return {}
   }
-  if (authentication.type === 'bearer') {
-    return { Authorization: `Bearer ${authentication.bearerToken}` }
-  }
-  if (authentication.type === 'oauth') {
-    if (!accessToken) return {}
-    return { Authorization: `Bearer ${accessToken}` }
-  }
-  return {}
+  return accessToken ? { Authorization: `Bearer ${accessToken}` } : {}
 }
 
 const createTransport = (
@@ -216,10 +210,15 @@ const getClient = async (
 
 async function convertMcpSpecToToolFunctions(
   toolParams: McpPluginParams,
-  toolId: string,
-  toolName: string,
+  tool: ToolParams,
   userId: string
 ): Promise<ToolFunctions> {
+  const { id: toolId, name: toolName } = tool
+  // The resolved token is part of the client cache key, so a new token takes effect at once.
+  const bearerToken =
+    toolParams.authentication.type === 'bearer'
+      ? await expandToolParameter(tool, toolParams.authentication.bearerToken)
+      : undefined
   let client: Client
   if (toolParams.authentication.type === 'oauth') {
     const resolution = await resolveMcpOAuthToken(
@@ -234,7 +233,7 @@ async function convertMcpSpecToToolFunctions(
     }
     client = await getClient(toolParams, resolution.accessToken, userId)
   } else {
-    client = await getClient(toolParams)
+    client = await getClient(toolParams, bearerToken)
   }
   const response = await client.listTools()
   const tools = response.tools
@@ -250,7 +249,7 @@ async function convertMcpSpecToToolFunctions(
       invoke: async (invokeParams: ToolInvokeParams) => {
         const { params, userId, conversationId } = invokeParams
         let clientToUse = client
-        let accessToken: string | undefined
+        let accessToken = bearerToken
         if (isMcpStdioPluginParams(toolParams) && toolParams.sandbox) {
           if (!conversationId) {
             return {
@@ -410,8 +409,7 @@ export class McpPlugin extends McpInterface implements ToolImplementation {
     }
     return await convertMcpSpecToToolFunctions(
       this.config,
-      this.toolParams.id,
-      this.toolParams.name,
+      this.toolParams,
       userId
     )
   }

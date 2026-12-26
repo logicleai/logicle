@@ -159,16 +159,32 @@ describe('tools', () => {
     ])
   })
 
-  it('return an MCP bearer token as configured', async () => {
+  it('keep an MCP bearer token out of the configuration', async () => {
     const configuration = {
       url: 'https://mcp.example.com/mcp',
       authentication: { type: 'bearer', bearerToken: 'mcp-bearer-secret' },
     }
     const created = await world.admin.post('/api/tools', tool({ type: 'mcp', configuration }))
-    expectReply(world, created, created.status)
-    if (created.status === 201) {
-      expectReply(world, await world.admin.get(`/api/tools/${created.json().id}`), 200)
+    const { id } = expectReply(world, created, 201).json()
+    const url = `/api/tools/${id}`
+    expectReply(world, await world.admin.get(url), 200)
+    const { query, change } = world.backend.database
+    const secrets = 'select key, value from "ToolSecret" where "toolId" = ?'
+    const stored = [{ key: 'bearerToken', value: 'mcp-bearer-secret' }]
+    expect(await query(secrets, id)).toEqual(stored)
+
+    // Older versions left the token in the configuration.
+    await change('delete from "ToolSecret" where "toolId" = ?', id)
+    await change('update "Tool" set configuration = ? where id = ?', JSON.stringify(configuration), id)
+    for (const path of ['/api/tools', url]) {
+      expect((await world.admin.get(path)).text).not.toContain('mcp-bearer-secret')
     }
+    const { configuration: shown } = (await world.admin.get(url)).json()
+    expect((await world.admin.patch(url, { configuration: shown })).status).toBe(204)
+    expect(await query(secrets, id)).toEqual(stored)
+    expect((await world.admin.get(url)).json().configuration.authentication.bearerToken).toBe(
+      '${secret.bearerToken}'
+    )
   })
 
   it('validate the configuration on creation and on update', async () => {

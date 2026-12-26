@@ -301,6 +301,22 @@ describe('MCP over HTTP', () => {
     await expectCall(await assistantWith('mcp', configuration('mcp-a')), 'lookup', { key: 'k' })
   })
 
+  it('uses a new bearer token at once', async () => {
+    respond = serve(() => ({ content: [{ type: 'text', text: 'ok' }] }))
+    const assistantId = await assistantWith('mcp', configuration('mcp-rotated'))
+    const tokens = async () => {
+      const run = await callTool(world.alice, upstream.requests, assistantId, 'lookup', {})
+      return [...new Set(run.serviceRequests.map(({ headers }) => headers.authorization))]
+    }
+    expect(await tokens()).toEqual(['Bearer mcp-token'])
+    const tools = (await world.admin.get('/api/tools')).json()
+    const { id } = tools.find((tool: any) => tool.configuration.url?.endsWith('/mcp-rotated'))
+    const authentication = { type: 'bearer', bearerToken: 'mcp-new-token' }
+    const change = { configuration: { ...configuration('mcp-rotated'), authentication } }
+    expect((await world.admin.patch(`/api/tools/${id}`, change)).status).toBe(204)
+    expect(await tokens()).toEqual(['Bearer mcp-new-token'])
+  })
+
   it('stores returned images', async () => {
     respond = serve(() => ({
       content: [

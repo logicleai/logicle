@@ -2,7 +2,7 @@ import { error, ok, operation, responseSpec, errorSpec } from '@/lib/routes'
 import { logger } from '@/lib/logging'
 import { createTool, getTools } from '@/models/tool'
 import { extractSecretsFromConfig } from '@/backend/lib/tools/configSecrets'
-import { toolConfigSchema } from '@/backend/lib/tools/configSchema'
+import { hideToolSecrets, toolConfigSchema } from '@/backend/lib/tools/configSchema'
 import { insertableToolSchema, toolSchema } from '@/types/dto/tool'
 
 export const GET = operation({
@@ -11,7 +11,7 @@ export const GET = operation({
   authentication: 'admin',
   responses: [responseSpec(200, toolSchema.array())] as const,
   implementation: async () => {
-    return ok(await getTools())
+    return ok(await Promise.all((await getTools()).map(hideToolSecrets)))
   },
 })
 

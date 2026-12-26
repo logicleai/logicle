@@ -770,13 +770,13 @@ exports[`tools > keep API keys out of the configuration 5`] = `
 }
 `;
 
-exports[`tools > return an MCP bearer token as configured 1`] = `
+exports[`tools > keep an MCP bearer token out of the configuration 1`] = `
 {
   "body": {
     "capability": false,
     "configuration": {
       "authentication": {
-        "bearerToken": "mcp-bearer-secret",
+        "bearerToken": "\${secret.bearerToken}",
         "type": "bearer",
       },
       "url": "https://mcp.example.com/mcp",
@@ -806,13 +806,13 @@ exports[`tools > return an MCP bearer token as configured 1`] = `
 }
 `;
 
-exports[`tools > return an MCP bearer token as configured 2`] = `
+exports[`tools > keep an MCP bearer token out of the configuration 2`] = `
 {
   "body": {
     "capability": false,
     "configuration": {
       "authentication": {
-        "bearerToken": "mcp-bearer-secret",
+        "bearerToken": "\${secret.bearerToken}",
         "type": "bearer",
       },
       "url": "https://mcp.example.com/mcp",
