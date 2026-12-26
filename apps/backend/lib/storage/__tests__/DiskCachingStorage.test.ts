@@ -125,6 +125,19 @@ describe('DiskCachingStorage', () => {
     expect(inner.readCalls).toBe(2)
   })
 
+  test('forgets a deleted file, and removes nothing else', async () => {
+    const { directory, storage } = await makeStorage()
+    const payload = Buffer.from('content to forget')
+    // The path in the storage may also be that of an unrelated local file.
+    const unrelated = path.join(directory, 'unrelated')
+    await writeFile(unrelated, 'keep me')
+    await storage.writeBuffer(unrelated, payload, 'aead')
+    await expect(storage.readBuffer(unrelated, 'aead')).resolves.toEqual(payload)
+
+    await storage.rm(unrelated)
+    expect(await readdir(directory)).toEqual(['unrelated'])
+  })
+
   test('bypasses the disk cache for ranged reads', async () => {
     const { inner, storage } = await makeStorage()
     const payload = Buffer.from('0123456789')
