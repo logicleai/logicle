@@ -234,7 +234,7 @@ describe.each(cases)('$name', (testCase) => {
     expectRows(
       world,
       `select type, tokens, tokenDetails, model, errors from MessageAudit
-       where conversationId = ? order by sentAt, type desc`,
+       where conversationId = ? order by type desc, sentAt`,
       id
     )
   })

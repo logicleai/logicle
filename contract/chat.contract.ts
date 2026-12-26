@@ -35,7 +35,7 @@ describe('chat', () => {
     expectRows(
       world,
       `select type, userId, assistantId, conversationId, tokens, model, errors from MessageAudit
-       where conversationId = ? order by sentAt, type desc`,
+       where conversationId = ? order by type desc, sentAt`,
       id
     )
   })
