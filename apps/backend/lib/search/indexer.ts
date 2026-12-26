@@ -1,4 +1,4 @@
-import type { Kysely } from 'kysely'
+import { type Kysely, PostgresAdapter, sql } from 'kysely'
 import type { DB } from '../../db/schema.ts'
 import type {
   ConversationIndexDoc,
@@ -74,11 +74,15 @@ async function fetchAfterId(
   fromId: string,
   maxResults: number
 ): Promise<ConversationRow[]> {
+  // The index and diffRanges() compare the bytes of the ids. PostgreSQL usually
+  // sorts text by language, and the ranges of the two sides would not line up.
+  const isPostgres = db.getExecutor().adapter instanceof PostgresAdapter
+  const id = isPostgres ? sql<string>`"id" collate "C"` : sql<string>`"id"`
   return db
     .selectFrom('Conversation')
     .select(['id', 'name as title', 'lastMsgSentAt'])
-    .where('id', '>', fromId)
-    .orderBy('id', 'asc')
+    .where(id, '>', fromId)
+    .orderBy(id, 'asc')
     .limit(maxResults)
     .execute()
 }
