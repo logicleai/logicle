@@ -58,10 +58,10 @@ describe.each([
   it('share storage between identical uploads', async () => {
     await uploadFile(world.alice, 'one.txt', 'text/plain', 'same content')
     await uploadFile(world.bob, 'two.txt', 'text/plain', 'same content')
-    expectRows(
+    await expectRows(
       world,
-      `select f.name, b.size, b.contentHash, b.encryption from File f
-       join FileBlob b on b.id = f.fileBlobId where f.name in ('one.txt', 'two.txt')
+      `select f.name, b.size, b."contentHash", b.encryption from "File" f
+       join "FileBlob" b on b.id = f."fileBlobId" where f.name in ('one.txt', 'two.txt')
        order by f.name`
     )
   })
