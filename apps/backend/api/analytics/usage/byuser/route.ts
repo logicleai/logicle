@@ -58,18 +58,21 @@ export const GET = operation({
 
     const buckets = buildBuckets(range)
 
-    const makeRangeQuery = (from: string, to: string) => {
+    const makeRangeQuery = ({ start, end }: { start: Date; end: Date }) => {
       let q = db
         .selectFrom('MessageAudit')
         .leftJoin('User', (join) => join.onRef('User.id', '=', 'MessageAudit.userId'))
-        .select(sql.lit(from).as('start'))
-        .select(sql.lit(to).as('end'))
+        .select(sql.lit(formatDateTime(start)).as('start'))
+        .select(sql.lit(formatDateTime(end)).as('end'))
         .select('MessageAudit.userId as id')
         .select('User.name')
         .select((eb) => eb.fn.sum('tokens').as('tokens'))
         .select((eb) => eb.fn.countAll().as('messages'))
         .where((eb) =>
-          eb.and([eb('MessageAudit.sentAt', '>=', from), eb('MessageAudit.sentAt', '<', to)])
+          eb.and([
+            eb('MessageAudit.sentAt', '>=', start.toISOString()),
+            eb('MessageAudit.sentAt', '<', end.toISOString()),
+          ])
         )
         .where((eb) => eb('MessageAudit.type', '=', 'user'))
         .groupBy(['MessageAudit.userId', 'User.name'])
@@ -91,14 +94,9 @@ export const GET = operation({
       return q
     }
 
-    let usageQuery = makeRangeQuery(
-      formatDateTime(buckets[0].start),
-      formatDateTime(buckets[0].end)
-    )
+    let usageQuery = makeRangeQuery(buckets[0])
     for (let i = 1; i < buckets.length; i++) {
-      usageQuery = usageQuery.union(
-        makeRangeQuery(formatDateTime(buckets[i].start), formatDateTime(buckets[i].end))
-      )
+      usageQuery = usageQuery.union(makeRangeQuery(buckets[i]))
     }
 
     const rows = (await usageQuery.execute()).map((row) => ({
