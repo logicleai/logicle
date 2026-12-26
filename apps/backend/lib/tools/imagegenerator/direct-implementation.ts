@@ -231,7 +231,7 @@ abstract class DirectImageGeneratorPlugin implements ToolImplementation {
       operation: 'generate',
       toolId: this.toolParams.id,
       toolName: this.toolParams.name,
-      userId: typeof invocationParams.userId === 'string' ? invocationParams.userId : undefined,
+      userId,
     })
     return await this.handleResponse(aiResponse, {
       conversationId,
@@ -297,7 +297,7 @@ abstract class DirectImageGeneratorPlugin implements ToolImplementation {
       operation: 'edit',
       toolId: this.toolParams.id,
       toolName: this.toolParams.name,
-      userId: typeof invocationParams.userId === 'string' ? invocationParams.userId : undefined,
+      userId,
     })
     return await this.handleResponse(aiResponse, {
       conversationId,
