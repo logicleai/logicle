@@ -124,8 +124,10 @@ const createTransport = (
         },
       })
     }
-    const discoveryEnv = params.sandbox
-      ? { ...process.env, ...params.env, LOGICLE_MCP_SANDBOX: '1' }
+    // The SDK adds a few harmless variables, such as PATH. The rest of the server
+    // environment holds secrets, so it never reaches the command.
+    const discoveryEnv: Record<string, string> = params.sandbox
+      ? { LANG: process.env.LANG ?? 'C.UTF-8', ...params.env, LOGICLE_MCP_SANDBOX: '1' }
       : { ...params.env }
     return new StdioClientTransport({
       command: params.command,

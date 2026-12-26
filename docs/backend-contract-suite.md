@@ -117,9 +117,6 @@ Tools:
 - An OpenAPI answer that is empty and has no content type is reported as
   "Unexpected end of JSON input". A `multipart` answer counts as a success even
   when its status is an error.
-- To list its functions, a sandboxed MCP command is started with all the
-  environment of the server, `DATABASE_URL` and `NEXTAUTH_SECRET` included. The
-  process that serves a conversation is not.
 
 Files and access:
 
