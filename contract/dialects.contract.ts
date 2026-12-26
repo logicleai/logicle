@@ -127,3 +127,19 @@ it('the messages of a conversation come oldest first', async () => {
   const found = await world.alice.post('/api/conversations/search?query=Chronology')
   expect(questions(found.json()[0].messages)).toEqual(expected)
 })
+
+// Ids sort before and after any generated one, so an id cannot decide by luck.
+it.each(['-question', 'zzzzz-question'])(
+  'an answer of the same millisecond follows its question (%s)',
+  async (questionId) => {
+    const id = await createConversation(world.alice, assistantId, 'Tie')
+    await world.alice.post('/api/chat', userMessage(id, questionId, 'Hello'))
+    await world.backend.database.change(
+      'update "Message" set "sentAt" = ? where "conversationId" = ?',
+      '2024-01-01T00:00:00.000Z',
+      id
+    )
+    const listed = await world.alice.get(`/api/conversations/${id}/messages`)
+    expect(listed.json().map(({ role }: any) => role)).toEqual(['user', 'assistant'])
+  }
+)

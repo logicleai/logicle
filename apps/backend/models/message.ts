@@ -3,6 +3,33 @@ import { dtoMessageFromDbMessage } from './utils'
 import * as schema from '@/db/schema'
 import * as dto from '@/types/dto'
 
+/**
+ * Sorts messages by time. Messages saved within the same millisecond follow the
+ * message they reply to, whatever order the database returns them in.
+ */
+export const oldestFirst = (messages: schema.Message[]): schema.Message[] => {
+  const parents = new Map(messages.map(({ id, parent }) => [id, parent]))
+  const depths = new Map<string, number>()
+  for (const { id } of messages) {
+    const chain: string[] = []
+    let current: string | null | undefined = id
+    while (current && parents.has(current) && !depths.has(current)) {
+      depths.set(current, 0)
+      chain.push(current)
+      current = parents.get(current)
+    }
+    let depth = (current && depths.get(current)) || 0
+    for (const link of chain.reverse()) depths.set(link, ++depth)
+  }
+  const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
+  return [...messages].sort(
+    (a, b) =>
+      compare(a.sentAt, b.sentAt) ||
+      (depths.get(a.id) ?? 0) - (depths.get(b.id) ?? 0) ||
+      compare(a.id, b.id)
+  )
+}
+
 export const dtoMessageToDbMessage = (message: dto.Message): schema.Message => {
   const sentAt = message.sentAt ?? new Date().toISOString()
   message.sentAt = sentAt
@@ -60,8 +87,6 @@ export const getMessages = async (conversationId: string) => {
     .selectFrom('Message')
     .selectAll()
     .where('conversationId', '=', conversationId)
-    .orderBy('sentAt')
-    .orderBy('id')
     .execute()
-  return msgs.map(dtoMessageFromDbMessage)
+  return oldestFirst(msgs).map(dtoMessageFromDbMessage)
 }
