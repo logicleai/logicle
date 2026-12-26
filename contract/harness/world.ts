@@ -44,23 +44,30 @@ export const createUser = async (admin: Client, name: string) => {
  * One isolated backend per test file: an administrator and two regular users,
  * because most authorization bugs need a second, unrelated user to show up.
  */
-export const useWorld = (env: Record<string, string> | (() => Record<string, string>) = {}) => {
+export const useWorld = (
+  env: Record<string, string> | (() => Record<string, string>) = {},
+  /** The id of admin@example.com when the configuration already creates that user. */
+  provisioned: { adminId?: string } = {}
+) => {
   const world = {} as World
 
   beforeAll(async () => {
     const backend = await startBackend(typeof env === 'function' ? env() : env)
     const anonymous = new Client(backend.origin)
-    const joined = await anonymous.post('/api/auth/join', {
-      name: 'Admin',
-      email: 'admin@example.com',
-      password: PASSWORD,
-    })
-    if (joined.status !== 201) throw new Error(`Cannot create the administrator: ${joined.text}`)
+    let { adminId } = provisioned
+    if (!adminId) {
+      const joined = await anonymous.post('/api/auth/join', {
+        name: 'Admin',
+        email: 'admin@example.com',
+        password: PASSWORD,
+      })
+      if (joined.status !== 201) throw new Error(`Cannot create the administrator: ${joined.text}`)
+      adminId = joined.json().id as string
+    }
     const admin = await signIn(backend.origin, 'admin@example.com')
     const aliceId = await createUser(admin, 'Alice')
     const bobId = await createUser(admin, 'Bob')
     const normalizer = new Normalizer(backend.origin)
-    const adminId = joined.json().id as string
     normalizer.alias(adminId, 'admin')
     normalizer.alias(aliceId, 'alice')
     normalizer.alias(bobId, 'bob')

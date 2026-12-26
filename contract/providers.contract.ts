@@ -1,63 +1,17 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { streamedText } from './harness/client'
 import { createConversation, publishAssistant, userMessage } from './harness/fixtures'
-import { eventStream, startUpstream, type UpstreamRequest } from './harness/upstream'
+import { openAiAnswer } from './harness/model'
+import {
+  describeUpstream,
+  eventStream,
+  startUpstream,
+  type UpstreamReply,
+  type UpstreamRequest,
+} from './harness/upstream'
 import { expectReply, expectRows, useWorld } from './harness/world'
 
-type Script = { status?: number; headers?: Record<string, string>; body: string }
-
-const openAiAnswer = (text: string): Script => {
-  const item = { type: 'message', id: 'msg_1', role: 'assistant' }
-  const response = {
-    id: 'resp_1',
-    object: 'response',
-    created_at: 1767225600,
-    model: 'upstream-model',
-    status: 'completed',
-    output: [],
-  }
-  return eventStream(
-    [
-      { type: 'response.created', response: { ...response, status: 'in_progress' } },
-      {
-        type: 'response.output_item.added',
-        output_index: 0,
-        item: { ...item, status: 'in_progress', content: [] },
-      },
-      {
-        type: 'response.output_text.delta',
-        item_id: 'msg_1',
-        output_index: 0,
-        content_index: 0,
-        delta: text,
-      },
-      {
-        type: 'response.output_item.done',
-        output_index: 0,
-        item: {
-          ...item,
-          status: 'completed',
-          content: [{ type: 'output_text', text, annotations: [] }],
-        },
-      },
-      {
-        type: 'response.completed',
-        response: {
-          ...response,
-          usage: {
-            input_tokens: 11,
-            input_tokens_details: { cached_tokens: 4 },
-            output_tokens: 7,
-            output_tokens_details: { reasoning_tokens: 0 },
-            total_tokens: 18,
-          },
-        },
-      },
-    ].map((data) => ({ event: data.type, data }))
-  )
-}
-
-const anthropicAnswer = (text: string): Script =>
+const anthropicAnswer = (text: string): UpstreamReply =>
   eventStream(
     [
       {
@@ -85,7 +39,7 @@ const anthropicAnswer = (text: string): Script =>
     ].map((data) => ({ event: data.type, data }))
   )
 
-const geminiAnswer = (text: string): Script =>
+const geminiAnswer = (text: string): UpstreamReply =>
   eventStream([
     {
       data: {
@@ -97,7 +51,7 @@ const geminiAnswer = (text: string): Script =>
     },
   ])
 
-const chatCompletionAnswer = (text: string): Script => {
+const chatCompletionAnswer = (text: string): UpstreamReply => {
   const chunk = { id: 'chat_1', object: 'chat.completion.chunk', created: 1, model: 'upstream' }
   return eventStream([
     { data: { ...chunk, choices: [{ index: 0, delta: { role: 'assistant', content: text } }] } },
@@ -112,14 +66,14 @@ const chatCompletionAnswer = (text: string): Script => {
   ])
 }
 
-const answerFor = (request: UpstreamRequest, text: string): Script => {
+const answerFor = (request: UpstreamRequest, text: string): UpstreamReply => {
   if (request.path.includes('/responses')) return openAiAnswer(text)
   if (request.path.includes('/messages')) return anthropicAnswer(text)
   if (request.path.includes('GenerateContent')) return geminiAnswer(text)
   return chatCompletionAnswer(text)
 }
 
-let respond: (request: UpstreamRequest) => Script
+let respond: (request: UpstreamRequest) => UpstreamReply
 const upstream = await startUpstream((request) => respond(request))
 afterAll(() => upstream.close())
 
@@ -127,31 +81,6 @@ const world = useWorld({
   OPENAI_BASE_URL: `${upstream.origin}/openai/v1`,
   ANTHROPIC_BASE_URL: `${upstream.origin}/anthropic/v1`,
 })
-
-/** Credentials and semantics matter to a provider. SDK fingerprints do not. */
-const RELEVANT_HEADERS = [
-  'accept',
-  'anthropic-beta',
-  'anthropic-version',
-  'authorization',
-  'content-type',
-  'x-api-key',
-  'x-goog-api-key',
-  'x-litellm-customer-id',
-]
-
-const describeUpstream = (requests: UpstreamRequest[]) =>
-  requests.map(({ method, path, headers, body }) => ({
-    method,
-    path,
-    headers: Object.fromEntries(
-      RELEVANT_HEADERS.filter((name) => headers[name] !== undefined).map((name) => [
-        name,
-        world.normalizer.text(String(headers[name])),
-      ])
-    ),
-    body: world.normalizer.value(body),
-  }))
 
 const cases = [
   { name: 'openai', provider: 'openai', model: 'gpt-4o' },
@@ -230,7 +159,7 @@ describe.each(cases)('$name', (testCase) => {
     })
     expect((await world.alice.post('/api/chat', second)).status).toBe(200)
     expect(upstream.requests.length).toBeGreaterThanOrEqual(2)
-    expect(describeUpstream(upstream.requests)).toMatchSnapshot()
+    expect(await describeUpstream(upstream.requests, world.normalizer)).toMatchSnapshot()
     await expectRows(
       world,
       `select type, tokens, "tokenDetails", model, errors from "MessageAudit"
