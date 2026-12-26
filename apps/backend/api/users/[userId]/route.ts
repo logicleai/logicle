@@ -3,6 +3,8 @@ import * as schema from '@/db/schema'
 import { Updateable } from 'kysely'
 import { getOrCreateImageFromNullableDataUri } from '@/models/images'
 import * as dto from '@/types/dto'
+import { hashPassword } from '@/lib/auth/password'
+import { deleteUserSessionsByAuthMethod } from '@/models/session'
 import {
   deleteUserById,
   getUserById,
@@ -68,8 +70,11 @@ export const PATCH = operation({
     const imageId =
       user.image !== undefined ? await getOrCreateImageFromNullableDataUri(user.image) : undefined
 
+    const password = user.password ? await hashPassword(user.password) : user.password
+
     const dbUser = {
       ...user,
+      password,
       enabled: user.enabled === undefined ? undefined : (user.enabled ? 1 : 0),
       ssoUser: user.ssoUser === undefined ? undefined : (user.ssoUser ? 1 : 0),
       image: undefined,
@@ -78,6 +83,10 @@ export const PATCH = operation({
     } as Updateable<schema.User>
 
     await updateUser(params.userId, dbUser)
+    if (password !== undefined) {
+      // As when the password alone is changed.
+      await deleteUserSessionsByAuthMethod(params.userId, 'password')
+    }
     if (user.properties) {
       const stringProperties = Object.fromEntries(
         Object.entries(user.properties).map(([k, v]) => [k, String(v)])

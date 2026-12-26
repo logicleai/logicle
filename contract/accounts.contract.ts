@@ -162,6 +162,27 @@ describe('user administration', () => {
     expectReply(world, await world.admin.get(`/api/users/${id}`), 404)
   })
 
+  it('hashes a password that arrives with other changes', async () => {
+    const id = await createUser(world.admin, 'Heidi')
+    const heidi = await signIn(world.backend.origin, 'heidi@example.com')
+    const change = { name: 'Heidi II', password: 'Patched-Passw0rd!' }
+    expect((await world.admin.patch(`/api/users/${id}`, change)).status).toBe(204)
+    const stored = await world.backend.database.query(
+      'select password from "User" where id = ?',
+      id
+    )
+    expect(stored[0].password).toMatch(/^\$2[aby]\$12\$/)
+    expect((await heidi.get('/api/me/profile')).status).toBe(401)
+    const login = async (password: string) =>
+      (await world.anonymous.post('/api/auth/login', { email: 'heidi@example.com', password }))
+        .status
+    expect(await login(PASSWORD)).toBe(400)
+    expect(await login(change.password)).toBe(204)
+    expect((await world.admin.patch(`/api/users/${id}`, { password: null })).status).toBe(204)
+    expect(await login(change.password)).toBe(400)
+    expect((await world.admin.delete(`/api/users/${id}`)).status).toBe(204)
+  })
+
   it('lists everybody', async () => {
     const reply = await world.admin.get('/api/users')
     expect(reply.status).toBe(200)
