@@ -615,78 +615,6 @@ exports[`tools > cover the whole lifecycle 9`] = `
 }
 `;
 
-exports[`tools > do not return configured secrets 1`] = `
-{
-  "body": {
-    "capability": false,
-    "configuration": {
-      "authentication": {
-        "bearerToken": "mcp-bearer-secret",
-        "type": "bearer",
-      },
-      "url": "https://mcp.example.com/mcp",
-    },
-    "createdAt": "<date>",
-    "description": "Tells the time",
-    "icon": null,
-    "id": "<id:1>",
-    "name": "Clock",
-    "promptFragment": "Use the clock.",
-    "provisioned": false,
-    "sharing": {
-      "type": "public",
-    },
-    "tags": [
-      "time",
-    ],
-    "type": "mcp",
-    "updatedAt": "<date>",
-  },
-  "headers": {
-    "content-type": "application/json",
-    "x-robots-tag": "noindex, nofollow, noarchive",
-  },
-  "request": "POST /api/tools",
-  "status": 201,
-}
-`;
-
-exports[`tools > do not return configured secrets 2`] = `
-{
-  "body": {
-    "capability": false,
-    "configuration": {
-      "authentication": {
-        "bearerToken": "mcp-bearer-secret",
-        "type": "bearer",
-      },
-      "url": "https://mcp.example.com/mcp",
-    },
-    "createdAt": "<date>",
-    "description": "Tells the time",
-    "icon": null,
-    "id": "<id:1>",
-    "name": "Clock",
-    "promptFragment": "Use the clock.",
-    "provisioned": false,
-    "sharing": {
-      "type": "public",
-    },
-    "tags": [
-      "time",
-    ],
-    "type": "mcp",
-    "updatedAt": "<date>",
-  },
-  "headers": {
-    "content-type": "application/json",
-    "x-robots-tag": "noindex, nofollow, noarchive",
-  },
-  "request": "GET /api/tools/<id:1>",
-  "status": 200,
-}
-`;
-
 exports[`tools > expose the knowledge box status 1`] = `
 {
   "body": {
@@ -743,6 +671,173 @@ exports[`tools > expose the knowledge box status 3`] = `
     "x-robots-tag": "noindex, nofollow, noarchive",
   },
   "request": "POST /api/tools/<id:1>/knowledge-box",
+  "status": 200,
+}
+`;
+
+exports[`tools > keep API keys out of the configuration 1`] = `
+{
+  "body": {
+    "capability": false,
+    "configuration": {
+      "apiKey": "\${secret.apiKey}",
+      "apiUrl": "https://search.example.com",
+    },
+    "createdAt": "<date>",
+    "description": "Tells the time",
+    "icon": null,
+    "id": "<id:1>",
+    "name": "Clock",
+    "promptFragment": "Use the clock.",
+    "provisioned": false,
+    "sharing": {
+      "type": "public",
+    },
+    "tags": [
+      "time",
+    ],
+    "type": "websearch",
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/tools",
+  "status": 201,
+}
+`;
+
+exports[`tools > keep API keys out of the configuration 2`] = `
+[
+  {
+    "key": "apiKey",
+    "value": "search-api-key",
+  },
+]
+`;
+
+exports[`tools > keep API keys out of the configuration 3`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/tools/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`tools > keep API keys out of the configuration 4`] = `
+[
+  {
+    "key": "apiKey",
+    "value": "search-api-key",
+  },
+]
+`;
+
+exports[`tools > keep API keys out of the configuration 5`] = `
+{
+  "body": {
+    "capability": false,
+    "configuration": {
+      "apiKey": "\${secret.apiKey}",
+      "apiUrl": "https://eu.search.example.com",
+    },
+    "createdAt": "<date>",
+    "description": "Tells the time",
+    "icon": null,
+    "id": "<id:1>",
+    "name": "Clock",
+    "promptFragment": "Use the clock.",
+    "provisioned": false,
+    "sharing": {
+      "type": "public",
+    },
+    "tags": [
+      "time",
+    ],
+    "type": "websearch",
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/tools/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`tools > return an MCP bearer token as configured 1`] = `
+{
+  "body": {
+    "capability": false,
+    "configuration": {
+      "authentication": {
+        "bearerToken": "mcp-bearer-secret",
+        "type": "bearer",
+      },
+      "url": "https://mcp.example.com/mcp",
+    },
+    "createdAt": "<date>",
+    "description": "Tells the time",
+    "icon": null,
+    "id": "<id:1>",
+    "name": "Clock",
+    "promptFragment": "Use the clock.",
+    "provisioned": false,
+    "sharing": {
+      "type": "public",
+    },
+    "tags": [
+      "time",
+    ],
+    "type": "mcp",
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/tools",
+  "status": 201,
+}
+`;
+
+exports[`tools > return an MCP bearer token as configured 2`] = `
+{
+  "body": {
+    "capability": false,
+    "configuration": {
+      "authentication": {
+        "bearerToken": "mcp-bearer-secret",
+        "type": "bearer",
+      },
+      "url": "https://mcp.example.com/mcp",
+    },
+    "createdAt": "<date>",
+    "description": "Tells the time",
+    "icon": null,
+    "id": "<id:1>",
+    "name": "Clock",
+    "promptFragment": "Use the clock.",
+    "provisioned": false,
+    "sharing": {
+      "type": "public",
+    },
+    "tags": [
+      "time",
+    ],
+    "type": "mcp",
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/tools/<id:1>",
   "status": 200,
 }
 `;

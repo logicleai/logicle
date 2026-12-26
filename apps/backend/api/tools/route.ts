@@ -1,6 +1,7 @@
 import { error, ok, operation, responseSpec, errorSpec } from '@/lib/routes'
 import { logger } from '@/lib/logging'
 import { createTool, getTools } from '@/models/tool'
+import { extractSecretsFromConfig } from '@/backend/lib/tools/configSecrets'
 import { toolConfigSchema } from '@/backend/lib/tools/configSchema'
 import { insertableToolSchema, toolSchema } from '@/types/dto/tool'
 
@@ -25,8 +26,15 @@ export const POST = operation({
     if (schema && !schema.safeParse(body.configuration).success) {
       return error(400, 'Invalid tool configuration')
     }
+    const { sanitizedConfig, secrets } = schema
+      ? extractSecretsFromConfig(schema, body.configuration)
+      : { sanitizedConfig: body.configuration, secrets: [] }
     try {
-      const created = await createTool(body, session.userId)
+      const created = await createTool(
+        { ...body, configuration: sanitizedConfig },
+        session.userId,
+        secrets
+      )
       return ok(created, 201)
     } catch (e) {
       logger.error('Tool creation failed', e)

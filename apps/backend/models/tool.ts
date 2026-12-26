@@ -8,6 +8,7 @@ import {
 } from '@/backend/lib/knowledge/lifecycle'
 import * as schema from '@/db/schema'
 import { getOrCreateImageFromDataUri } from './images'
+import { type ToolSecretValue, upsertToolSecret } from './toolSecrets'
 import {
   createPermissionTargetAnd,
   deletePermissionTarget,
@@ -107,9 +108,10 @@ export const getTool = async (toolId: schema.Tool['id']): Promise<dto.Tool | und
 
 export const createTool = async (
   tool: dto.InsertableTool,
-  ownerUserId?: string
+  ownerUserId?: string,
+  secrets: ToolSecretValue[] = []
 ): Promise<dto.Tool> => {
-  return await createToolWithId(nanoid(), tool, undefined, undefined, ownerUserId)
+  return await createToolWithId(nanoid(), tool, undefined, undefined, ownerUserId, secrets)
 }
 
 export const createToolWithId = async (
@@ -117,7 +119,8 @@ export const createToolWithId = async (
   tool: dto.InsertableTool,
   capability?: boolean,
   provisioned?: boolean,
-  ownerUserId?: string
+  ownerUserId?: string,
+  secrets: ToolSecretValue[] = []
 ): Promise<dto.Tool> => {
   const { icon, sharing, ...toolFields } = tool
   const dbTool: schema.Tool = {
@@ -134,6 +137,9 @@ export const createToolWithId = async (
 
   await createPermissionTargetAnd(toolPermissionTarget(id), sharing, async (trx) => {
     await trx.insertInto('Tool').values(dbTool).executeTakeFirstOrThrow()
+    for (const secret of secrets) {
+      await upsertToolSecret(id, secret.key, secret.value, trx)
+    }
     return undefined
   })
   await transferFilesToToolOwner(id, tool.configuration, ownerUserId)

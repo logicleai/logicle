@@ -122,7 +122,44 @@ describe('tools', () => {
     expectReply(world, await world.admin.get(`/api/tools/${id}`), 200)
   })
 
-  it('do not return configured secrets', async () => {
+  it('keep API keys out of the configuration', async () => {
+    const configuration = { apiKey: 'search-api-key', apiUrl: 'https://search.example.com' }
+    const created = await world.admin.post('/api/tools', tool({ type: 'websearch', configuration }))
+    const { id } = expectReply(world, created, 201).json()
+    const secrets = 'select key, value from "ToolSecret" where "toolId" = ?'
+    await expectRows(world, secrets, id)
+    for (const url of ['/api/tools', `/api/tools/${id}`]) {
+      expect((await world.admin.get(url)).text).not.toContain('search-api-key')
+    }
+
+    // Saving the form without touching the key must not change it.
+    const { configuration: shown } = (await world.admin.get(`/api/tools/${id}`)).json()
+    const edited = { configuration: { ...shown, apiUrl: 'https://eu.search.example.com' } }
+    expectReply(world, await world.admin.patch(`/api/tools/${id}`, edited), 204)
+    await expectRows(world, secrets, id)
+    expectReply(world, await world.admin.get(`/api/tools/${id}`), 200)
+  })
+
+  it('recover an API key stored in the configuration by older versions', async () => {
+    const configuration = { apiKey: 'unused', apiUrl: 'https://search.example.com' }
+    const { id } = (
+      await world.admin.post('/api/tools', tool({ type: 'websearch', configuration }))
+    ).json()
+    const { change, query } = world.backend.database
+    await change('delete from "ToolSecret" where "toolId" = ?', id)
+    const legacy = JSON.stringify({ ...configuration, apiKey: 'legacy-api-key' })
+    await change('update "Tool" set configuration = ? where id = ?', legacy, id)
+
+    const { configuration: shown } = (await world.admin.get(`/api/tools/${id}`)).json()
+    expect(shown.apiKey).toBe('********')
+    const saved = await world.admin.patch(`/api/tools/${id}`, { configuration: shown })
+    expect(saved.status).toBe(204)
+    expect(await query('select value from "ToolSecret" where "toolId" = ?', id)).toEqual([
+      { value: 'legacy-api-key' },
+    ])
+  })
+
+  it('return an MCP bearer token as configured', async () => {
     const configuration = {
       url: 'https://mcp.example.com/mcp',
       authentication: { type: 'bearer', bearerToken: 'mcp-bearer-secret' },

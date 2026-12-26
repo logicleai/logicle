@@ -4,13 +4,15 @@ import { z } from 'zod'
 
 export const dynamic = 'force-dynamic'
 
+const dateSchema = z.union([z.iso.date(), z.iso.datetime({ offset: true })])
+
 const feedbackQuerySchema = z.object({
   feedback: z.enum(['like', 'dislike']).optional(),
   assistantIds: z.string().optional(),
   conversationIds: z.string().optional(),
   userIds: z.string().optional(),
-  from: z.string().optional(),
-  to: z.string().optional(),
+  from: dateSchema.optional(),
+  to: dateSchema.optional(),
   limit: z.coerce.number().int().min(1).max(500).optional(),
   offset: z.coerce.number().int().min(0).optional(),
 })
@@ -81,7 +83,11 @@ export const GET = operation({
       .limit(limit + 1)
 
     if (query.feedback) {
-      feedbackQuery = feedbackQuery.where('MessageFeedback.positive', '=', query.feedback === 'like' ? 1 : 0)
+      feedbackQuery = feedbackQuery.where(
+        'MessageFeedback.positive',
+        '=',
+        query.feedback === 'like' ? 1 : 0
+      )
     }
     if (assistantIds.length > 0) {
       feedbackQuery = feedbackQuery.where('Conversation.assistantId', 'in', assistantIds)
@@ -93,10 +99,18 @@ export const GET = operation({
       feedbackQuery = feedbackQuery.where('MessageFeedback.userId', 'in', userIds)
     }
     if (query.from) {
-      feedbackQuery = feedbackQuery.where('MessageFeedback.createdAt', '>=', query.from)
+      feedbackQuery = feedbackQuery.where(
+        'MessageFeedback.createdAt',
+        '>=',
+        new Date(query.from).toISOString()
+      )
     }
     if (query.to) {
-      feedbackQuery = feedbackQuery.where('MessageFeedback.createdAt', '<', query.to)
+      feedbackQuery = feedbackQuery.where(
+        'MessageFeedback.createdAt',
+        '<',
+        new Date(query.to).toISOString()
+      )
     }
 
     const rows = await feedbackQuery.execute()
