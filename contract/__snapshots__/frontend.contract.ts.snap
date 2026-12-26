@@ -1,0 +1,172 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`an unknown API address is not a page 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Not found",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+  },
+  "request": "GET /api/nothing-here",
+  "status": 404,
+}
+`;
+
+exports[`assets > are public and cached 1`] = `
+{
+  "body": "console.log("app")",
+  "headers": {
+    "cache-control": "public, max-age=31536000, immutable",
+    "content-encoding": "gzip",
+    "content-type": "text/javascript",
+  },
+  "request": "GET /assets/app-1a2b.js",
+  "status": 200,
+}
+`;
+
+exports[`assets > are public and cached 2`] = `
+{
+  "body": "<3 bytes>",
+  "headers": {
+    "cache-control": "public, max-age=31536000, immutable",
+    "content-type": "image/png",
+  },
+  "request": "GET /assets/logo.png",
+  "status": 200,
+}
+`;
+
+exports[`assets > are public and cached 3`] = `
+{
+  "body": "User-agent: *",
+  "headers": {
+    "cache-control": "public, max-age=31536000, immutable",
+    "content-encoding": "gzip",
+    "content-type": "text/plain",
+  },
+  "request": "GET /robots.txt",
+  "status": 200,
+}
+`;
+
+exports[`assets > are public and cached 4`] = `
+{
+  "body": "openapi: 3.0.0",
+  "headers": {
+    "cache-control": "public, max-age=31536000, immutable",
+    "content-encoding": "gzip",
+    "content-type": "text/yaml",
+  },
+  "request": "GET /openapi.yaml",
+  "status": 200,
+}
+`;
+
+exports[`assets > do not lead anywhere else 1`] = `
+{
+  "name": "/assets/",
+  "status": 404,
+}
+`;
+
+exports[`assets > do not lead anywhere else 2`] = `
+{
+  "name": "/assets/missing.js",
+  "status": 404,
+}
+`;
+
+exports[`assets > do not lead anywhere else 3`] = `
+{
+  "name": "/assets/%2e%2e/private.txt",
+  "status": 307,
+}
+`;
+
+exports[`assets > do not lead anywhere else 4`] = `
+{
+  "name": "/favicon.ico",
+  "status": 404,
+}
+`;
+
+exports[`pages > are one document for a user, whatever the address 1`] = `
+{
+  "body": null,
+  "headers": {
+    "location": "/chat",
+  },
+  "request": "GET /auth/login",
+  "status": 307,
+}
+`;
+
+exports[`pages > are shown to an unknown visitor only for login and sign-up 1`] = `
+{
+  "body": "<!doctype html><html><head><title>Acme &lt;AI&gt;</title><link rel="icon" href="/favicon.ico" /></head><body><div id="root"></div><script id="__logicle_env__" type="application/json">...</script><script id="__logicle_brand_i18n__" type="application/json">...</script><style id="__logicle_brand_css__">:root { --brand: red } <\\/style><script></style></body></html>",
+  "headers": {
+    "cache-control": "no-cache",
+    "content-security-policy": "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; frame-src 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: data:; connect-src 'self'; worker-src 'self' blob:",
+    "content-type": "text/html; charset=utf-8",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /auth/login",
+  "status": 200,
+}
+`;
+
+exports[`pages > ask an unknown visitor to log in 1`] = `
+{
+  "body": null,
+  "headers": {
+    "location": "/chat",
+  },
+  "request": "GET /",
+  "status": 307,
+}
+`;
+
+exports[`pages > ask an unknown visitor to log in 2`] = `
+{
+  "body": null,
+  "headers": {
+    "location": "/auth/login?callbackUrl=%2Fchat",
+  },
+  "request": "GET /chat",
+  "status": 307,
+}
+`;
+
+exports[`pages > ask an unknown visitor to log in 3`] = `
+{
+  "body": null,
+  "headers": {
+    "location": "/auth/login?callbackUrl=%2Fadmin%2Fusers%3Ftab%3Dall%26q%3Da%2520b",
+  },
+  "request": "GET /admin/users?tab=all&q=a b",
+  "status": 307,
+}
+`;
+
+exports[`pages > ask an unknown visitor to log in 4`] = `
+{
+  "body": null,
+  "headers": {
+    "location": "/auth/login?callbackUrl=%2Fprivate.txt",
+  },
+  "request": "GET /private.txt",
+  "status": 307,
+}
+`;
+
+exports[`pages > carry the environment and the brand, safely quoted 1`] = `
+[
+  "__logicle_env__",
+  "__logicle_brand_i18n__",
+]
+`;

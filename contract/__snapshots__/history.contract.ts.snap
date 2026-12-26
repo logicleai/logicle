@@ -1,0 +1,1166 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`cloning a shared conversation > copies its files 1`] = `
+{
+  "body": {
+    "conversation": {
+      "assistantId": "<id:2>",
+      "createdAt": "<date>",
+      "folderId": null,
+      "id": "<id:1>",
+      "lastMsgSentAt": null,
+      "name": "with-files",
+      "ownerId": "<bob>",
+    },
+    "messages": [
+      {
+        "attachments": [
+          {
+            "id": "<id:3>",
+            "mimetype": "image/png",
+            "name": "question.png",
+            "size": 68,
+          },
+        ],
+        "content": "Look",
+        "conversationId": "<id:1>",
+        "id": "<id:4>",
+        "parent": null,
+        "role": "user",
+        "sentAt": "<date>",
+      },
+      {
+        "conversationId": "<id:1>",
+        "id": "<id:5>",
+        "parent": "<id:4>",
+        "parts": [
+          {
+            "args": {},
+            "toolCallId": "call-1",
+            "toolName": "lookup",
+            "type": "tool-call",
+          },
+        ],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      {
+        "conversationId": "<id:1>",
+        "id": "<id:7>",
+        "parent": "<id:5>",
+        "parts": [
+          {
+            "result": {
+              "type": "content",
+              "value": [
+                {
+                  "text": "Found",
+                  "type": "text",
+                },
+                {
+                  "id": "<id:6>",
+                  "mimetype": "image/png",
+                  "name": "result.png",
+                  "size": 68,
+                  "type": "file",
+                },
+              ],
+            },
+            "toolCallId": "call-1",
+            "toolName": "lookup",
+            "type": "tool-result",
+          },
+        ],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      {
+        "conversationId": "<id:1>",
+        "id": "<id:8>",
+        "parent": "<id:7>",
+        "parts": [
+          {
+            "result": {
+              "type": "text",
+              "value": "no file",
+            },
+            "toolCallId": "call-1",
+            "toolName": "lookup",
+            "type": "tool-result",
+          },
+        ],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      {
+        "conversationId": "<id:1>",
+        "id": "<id:9>",
+        "parent": "<id:8>",
+        "parts": [
+          {
+            "text": "Here",
+            "type": "text",
+          },
+        ],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+    ],
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/share/<id:10>/clone",
+  "status": 200,
+}
+`;
+
+exports[`cloning a shared conversation > copies its files 2`] = `
+[
+  {
+    "name": "question.png",
+    "ownerId": "<id:1>",
+    "ownerType": "CHAT",
+    "size": 68,
+    "type": "image/png",
+  },
+  {
+    "name": "result.png",
+    "ownerId": "<id:1>",
+    "ownerType": "CHAT",
+    "size": 68,
+    "type": "image/png",
+  },
+]
+`;
+
+exports[`cloning a shared conversation > needs access to the assistant 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "You can't clone this chat, as you're not entitled to use its assistant",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/share/<id:1>/clone",
+  "status": 403,
+}
+`;
+
+exports[`cloning a shared conversation > needs access to the assistant 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "No shared conversation with id unknown",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/share/unknown/clone",
+  "status": 404,
+}
+`;
+
+exports[`messages written by older versions > are read (attachments beside the results) 1`] = `
+{
+  "body": [
+    {
+      "attachments": [],
+      "content": "Look it up",
+      "conversationId": "<id:2>",
+      "id": "<id:1>",
+      "parent": null,
+      "role": "user",
+      "sentAt": "<date>",
+    },
+    {
+      "attachments": [],
+      "conversationId": "<id:2>",
+      "id": "<id:3>",
+      "parent": "<id:1>",
+      "request": {
+        "args": {
+          "key": "a",
+        },
+        "toolCallId": "call-1",
+        "toolName": "lookup",
+        "type": "tool-call-authorization",
+      },
+      "role": "user-request",
+      "sentAt": "<date>",
+    },
+    {
+      "allow": false,
+      "attachments": [],
+      "conversationId": "<id:2>",
+      "id": "<id:4>",
+      "parent": "<id:3>",
+      "role": "user-response",
+      "sentAt": "<date>",
+    },
+    {
+      "conversationId": "<id:2>",
+      "id": "<id:5>",
+      "parent": "<id:4>",
+      "parts": [
+        {
+          "result": {
+            "type": "content",
+            "value": [
+              {
+                "text": "as text",
+                "type": "text",
+              },
+              {
+                "id": "<id:6>",
+                "mimetype": "image/png",
+                "name": "dot.png",
+                "size": 68,
+                "type": "file",
+              },
+            ],
+          },
+          "toolCallId": "call-1",
+          "toolName": "lookup",
+          "type": "tool-result",
+        },
+      ],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    {
+      "conversationId": "<id:2>",
+      "id": "<id:7>",
+      "parent": "<id:5>",
+      "parts": [
+        {
+          "result": {
+            "type": "content",
+            "value": [
+              {
+                "text": "{"found":1}",
+                "type": "text",
+              },
+              {
+                "id": "<id:6>",
+                "mimetype": "image/png",
+                "name": "dot.png",
+                "size": 68,
+                "type": "file",
+              },
+            ],
+          },
+          "toolCallId": "call-1",
+          "toolName": "lookup",
+          "type": "tool-result",
+        },
+      ],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    {
+      "conversationId": "<id:2>",
+      "id": "<id:8>",
+      "parent": "<id:7>",
+      "parts": [
+        {
+          "result": {
+            "type": "content",
+            "value": [
+              {
+                "text": "as content",
+                "type": "text",
+              },
+              {
+                "id": "<id:6>",
+                "mimetype": "image/png",
+                "name": "dot.png",
+                "size": 68,
+                "type": "file",
+              },
+            ],
+          },
+          "toolCallId": "call-1",
+          "toolName": "lookup",
+          "type": "tool-result",
+        },
+      ],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/<id:2>/messages",
+  "status": 200,
+}
+`;
+
+exports[`messages written by older versions > are read (messages in parts) 1`] = `
+{
+  "body": [
+    {
+      "attachments": [],
+      "content": "Look it up",
+      "conversationId": "<id:2>",
+      "id": "<id:1>",
+      "parent": null,
+      "role": "user",
+      "sentAt": "<date>",
+    },
+    {
+      "attachments": [],
+      "conversationId": "<id:2>",
+      "id": "<id:3>",
+      "parent": "<id:1>",
+      "parts": [
+        {
+          "reasoning": "Hm",
+          "reasoning_signature": "sig",
+          "type": "reasoning",
+        },
+        {
+          "args": {
+            "key": "a",
+          },
+          "toolCallId": "call-1",
+          "toolName": "lookup",
+          "type": "tool-call",
+        },
+        {
+          "args": {},
+          "toolCallId": "web-1",
+          "toolName": "web_search",
+          "type": "builtin-tool-call",
+        },
+        {
+          "result": {
+            "type": "json",
+            "value": [
+              {
+                "url": "u",
+              },
+            ],
+          },
+          "toolCallId": "web-1",
+          "toolName": "web_search",
+          "type": "builtin-tool-result",
+        },
+      ],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    {
+      "conversationId": "<id:2>",
+      "id": "<id:4>",
+      "parent": "<id:3>",
+      "parts": [
+        {
+          "result": {
+            "type": "content",
+            "value": [
+              {
+                "text": "see",
+                "type": "text",
+              },
+              {
+                "data": "AAAA",
+                "id": "",
+                "mediaType": "image/png",
+                "mimetype": "image/png",
+                "name": "",
+                "size": 0,
+                "type": "file",
+              },
+            ],
+          },
+          "toolCallId": "call-1",
+          "toolName": "lookup",
+          "type": "tool-result",
+        },
+        {
+          "data": {},
+          "displayMessage": "Debug",
+          "type": "debug",
+        },
+      ],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/<id:2>/messages",
+  "status": 200,
+}
+`;
+
+exports[`messages written by older versions > are read (one message for each step) 1`] = `
+{
+  "body": [
+    {
+      "attachments": [
+        {
+          "id": "<id:3>",
+          "mimetype": "image/png",
+          "name": "dot.png",
+          "size": 68,
+        },
+      ],
+      "content": "Look it up",
+      "conversationId": "<id:2>",
+      "id": "<id:1>",
+      "parent": null,
+      "role": "user",
+      "sentAt": "<date>",
+    },
+    {
+      "attachments": [],
+      "conversationId": "<id:2>",
+      "id": "<id:4>",
+      "parent": "<id:1>",
+      "parts": [
+        {
+          "reasoning": "Hm",
+          "reasoning_signature": "sig",
+          "type": "reasoning",
+        },
+        {
+          "text": "With a thought",
+          "type": "text",
+        },
+      ],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    {
+      "attachments": [],
+      "content": "",
+      "conversationId": "<id:2>",
+      "id": "<id:5>",
+      "parent": "<id:4>",
+      "parts": [
+        {
+          "reasoning": "I should",
+          "type": "reasoning",
+        },
+        {
+          "args": {
+            "key": "a",
+          },
+          "toolCallId": "call-1",
+          "toolName": "lookup",
+          "type": "tool-call",
+        },
+      ],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    {
+      "attachments": [],
+      "content": "",
+      "conversationId": "<id:2>",
+      "id": "<id:6>",
+      "parent": "<id:5>",
+      "request": {
+        "args": {
+          "key": "a",
+        },
+        "toolCallId": "call-1",
+        "toolName": "lookup",
+        "type": "tool-call-authorization",
+      },
+      "role": "user-request",
+      "sentAt": "<date>",
+    },
+    {
+      "allow": true,
+      "attachments": [],
+      "content": "",
+      "conversationId": "<id:2>",
+      "id": "<id:7>",
+      "parent": "<id:6>",
+      "role": "user-response",
+      "sentAt": "<date>",
+    },
+    {
+      "conversationId": "<id:2>",
+      "id": "<id:8>",
+      "parent": "<id:7>",
+      "parts": [
+        {
+          "result": {
+            "type": "json",
+            "value": {
+              "found": 1,
+            },
+          },
+          "toolCallId": "call-1",
+          "toolName": "lookup",
+          "type": "tool-result",
+        },
+      ],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    {
+      "conversationId": "<id:2>",
+      "id": "<id:9>",
+      "parent": "<id:8>",
+      "parts": [
+        {
+          "result": {
+            "type": "text",
+            "value": "a string",
+          },
+          "toolCallId": "call-1",
+          "toolName": "lookup",
+          "type": "tool-result",
+        },
+      ],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    {
+      "conversationId": "<id:2>",
+      "id": "<id:10>",
+      "parent": "<id:9>",
+      "parts": [
+        {
+          "result": {
+            "type": "content",
+            "value": [
+              {
+                "text": "with a file",
+                "type": "text",
+              },
+              {
+                "id": "<id:3>",
+                "mimetype": "image/png",
+                "name": "dot.png",
+                "size": 68,
+                "type": "file",
+              },
+            ],
+          },
+          "toolCallId": "call-1",
+          "toolName": "lookup",
+          "type": "tool-result",
+        },
+      ],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    {
+      "conversationId": "<id:2>",
+      "id": "<id:11>",
+      "parent": "<id:10>",
+      "parts": [
+        {
+          "result": {
+            "type": "content",
+            "value": [
+              {
+                "text": "{"found":2}",
+                "type": "text",
+              },
+              {
+                "id": "<id:3>",
+                "mimetype": "image/png",
+                "name": "dot.png",
+                "size": 68,
+                "type": "file",
+              },
+            ],
+          },
+          "toolCallId": "call-1",
+          "toolName": "lookup",
+          "type": "tool-result",
+        },
+      ],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    {
+      "conversationId": "<id:2>",
+      "id": "<id:12>",
+      "parent": "<id:11>",
+      "parts": [],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    {
+      "conversationId": "<id:2>",
+      "id": "<id:13>",
+      "parent": "<id:12>",
+      "parts": [
+        {
+          "data": {
+            "a": 1,
+          },
+          "displayMessage": "Debug",
+          "type": "debug",
+        },
+      ],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    {
+      "attachments": [],
+      "content": "Something broke",
+      "conversationId": "<id:2>",
+      "id": "<id:14>",
+      "parent": "<id:13>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/<id:2>/messages",
+  "status": 200,
+}
+`;
+
+exports[`messages written by older versions > are read (plain text) 1`] = `
+{
+  "body": [
+    {
+      "attachments": [],
+      "content": "Just text",
+      "conversationId": "<id:1>",
+      "id": "plain-text-00",
+      "parent": null,
+      "role": "user",
+      "sentAt": "<date>",
+    },
+    {
+      "attachments": [],
+      "conversationId": "<id:1>",
+      "id": "plain-text-01",
+      "parent": "plain-text-00",
+      "parts": [
+        {
+          "text": "An answer",
+          "type": "text",
+        },
+      ],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    {
+      "attachments": [],
+      "content": "",
+      "conversationId": "<id:1>",
+      "id": "plain-text-02",
+      "parent": "plain-text-01",
+      "request": {
+        "type": "tool-call-authorization",
+      },
+      "role": "user-request",
+      "sentAt": "<date>",
+    },
+    {
+      "attachments": [],
+      "content": "",
+      "conversationId": "<id:1>",
+      "id": "plain-text-03",
+      "parent": "plain-text-02",
+      "role": "user-response",
+      "sentAt": "<date>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/<id:1>/messages",
+  "status": 200,
+}
+`;
+
+exports[`messages written by older versions > go back to the model (attachments beside the results) 1`] = `
+[
+  [
+    {
+      "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+      "role": "system",
+    },
+    {
+      "content": [
+        {
+          "text": "Look it up",
+          "type": "input_text",
+        },
+      ],
+      "role": "user",
+    },
+    {
+      "call_id": "call-1",
+      "output": [
+        {
+          "text": "as text",
+          "type": "input_text",
+        },
+        {
+          "text": "Attachment 1: dot.png (id <id:1>, image/png, 68 bytes)",
+          "type": "input_text",
+        },
+        {
+          "image_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=",
+          "type": "input_image",
+        },
+      ],
+      "type": "function_call_output",
+    },
+    {
+      "call_id": "call-1",
+      "output": [
+        {
+          "text": "{"found":1}",
+          "type": "input_text",
+        },
+        {
+          "text": "Attachment 1: dot.png (id <id:1>, image/png, 68 bytes)",
+          "type": "input_text",
+        },
+        {
+          "image_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=",
+          "type": "input_image",
+        },
+      ],
+      "type": "function_call_output",
+    },
+    {
+      "call_id": "call-1",
+      "output": [
+        {
+          "text": "as content",
+          "type": "input_text",
+        },
+        {
+          "text": "Attachment 1: dot.png (id <id:1>, image/png, 68 bytes)",
+          "type": "input_text",
+        },
+        {
+          "image_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=",
+          "type": "input_image",
+        },
+      ],
+      "type": "function_call_output",
+    },
+    {
+      "content": [
+        {
+          "text": "Go on",
+          "type": "input_text",
+        },
+      ],
+      "role": "user",
+    },
+  ],
+]
+`;
+
+exports[`messages written by older versions > go back to the model (attachments beside the results) 2`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:3>",
+          "id": "<id:2>",
+          "parent": "<id:4>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Done",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 4,
+          "noCacheTokens": 7,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "5",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`messages written by older versions > go back to the model (messages in parts) 1`] = `[]`;
+
+exports[`messages written by older versions > go back to the model (messages in parts) 2`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "<id:3>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "Internal error",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`messages written by older versions > go back to the model (one message for each step) 1`] = `
+[
+  [
+    {
+      "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+      "role": "system",
+    },
+    {
+      "content": [
+        {
+          "text": "Look it up",
+          "type": "input_text",
+        },
+        {
+          "text": "Attachment 1: dot.png (id <id:1>, image/png, 68 bytes)",
+          "type": "input_text",
+        },
+        {
+          "image_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=",
+          "type": "input_image",
+        },
+      ],
+      "role": "user",
+    },
+    {
+      "content": [
+        {
+          "text": "With a thought",
+          "type": "output_text",
+        },
+      ],
+      "role": "assistant",
+    },
+    {
+      "arguments": "{"key":"a"}",
+      "call_id": "call-1",
+      "name": "lookup",
+      "type": "function_call",
+    },
+    {
+      "call_id": "call-1",
+      "output": "{"found":1}",
+      "type": "function_call_output",
+    },
+    {
+      "call_id": "call-1",
+      "output": "a string",
+      "type": "function_call_output",
+    },
+    {
+      "call_id": "call-1",
+      "output": [
+        {
+          "text": "with a file",
+          "type": "input_text",
+        },
+        {
+          "text": "Attachment 1: dot.png (id <id:1>, image/png, 68 bytes)",
+          "type": "input_text",
+        },
+        {
+          "image_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=",
+          "type": "input_image",
+        },
+      ],
+      "type": "function_call_output",
+    },
+    {
+      "call_id": "call-1",
+      "output": [
+        {
+          "text": "{"found":2}",
+          "type": "input_text",
+        },
+        {
+          "text": "Attachment 1: dot.png (id <id:1>, image/png, 68 bytes)",
+          "type": "input_text",
+        },
+        {
+          "image_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=",
+          "type": "input_image",
+        },
+      ],
+      "type": "function_call_output",
+    },
+    {
+      "content": [
+        {
+          "text": "Go on",
+          "type": "input_text",
+        },
+      ],
+      "role": "user",
+    },
+  ],
+]
+`;
+
+exports[`messages written by older versions > go back to the model (one message for each step) 2`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:3>",
+          "id": "<id:2>",
+          "parent": "<id:4>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Done",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 4,
+          "noCacheTokens": 7,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "5",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`messages written by older versions > go back to the model (plain text) 1`] = `
+[
+  [
+    {
+      "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+      "role": "system",
+    },
+    {
+      "content": [
+        {
+          "text": "Just text",
+          "type": "input_text",
+        },
+      ],
+      "role": "user",
+    },
+    {
+      "content": [
+        {
+          "text": "An answer",
+          "type": "output_text",
+        },
+      ],
+      "role": "assistant",
+    },
+    {
+      "content": [
+        {
+          "text": "Go on",
+          "type": "input_text",
+        },
+      ],
+      "role": "user",
+    },
+  ],
+]
+`;
+
+exports[`messages written by older versions > go back to the model (plain text) 2`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "<id:3>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Done",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 4,
+          "noCacheTokens": 7,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "5",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;

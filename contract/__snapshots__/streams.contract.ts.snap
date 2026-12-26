@@ -1,0 +1,5319 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`'anthropic' > answers a call to a tool that does not exist 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "anthropic-unknown-tool",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "args": {},
+          "toolCallId": "gone",
+          "toolName": "teleport",
+          "type": "tool-call",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "finishReason": "tool-calls",
+        "type": "finish",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:3>",
+          "parent": "<id:1>",
+          "parts": [],
+          "role": "tool",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "part": {
+          "result": {
+            "type": "error-text",
+            "value": "No such function: teleport. Available functions: sky__weather",
+          },
+          "toolCallId": "gone",
+          "toolName": "teleport",
+          "type": "tool-result",
+        },
+        "type": "part",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:4>",
+          "parent": "<id:3>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "7",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "8",
+    },
+    {
+      "data": {
+        "text": "Sorry.",
+        "type": "text",
+      },
+      "id": "9",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "10",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "11",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'anthropic' > calls a tool with broken arguments 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "anthropic-broken-arguments",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "args": "{"city":",
+          "toolCallId": "broken",
+          "toolId": "<id:3>",
+          "toolName": "sky__weather",
+          "type": "tool-call",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "finishReason": "tool-calls",
+        "type": "finish",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:4>",
+          "parent": "<id:1>",
+          "parts": [],
+          "role": "tool",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "part": {
+          "result": {
+            "type": "error-text",
+            "value": "Cannot use 'in' operator to search for 'city' in {"city":",
+          },
+          "toolCallId": "broken",
+          "toolName": "sky__weather",
+          "type": "tool-result",
+        },
+        "type": "part",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:5>",
+          "parent": "<id:4>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "7",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "8",
+    },
+    {
+      "data": {
+        "text": "Sorry.",
+        "type": "text",
+      },
+      "id": "9",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "10",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "11",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'anthropic' > drops the connection 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "anthropic-dropped",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Well, ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "Internal error",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "4",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'anthropic' > reasons, calls tools and answers with a source 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "anthropic-tools",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "reasoning": "",
+          "type": "reasoning",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "reasoning": "I ",
+        "type": "reasoning",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "reasoning": "need ",
+        "type": "reasoning",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "reasoning": "the ",
+        "type": "reasoning",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "reasoning": "weather.",
+        "type": "reasoning",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "7",
+    },
+    {
+      "data": {
+        "text": "Let ",
+        "type": "text",
+      },
+      "id": "8",
+    },
+    {
+      "data": {
+        "text": "me ",
+        "type": "text",
+      },
+      "id": "9",
+    },
+    {
+      "data": {
+        "text": "look.",
+        "type": "text",
+      },
+      "id": "10",
+    },
+    {
+      "data": {
+        "part": {
+          "args": {
+            "city": "Rome",
+          },
+          "toolCallId": "rome",
+          "toolId": "<id:3>",
+          "toolName": "sky__weather",
+          "type": "tool-call",
+        },
+        "type": "part",
+      },
+      "id": "11",
+    },
+    {
+      "data": {
+        "part": {
+          "args": {
+            "city": "Oslo",
+          },
+          "toolCallId": "oslo",
+          "toolId": "<id:3>",
+          "toolName": "sky__weather",
+          "type": "tool-call",
+        },
+        "type": "part",
+      },
+      "id": "12",
+    },
+    {
+      "data": {
+        "finishReason": "tool-calls",
+        "type": "finish",
+      },
+      "id": "13",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "14",
+    },
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:4>",
+          "parent": "<id:1>",
+          "parts": [],
+          "role": "tool",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "15",
+    },
+    {
+      "data": {
+        "part": {
+          "result": {
+            "type": "json",
+            "value": {
+              "city": "Rome",
+              "sky": "clear",
+            },
+          },
+          "toolCallId": "rome",
+          "toolName": "sky__weather",
+          "type": "tool-result",
+        },
+        "type": "part",
+      },
+      "id": "16",
+    },
+    {
+      "data": {
+        "part": {
+          "result": {
+            "type": "json",
+            "value": {
+              "city": "Oslo",
+              "sky": "clear",
+            },
+          },
+          "toolCallId": "oslo",
+          "toolName": "sky__weather",
+          "type": "tool-result",
+        },
+        "type": "part",
+      },
+      "id": "17",
+    },
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:5>",
+          "parent": "<id:4>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "18",
+    },
+    {
+      "data": {
+        "part": {
+          "reasoning": "",
+          "type": "reasoning",
+        },
+        "type": "part",
+      },
+      "id": "19",
+    },
+    {
+      "data": {
+        "reasoning": "It ",
+        "type": "reasoning",
+      },
+      "id": "20",
+    },
+    {
+      "data": {
+        "reasoning": "is ",
+        "type": "reasoning",
+      },
+      "id": "21",
+    },
+    {
+      "data": {
+        "reasoning": "clear.",
+        "type": "reasoning",
+      },
+      "id": "22",
+    },
+    {
+      "data": {
+        "part": {
+          "result": [
+            {
+              "encryptedContent": "sealed",
+              "pageAge": null,
+              "title": "A page",
+              "type": "web_search_result",
+              "url": "https://weather.example.com/rome",
+            },
+          ],
+          "toolCallId": "search_1",
+          "toolName": "web_search",
+          "type": "builtin-tool-result",
+        },
+        "type": "part",
+      },
+      "id": "23",
+    },
+    {
+      "data": {
+        "citations": [
+          {
+            "summary": "",
+            "title": "A page",
+            "url": "https://weather.example.com/rome",
+          },
+        ],
+        "type": "citations",
+      },
+      "id": "24",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "25",
+    },
+    {
+      "data": {
+        "text": "Yes, ",
+        "type": "text",
+      },
+      "id": "26",
+    },
+    {
+      "data": {
+        "text": "it ",
+        "type": "text",
+      },
+      "id": "27",
+    },
+    {
+      "data": {
+        "text": "is ",
+        "type": "text",
+      },
+      "id": "28",
+    },
+    {
+      "data": {
+        "text": "sunny.",
+        "type": "text",
+      },
+      "id": "29",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "30",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "31",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'anthropic' > reasons, calls tools and answers with a source 2`] = `
+[
+  {
+    "body": {
+      "max_tokens": 8000,
+      "messages": [
+        {
+          "content": [
+            {
+              "text": "Is it sunny in Rome?",
+              "type": "text",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "model": "claude-thinker-upstream",
+      "stream": true,
+      "system": [
+        {
+          "text": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+          "type": "text",
+        },
+      ],
+      "thinking": {
+        "budget_tokens": 2048,
+        "type": "enabled",
+      },
+      "tool_choice": {
+        "type": "auto",
+      },
+      "tools": [
+        {
+          "description": "The weather in a city",
+          "eager_input_streaming": true,
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "city": {
+                "type": "string",
+              },
+            },
+            "required": [
+              "city",
+            ],
+            "type": "object",
+          },
+          "name": "sky__weather",
+        },
+      ],
+    },
+    "headers": {
+      "accept": "*/*",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "anthropic-key",
+    },
+    "method": "POST",
+    "path": "/anthropic/v1/messages",
+  },
+  {
+    "body": {
+      "max_tokens": 8000,
+      "messages": [
+        {
+          "content": [
+            {
+              "text": "Is it sunny in Rome?",
+              "type": "text",
+            },
+          ],
+          "role": "user",
+        },
+        {
+          "content": [
+            {
+              "signature": "signed:I need the weather.",
+              "thinking": "I need the weather.",
+              "type": "thinking",
+            },
+            {
+              "text": "Let me look.",
+              "type": "text",
+            },
+            {
+              "id": "rome",
+              "input": {
+                "city": "Rome",
+              },
+              "name": "sky__weather",
+              "type": "tool_use",
+            },
+            {
+              "id": "oslo",
+              "input": {
+                "city": "Oslo",
+              },
+              "name": "sky__weather",
+              "type": "tool_use",
+            },
+          ],
+          "role": "assistant",
+        },
+        {
+          "content": [
+            {
+              "content": "{"city":"Rome","sky":"clear"}",
+              "tool_use_id": "rome",
+              "type": "tool_result",
+            },
+            {
+              "content": "{"city":"Oslo","sky":"clear"}",
+              "tool_use_id": "oslo",
+              "type": "tool_result",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "model": "claude-thinker-upstream",
+      "stream": true,
+      "system": [
+        {
+          "text": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+          "type": "text",
+        },
+      ],
+      "thinking": {
+        "budget_tokens": 2048,
+        "type": "enabled",
+      },
+      "tool_choice": {
+        "type": "auto",
+      },
+      "tools": [
+        {
+          "description": "The weather in a city",
+          "eager_input_streaming": true,
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "city": {
+                "type": "string",
+              },
+            },
+            "required": [
+              "city",
+            ],
+            "type": "object",
+          },
+          "name": "sky__weather",
+        },
+      ],
+    },
+    "headers": {
+      "accept": "*/*",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "anthropic-key",
+    },
+    "method": "POST",
+    "path": "/anthropic/v1/messages",
+  },
+  {
+    "body": {
+      "max_tokens": 8000,
+      "messages": [
+        {
+          "content": [
+            {
+              "text": "Is it sunny in Rome?",
+              "type": "text",
+            },
+          ],
+          "role": "user",
+        },
+        {
+          "content": [
+            {
+              "signature": "signed:I need the weather.",
+              "thinking": "I need the weather.",
+              "type": "thinking",
+            },
+            {
+              "text": "Let me look.",
+              "type": "text",
+            },
+            {
+              "id": "rome",
+              "input": {
+                "city": "Rome",
+              },
+              "name": "sky__weather",
+              "type": "tool_use",
+            },
+            {
+              "id": "oslo",
+              "input": {
+                "city": "Oslo",
+              },
+              "name": "sky__weather",
+              "type": "tool_use",
+            },
+          ],
+          "role": "assistant",
+        },
+        {
+          "content": [
+            {
+              "content": "{"city":"Rome","sky":"clear"}",
+              "tool_use_id": "rome",
+              "type": "tool_result",
+            },
+            {
+              "content": "{"city":"Oslo","sky":"clear"}",
+              "tool_use_id": "oslo",
+              "type": "tool_result",
+            },
+          ],
+          "role": "user",
+        },
+        {
+          "content": [
+            {
+              "signature": "signed:It is clear.",
+              "thinking": "It is clear.",
+              "type": "thinking",
+            },
+            {
+              "text": "Yes, it is sunny.",
+              "type": "text",
+            },
+          ],
+          "role": "assistant",
+        },
+        {
+          "content": [
+            {
+              "text": "And in Oslo?",
+              "type": "text",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "model": "claude-thinker-upstream",
+      "stream": true,
+      "system": [
+        {
+          "text": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+          "type": "text",
+        },
+      ],
+      "thinking": {
+        "budget_tokens": 2048,
+        "type": "enabled",
+      },
+      "tool_choice": {
+        "type": "auto",
+      },
+      "tools": [
+        {
+          "description": "The weather in a city",
+          "eager_input_streaming": true,
+          "input_schema": {
+            "additionalProperties": false,
+            "properties": {
+              "city": {
+                "type": "string",
+              },
+            },
+            "required": [
+              "city",
+            ],
+            "type": "object",
+          },
+          "name": "sky__weather",
+        },
+      ],
+    },
+    "headers": {
+      "accept": "*/*",
+      "anthropic-version": "2023-06-01",
+      "content-type": "application/json",
+      "x-api-key": "anthropic-key",
+    },
+    "method": "POST",
+    "path": "/anthropic/v1/messages",
+  },
+]
+`;
+
+exports[`'anthropic' > reports an error after half an answer 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "anthropic-error",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Well, ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "Overloaded",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "4",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'anthropic' > reports an error after half an answer 2`] = `
+[
+  {
+    "text": "Well, ",
+    "type": "text",
+  },
+  {
+    "error": "Overloaded",
+    "type": "error",
+  },
+]
+`;
+
+exports[`'anthropic' > says nothing at all 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "anthropic-empty",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "3",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'anthropic' > sends something that is not JSON 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "anthropic-broken",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Well, ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "JSON parsing failed: Text: {"broken.
+Error message: Unterminated string in JSON at position 8 (line 1 column 9)",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "4",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'anthropic' > stops early (filter) 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "anthropic-filter",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Once ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "upon ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "a",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "finishReason": "content-filter",
+        "type": "finish",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "7",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'anthropic' > stops early (length) 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "anthropic-length",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Once ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "upon ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "a",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "finishReason": "length",
+        "type": "finish",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "7",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'google' > answers a call to a tool that does not exist 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "google-unknown-tool",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "args": {},
+          "thoughtSignature": "signed:teleport",
+          "toolCallId": "<id:3>",
+          "toolName": "teleport",
+          "type": "tool-call",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "finishReason": "tool-calls",
+        "type": "finish",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:4>",
+          "parent": "<id:1>",
+          "parts": [],
+          "role": "tool",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "part": {
+          "result": {
+            "type": "error-text",
+            "value": "No such function: teleport. Available functions: sky__weather",
+          },
+          "toolCallId": "<id:3>",
+          "toolName": "teleport",
+          "type": "tool-result",
+        },
+        "type": "part",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:5>",
+          "parent": "<id:4>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "7",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "8",
+    },
+    {
+      "data": {
+        "text": "Sorry.",
+        "type": "text",
+      },
+      "id": "9",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "10",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "11",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'google' > drops the connection 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "google-dropped",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Well, ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "Internal error",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "4",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'google' > reasons, calls tools and answers with a source 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "google-tools",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "reasoning": "",
+          "type": "reasoning",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "reasoning": "I ",
+        "type": "reasoning",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "reasoning": "need ",
+        "type": "reasoning",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "reasoning": "the ",
+        "type": "reasoning",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "reasoning": "weather.",
+        "type": "reasoning",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "7",
+    },
+    {
+      "data": {
+        "text": "Let ",
+        "type": "text",
+      },
+      "id": "8",
+    },
+    {
+      "data": {
+        "text": "me ",
+        "type": "text",
+      },
+      "id": "9",
+    },
+    {
+      "data": {
+        "text": "look.",
+        "type": "text",
+      },
+      "id": "10",
+    },
+    {
+      "data": {
+        "part": {
+          "args": {
+            "city": "Rome",
+          },
+          "thoughtSignature": "signed:sky__weather",
+          "toolCallId": "<id:3>",
+          "toolId": "<id:4>",
+          "toolName": "sky__weather",
+          "type": "tool-call",
+        },
+        "type": "part",
+      },
+      "id": "11",
+    },
+    {
+      "data": {
+        "part": {
+          "args": {
+            "city": "Oslo",
+          },
+          "thoughtSignature": "signed:sky__weather",
+          "toolCallId": "<id:5>",
+          "toolId": "<id:4>",
+          "toolName": "sky__weather",
+          "type": "tool-call",
+        },
+        "type": "part",
+      },
+      "id": "12",
+    },
+    {
+      "data": {
+        "finishReason": "tool-calls",
+        "type": "finish",
+      },
+      "id": "13",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "14",
+    },
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:6>",
+          "parent": "<id:1>",
+          "parts": [],
+          "role": "tool",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "15",
+    },
+    {
+      "data": {
+        "part": {
+          "result": {
+            "type": "json",
+            "value": {
+              "city": "Rome",
+              "sky": "clear",
+            },
+          },
+          "toolCallId": "<id:3>",
+          "toolName": "sky__weather",
+          "type": "tool-result",
+        },
+        "type": "part",
+      },
+      "id": "16",
+    },
+    {
+      "data": {
+        "part": {
+          "result": {
+            "type": "json",
+            "value": {
+              "city": "Oslo",
+              "sky": "clear",
+            },
+          },
+          "toolCallId": "<id:5>",
+          "toolName": "sky__weather",
+          "type": "tool-result",
+        },
+        "type": "part",
+      },
+      "id": "17",
+    },
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:7>",
+          "parent": "<id:6>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "18",
+    },
+    {
+      "data": {
+        "part": {
+          "reasoning": "",
+          "type": "reasoning",
+        },
+        "type": "part",
+      },
+      "id": "19",
+    },
+    {
+      "data": {
+        "reasoning": "It ",
+        "type": "reasoning",
+      },
+      "id": "20",
+    },
+    {
+      "data": {
+        "reasoning": "is ",
+        "type": "reasoning",
+      },
+      "id": "21",
+    },
+    {
+      "data": {
+        "reasoning": "clear.",
+        "type": "reasoning",
+      },
+      "id": "22",
+    },
+    {
+      "data": {
+        "citations": [
+          {
+            "summary": "",
+            "title": "A page",
+            "url": "https://weather.example.com/rome",
+          },
+        ],
+        "type": "citations",
+      },
+      "id": "23",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "24",
+    },
+    {
+      "data": {
+        "text": "Yes, ",
+        "type": "text",
+      },
+      "id": "25",
+    },
+    {
+      "data": {
+        "text": "it ",
+        "type": "text",
+      },
+      "id": "26",
+    },
+    {
+      "data": {
+        "text": "is ",
+        "type": "text",
+      },
+      "id": "27",
+    },
+    {
+      "data": {
+        "text": "sunny.",
+        "type": "text",
+      },
+      "id": "28",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "29",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "30",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'google' > reasons, calls tools and answers with a source 2`] = `
+[
+  {
+    "body": {
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "Is it sunny in Rome?",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "generationConfig": {
+        "maxOutputTokens": 8000,
+        "thinkingConfig": {
+          "includeThoughts": true,
+          "thinkingBudget": 4096,
+        },
+      },
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+          },
+        ],
+      },
+      "toolConfig": {
+        "functionCallingConfig": {
+          "mode": "AUTO",
+        },
+      },
+      "tools": [
+        {
+          "functionDeclarations": [
+            {
+              "description": "The weather in a city",
+              "name": "sky__weather",
+              "parameters": {
+                "properties": {
+                  "city": {
+                    "type": "string",
+                  },
+                },
+                "required": [
+                  "city",
+                ],
+                "type": "object",
+              },
+            },
+          ],
+        },
+      ],
+    },
+    "headers": {
+      "accept": "*/*",
+      "content-type": "application/json",
+      "x-goog-api-key": "google-key",
+      "x-litellm-customer-id": "<alice>",
+    },
+    "host": "generativelanguage.googleapis.com",
+    "method": "POST",
+    "path": "/v1beta/models/gemini-thinker-upstream:streamGenerateContent?alt=sse",
+  },
+  {
+    "body": {
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "Is it sunny in Rome?",
+            },
+          ],
+          "role": "user",
+        },
+        {
+          "parts": [
+            {
+              "text": "Let me look.",
+            },
+            {
+              "functionCall": {
+                "args": {
+                  "city": "Rome",
+                },
+                "name": "sky__weather",
+              },
+              "thoughtSignature": "signed:sky__weather",
+            },
+            {
+              "functionCall": {
+                "args": {
+                  "city": "Oslo",
+                },
+                "name": "sky__weather",
+              },
+              "thoughtSignature": "signed:sky__weather",
+            },
+          ],
+          "role": "model",
+        },
+        {
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "sky__weather",
+                "response": {
+                  "content": {
+                    "city": "Rome",
+                    "sky": "clear",
+                  },
+                  "name": "sky__weather",
+                },
+              },
+            },
+            {
+              "functionResponse": {
+                "name": "sky__weather",
+                "response": {
+                  "content": {
+                    "city": "Oslo",
+                    "sky": "clear",
+                  },
+                  "name": "sky__weather",
+                },
+              },
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "generationConfig": {
+        "maxOutputTokens": 8000,
+        "thinkingConfig": {
+          "includeThoughts": true,
+          "thinkingBudget": 4096,
+        },
+      },
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+          },
+        ],
+      },
+      "toolConfig": {
+        "functionCallingConfig": {
+          "mode": "AUTO",
+        },
+      },
+      "tools": [
+        {
+          "functionDeclarations": [
+            {
+              "description": "The weather in a city",
+              "name": "sky__weather",
+              "parameters": {
+                "properties": {
+                  "city": {
+                    "type": "string",
+                  },
+                },
+                "required": [
+                  "city",
+                ],
+                "type": "object",
+              },
+            },
+          ],
+        },
+      ],
+    },
+    "headers": {
+      "accept": "*/*",
+      "content-type": "application/json",
+      "x-goog-api-key": "google-key",
+      "x-litellm-customer-id": "<alice>",
+    },
+    "host": "generativelanguage.googleapis.com",
+    "method": "POST",
+    "path": "/v1beta/models/gemini-thinker-upstream:streamGenerateContent?alt=sse",
+  },
+  {
+    "body": {
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "Is it sunny in Rome?",
+            },
+          ],
+          "role": "user",
+        },
+        {
+          "parts": [
+            {
+              "text": "Let me look.",
+            },
+            {
+              "functionCall": {
+                "args": {
+                  "city": "Rome",
+                },
+                "name": "sky__weather",
+              },
+              "thoughtSignature": "signed:sky__weather",
+            },
+            {
+              "functionCall": {
+                "args": {
+                  "city": "Oslo",
+                },
+                "name": "sky__weather",
+              },
+              "thoughtSignature": "signed:sky__weather",
+            },
+          ],
+          "role": "model",
+        },
+        {
+          "parts": [
+            {
+              "functionResponse": {
+                "name": "sky__weather",
+                "response": {
+                  "content": {
+                    "city": "Rome",
+                    "sky": "clear",
+                  },
+                  "name": "sky__weather",
+                },
+              },
+            },
+            {
+              "functionResponse": {
+                "name": "sky__weather",
+                "response": {
+                  "content": {
+                    "city": "Oslo",
+                    "sky": "clear",
+                  },
+                  "name": "sky__weather",
+                },
+              },
+            },
+          ],
+          "role": "user",
+        },
+        {
+          "parts": [
+            {
+              "text": "Yes, it is sunny.",
+            },
+          ],
+          "role": "model",
+        },
+        {
+          "parts": [
+            {
+              "text": "And in Oslo?",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "generationConfig": {
+        "maxOutputTokens": 8000,
+        "thinkingConfig": {
+          "includeThoughts": true,
+          "thinkingBudget": 4096,
+        },
+      },
+      "systemInstruction": {
+        "parts": [
+          {
+            "text": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+          },
+        ],
+      },
+      "toolConfig": {
+        "functionCallingConfig": {
+          "mode": "AUTO",
+        },
+      },
+      "tools": [
+        {
+          "functionDeclarations": [
+            {
+              "description": "The weather in a city",
+              "name": "sky__weather",
+              "parameters": {
+                "properties": {
+                  "city": {
+                    "type": "string",
+                  },
+                },
+                "required": [
+                  "city",
+                ],
+                "type": "object",
+              },
+            },
+          ],
+        },
+      ],
+    },
+    "headers": {
+      "accept": "*/*",
+      "content-type": "application/json",
+      "x-goog-api-key": "google-key",
+      "x-litellm-customer-id": "<alice>",
+    },
+    "host": "generativelanguage.googleapis.com",
+    "method": "POST",
+    "path": "/v1beta/models/gemini-thinker-upstream:streamGenerateContent?alt=sse",
+  },
+]
+`;
+
+exports[`'google' > reports an error after half an answer 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "google-error",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Well, ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "finishReason": "other",
+        "type": "finish",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {},
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "totalTokens": 0,
+        "type": "usage",
+      },
+      "id": "5",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'google' > reports an error after half an answer 2`] = `
+[
+  {
+    "text": "Well, ",
+    "type": "text",
+  },
+]
+`;
+
+exports[`'google' > says nothing at all 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "google-empty",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "3",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'google' > sends something that is not JSON 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "google-broken",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Well, ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "JSON parsing failed: Text: {"broken.
+Error message: Unterminated string in JSON at position 8 (line 1 column 9)",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "4",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'google' > stops early (filter) 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "google-filter",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Once ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "upon ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "a",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "finishReason": "content-filter",
+        "type": "finish",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "7",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'google' > stops early (length) 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "google-length",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Once ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "upon ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "a",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "finishReason": "length",
+        "type": "finish",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "7",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'litellm' > answers a call to a tool that does not exist 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "litellm-unknown-tool",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "args": {},
+          "toolCallId": "gone",
+          "toolName": "teleport",
+          "type": "tool-call",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "finishReason": "tool-calls",
+        "type": "finish",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 4,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:3>",
+          "parent": "<id:1>",
+          "parts": [],
+          "role": "tool",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "part": {
+          "result": {
+            "type": "error-text",
+            "value": "No such function: teleport. Available functions: sky__weather",
+          },
+          "toolCallId": "gone",
+          "toolName": "teleport",
+          "type": "tool-result",
+        },
+        "type": "part",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:4>",
+          "parent": "<id:3>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "7",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "8",
+    },
+    {
+      "data": {
+        "text": "Sorry.",
+        "type": "text",
+      },
+      "id": "9",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "10",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 4,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "11",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'litellm' > calls a tool with broken arguments 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "litellm-broken-arguments",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "finishReason": "tool-calls",
+        "type": "finish",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 4,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "3",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'litellm' > drops the connection 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "litellm-dropped",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Well, ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "Internal error",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "4",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'litellm' > reasons, calls tools and answers with a source 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "litellm-tools",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "reasoning": "",
+          "type": "reasoning",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "reasoning": "I ",
+        "type": "reasoning",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "reasoning": "need ",
+        "type": "reasoning",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "reasoning": "the ",
+        "type": "reasoning",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "reasoning": "weather.",
+        "type": "reasoning",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "7",
+    },
+    {
+      "data": {
+        "text": "Let ",
+        "type": "text",
+      },
+      "id": "8",
+    },
+    {
+      "data": {
+        "text": "me ",
+        "type": "text",
+      },
+      "id": "9",
+    },
+    {
+      "data": {
+        "text": "look.",
+        "type": "text",
+      },
+      "id": "10",
+    },
+    {
+      "data": {
+        "part": {
+          "args": {
+            "city": "Rome",
+          },
+          "toolCallId": "rome",
+          "toolId": "<id:3>",
+          "toolName": "sky__weather",
+          "type": "tool-call",
+        },
+        "type": "part",
+      },
+      "id": "11",
+    },
+    {
+      "data": {
+        "part": {
+          "args": {
+            "city": "Oslo",
+          },
+          "toolCallId": "oslo",
+          "toolId": "<id:3>",
+          "toolName": "sky__weather",
+          "type": "tool-call",
+        },
+        "type": "part",
+      },
+      "id": "12",
+    },
+    {
+      "data": {
+        "finishReason": "tool-calls",
+        "type": "finish",
+      },
+      "id": "13",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 4,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "14",
+    },
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:4>",
+          "parent": "<id:1>",
+          "parts": [],
+          "role": "tool",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "15",
+    },
+    {
+      "data": {
+        "part": {
+          "result": {
+            "type": "json",
+            "value": {
+              "city": "Rome",
+              "sky": "clear",
+            },
+          },
+          "toolCallId": "rome",
+          "toolName": "sky__weather",
+          "type": "tool-result",
+        },
+        "type": "part",
+      },
+      "id": "16",
+    },
+    {
+      "data": {
+        "part": {
+          "result": {
+            "type": "json",
+            "value": {
+              "city": "Oslo",
+              "sky": "clear",
+            },
+          },
+          "toolCallId": "oslo",
+          "toolName": "sky__weather",
+          "type": "tool-result",
+        },
+        "type": "part",
+      },
+      "id": "17",
+    },
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:5>",
+          "parent": "<id:4>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "18",
+    },
+    {
+      "data": {
+        "part": {
+          "reasoning": "",
+          "type": "reasoning",
+        },
+        "type": "part",
+      },
+      "id": "19",
+    },
+    {
+      "data": {
+        "reasoning": "It ",
+        "type": "reasoning",
+      },
+      "id": "20",
+    },
+    {
+      "data": {
+        "reasoning": "is ",
+        "type": "reasoning",
+      },
+      "id": "21",
+    },
+    {
+      "data": {
+        "reasoning": "clear.",
+        "type": "reasoning",
+      },
+      "id": "22",
+    },
+    {
+      "data": {
+        "citations": [
+          {
+            "summary": "",
+            "title": "",
+            "url": "https://weather.example.com/rome",
+          },
+        ],
+        "type": "citations",
+      },
+      "id": "23",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "24",
+    },
+    {
+      "data": {
+        "text": "Yes, ",
+        "type": "text",
+      },
+      "id": "25",
+    },
+    {
+      "data": {
+        "text": "it ",
+        "type": "text",
+      },
+      "id": "26",
+    },
+    {
+      "data": {
+        "text": "is ",
+        "type": "text",
+      },
+      "id": "27",
+    },
+    {
+      "data": {
+        "text": "sunny.",
+        "type": "text",
+      },
+      "id": "28",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "29",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 4,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "30",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'litellm' > reasons, calls tools and answers with a source 2`] = `
+[
+  {
+    "body": {
+      "max_tokens": 8000,
+      "messages": [
+        {
+          "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+          "role": "system",
+        },
+        {
+          "content": "Is it sunny in Rome?",
+          "role": "user",
+        },
+      ],
+      "model": "open-thinker-upstream",
+      "reasoningEffort": "medium",
+      "reasoning_effort": "medium",
+      "stream": true,
+      "stream_options": {
+        "include_usage": true,
+      },
+      "tool_choice": "auto",
+      "tools": [
+        {
+          "function": {
+            "description": "The weather in a city",
+            "name": "sky__weather",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "city": {
+                  "type": "string",
+                },
+              },
+              "required": [
+                "city",
+              ],
+              "type": "object",
+            },
+          },
+          "type": "function",
+        },
+      ],
+      "user": "<alice>",
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer litellm-key",
+      "content-type": "application/json",
+      "x-litellm-customer-id": "<alice>",
+    },
+    "method": "POST",
+    "path": "/cloud/chat/completions",
+  },
+  {
+    "body": {
+      "max_tokens": 8000,
+      "messages": [
+        {
+          "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+          "role": "system",
+        },
+        {
+          "content": "Is it sunny in Rome?",
+          "role": "user",
+        },
+        {
+          "content": "Let me look.",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{"city":"Rome"}",
+                "name": "sky__weather",
+              },
+              "id": "rome",
+              "type": "function",
+            },
+            {
+              "function": {
+                "arguments": "{"city":"Oslo"}",
+                "name": "sky__weather",
+              },
+              "id": "oslo",
+              "type": "function",
+            },
+          ],
+        },
+        {
+          "content": "{"type":"json","value":{"city":"Rome","sky":"clear"}}",
+          "role": "tool",
+          "tool_call_id": "rome",
+        },
+        {
+          "content": "{"type":"json","value":{"city":"Oslo","sky":"clear"}}",
+          "role": "tool",
+          "tool_call_id": "oslo",
+        },
+      ],
+      "model": "open-thinker-upstream",
+      "reasoningEffort": "medium",
+      "reasoning_effort": "medium",
+      "stream": true,
+      "stream_options": {
+        "include_usage": true,
+      },
+      "tool_choice": "auto",
+      "tools": [
+        {
+          "function": {
+            "description": "The weather in a city",
+            "name": "sky__weather",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "city": {
+                  "type": "string",
+                },
+              },
+              "required": [
+                "city",
+              ],
+              "type": "object",
+            },
+          },
+          "type": "function",
+        },
+      ],
+      "user": "<alice>",
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer litellm-key",
+      "content-type": "application/json",
+      "x-litellm-customer-id": "<alice>",
+    },
+    "method": "POST",
+    "path": "/cloud/chat/completions",
+  },
+  {
+    "body": {
+      "max_tokens": 8000,
+      "messages": [
+        {
+          "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+          "role": "system",
+        },
+        {
+          "content": "Is it sunny in Rome?",
+          "role": "user",
+        },
+        {
+          "content": "Let me look.",
+          "role": "assistant",
+          "tool_calls": [
+            {
+              "function": {
+                "arguments": "{"city":"Rome"}",
+                "name": "sky__weather",
+              },
+              "id": "rome",
+              "type": "function",
+            },
+            {
+              "function": {
+                "arguments": "{"city":"Oslo"}",
+                "name": "sky__weather",
+              },
+              "id": "oslo",
+              "type": "function",
+            },
+          ],
+        },
+        {
+          "content": "{"type":"json","value":{"city":"Rome","sky":"clear"}}",
+          "role": "tool",
+          "tool_call_id": "rome",
+        },
+        {
+          "content": "{"type":"json","value":{"city":"Oslo","sky":"clear"}}",
+          "role": "tool",
+          "tool_call_id": "oslo",
+        },
+        {
+          "content": "Yes, it is sunny.",
+          "role": "assistant",
+        },
+        {
+          "content": "And in Oslo?",
+          "role": "user",
+        },
+      ],
+      "model": "open-thinker-upstream",
+      "reasoningEffort": "medium",
+      "reasoning_effort": "medium",
+      "stream": true,
+      "stream_options": {
+        "include_usage": true,
+      },
+      "tool_choice": "auto",
+      "tools": [
+        {
+          "function": {
+            "description": "The weather in a city",
+            "name": "sky__weather",
+            "parameters": {
+              "additionalProperties": false,
+              "properties": {
+                "city": {
+                  "type": "string",
+                },
+              },
+              "required": [
+                "city",
+              ],
+              "type": "object",
+            },
+          },
+          "type": "function",
+        },
+      ],
+      "user": "<alice>",
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer litellm-key",
+      "content-type": "application/json",
+      "x-litellm-customer-id": "<alice>",
+    },
+    "method": "POST",
+    "path": "/cloud/chat/completions",
+  },
+]
+`;
+
+exports[`'litellm' > reports an error after half an answer 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "litellm-error",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Well, ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "Overloaded",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "4",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'litellm' > reports an error after half an answer 2`] = `
+[
+  {
+    "text": "Well, ",
+    "type": "text",
+  },
+  {
+    "error": "Overloaded",
+    "type": "error",
+  },
+]
+`;
+
+exports[`'litellm' > says nothing at all 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "litellm-empty",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 4,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "3",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'litellm' > sends something that is not JSON 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "litellm-broken",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Well, ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "JSON parsing failed: Text: {"broken.
+Error message: Unterminated string in JSON at position 8 (line 1 column 9)",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "4",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'litellm' > stops early (filter) 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "litellm-filter",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Once ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "upon ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "a",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "finishReason": "content-filter",
+        "type": "finish",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 4,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "7",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'litellm' > stops early (length) 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "litellm-length",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Once ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "upon ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "a",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "finishReason": "length",
+        "type": "finish",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 4,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "7",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'openai' > answers a call to a tool that does not exist 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "openai-unknown-tool",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "args": {},
+          "toolCallId": "gone",
+          "toolName": "teleport",
+          "type": "tool-call",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "finishReason": "tool-calls",
+        "type": "finish",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 4,
+          "noCacheTokens": 7,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:3>",
+          "parent": "<id:1>",
+          "parts": [],
+          "role": "tool",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "part": {
+          "result": {
+            "type": "error-text",
+            "value": "No such function: teleport. Available functions: sky__weather",
+          },
+          "toolCallId": "gone",
+          "toolName": "teleport",
+          "type": "tool-result",
+        },
+        "type": "part",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:4>",
+          "parent": "<id:3>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "7",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "8",
+    },
+    {
+      "data": {
+        "text": "Sorry.",
+        "type": "text",
+      },
+      "id": "9",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "10",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 4,
+          "noCacheTokens": 7,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "11",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'openai' > calls a tool with broken arguments 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "openai-broken-arguments",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "args": "{"city":",
+          "toolCallId": "broken",
+          "toolId": "<id:3>",
+          "toolName": "sky__weather",
+          "type": "tool-call",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "finishReason": "tool-calls",
+        "type": "finish",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 4,
+          "noCacheTokens": 7,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:4>",
+          "parent": "<id:1>",
+          "parts": [],
+          "role": "tool",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "part": {
+          "result": {
+            "type": "error-text",
+            "value": "Cannot use 'in' operator to search for 'city' in {"city":",
+          },
+          "toolCallId": "broken",
+          "toolName": "sky__weather",
+          "type": "tool-result",
+        },
+        "type": "part",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:5>",
+          "parent": "<id:4>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "7",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "8",
+    },
+    {
+      "data": {
+        "text": "Sorry.",
+        "type": "text",
+      },
+      "id": "9",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "10",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 4,
+          "noCacheTokens": 7,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "11",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'openai' > drops the connection 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "openai-dropped",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Well, ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "Failed to process successful response",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "4",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'openai' > reasons, calls tools and answers with a source 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "openai-tools",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "reasoning": "",
+          "type": "reasoning",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "reasoning": "I ",
+        "type": "reasoning",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "reasoning": "need ",
+        "type": "reasoning",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "reasoning": "the ",
+        "type": "reasoning",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "reasoning": "weather.",
+        "type": "reasoning",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "7",
+    },
+    {
+      "data": {
+        "text": "Let ",
+        "type": "text",
+      },
+      "id": "8",
+    },
+    {
+      "data": {
+        "text": "me ",
+        "type": "text",
+      },
+      "id": "9",
+    },
+    {
+      "data": {
+        "text": "look.",
+        "type": "text",
+      },
+      "id": "10",
+    },
+    {
+      "data": {
+        "part": {
+          "args": {
+            "city": "Rome",
+          },
+          "toolCallId": "rome",
+          "toolId": "<id:3>",
+          "toolName": "sky__weather",
+          "type": "tool-call",
+        },
+        "type": "part",
+      },
+      "id": "11",
+    },
+    {
+      "data": {
+        "part": {
+          "args": {
+            "city": "Oslo",
+          },
+          "toolCallId": "oslo",
+          "toolId": "<id:3>",
+          "toolName": "sky__weather",
+          "type": "tool-call",
+        },
+        "type": "part",
+      },
+      "id": "12",
+    },
+    {
+      "data": {
+        "finishReason": "tool-calls",
+        "type": "finish",
+      },
+      "id": "13",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 4,
+          "noCacheTokens": 7,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "14",
+    },
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:4>",
+          "parent": "<id:1>",
+          "parts": [],
+          "role": "tool",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "15",
+    },
+    {
+      "data": {
+        "part": {
+          "result": {
+            "type": "json",
+            "value": {
+              "city": "Rome",
+              "sky": "clear",
+            },
+          },
+          "toolCallId": "rome",
+          "toolName": "sky__weather",
+          "type": "tool-result",
+        },
+        "type": "part",
+      },
+      "id": "16",
+    },
+    {
+      "data": {
+        "part": {
+          "result": {
+            "type": "json",
+            "value": {
+              "city": "Oslo",
+              "sky": "clear",
+            },
+          },
+          "toolCallId": "oslo",
+          "toolName": "sky__weather",
+          "type": "tool-result",
+        },
+        "type": "part",
+      },
+      "id": "17",
+    },
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:5>",
+          "parent": "<id:4>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "18",
+    },
+    {
+      "data": {
+        "part": {
+          "reasoning": "",
+          "type": "reasoning",
+        },
+        "type": "part",
+      },
+      "id": "19",
+    },
+    {
+      "data": {
+        "reasoning": "It ",
+        "type": "reasoning",
+      },
+      "id": "20",
+    },
+    {
+      "data": {
+        "reasoning": "is ",
+        "type": "reasoning",
+      },
+      "id": "21",
+    },
+    {
+      "data": {
+        "reasoning": "clear.",
+        "type": "reasoning",
+      },
+      "id": "22",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "23",
+    },
+    {
+      "data": {
+        "citations": [
+          {
+            "summary": "",
+            "title": "A page",
+            "url": "https://weather.example.com/rome",
+          },
+        ],
+        "type": "citations",
+      },
+      "id": "24",
+    },
+    {
+      "data": {
+        "text": "Yes, ",
+        "type": "text",
+      },
+      "id": "25",
+    },
+    {
+      "data": {
+        "text": "it ",
+        "type": "text",
+      },
+      "id": "26",
+    },
+    {
+      "data": {
+        "text": "is ",
+        "type": "text",
+      },
+      "id": "27",
+    },
+    {
+      "data": {
+        "text": "sunny.",
+        "type": "text",
+      },
+      "id": "28",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "29",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 4,
+          "noCacheTokens": 7,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "30",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'openai' > reasons, calls tools and answers with a source 2`] = `
+[
+  {
+    "body": {
+      "input": [
+        {
+          "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+          "role": "system",
+        },
+        {
+          "content": [
+            {
+              "text": "Is it sunny in Rome?",
+              "type": "input_text",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "max_output_tokens": 8000,
+      "model": "o-thinker-upstream",
+      "store": false,
+      "stream": true,
+      "tool_choice": "auto",
+      "tools": [
+        {
+          "description": "The weather in a city",
+          "name": "sky__weather",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "city": {
+                "type": "string",
+              },
+            },
+            "required": [
+              "city",
+            ],
+            "type": "object",
+          },
+          "type": "function",
+        },
+      ],
+      "user": "<alice>",
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer openai-key",
+      "content-type": "application/json",
+    },
+    "method": "POST",
+    "path": "/openai/v1/responses",
+  },
+  {
+    "body": {
+      "input": [
+        {
+          "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+          "role": "system",
+        },
+        {
+          "content": [
+            {
+              "text": "Is it sunny in Rome?",
+              "type": "input_text",
+            },
+          ],
+          "role": "user",
+        },
+        {
+          "content": [
+            {
+              "text": "Let me look.",
+              "type": "output_text",
+            },
+          ],
+          "role": "assistant",
+        },
+        {
+          "arguments": "{"city":"Rome"}",
+          "call_id": "rome",
+          "name": "sky__weather",
+          "type": "function_call",
+        },
+        {
+          "arguments": "{"city":"Oslo"}",
+          "call_id": "oslo",
+          "name": "sky__weather",
+          "type": "function_call",
+        },
+        {
+          "call_id": "rome",
+          "output": "{"city":"Rome","sky":"clear"}",
+          "type": "function_call_output",
+        },
+        {
+          "call_id": "oslo",
+          "output": "{"city":"Oslo","sky":"clear"}",
+          "type": "function_call_output",
+        },
+      ],
+      "max_output_tokens": 8000,
+      "model": "o-thinker-upstream",
+      "store": false,
+      "stream": true,
+      "tool_choice": "auto",
+      "tools": [
+        {
+          "description": "The weather in a city",
+          "name": "sky__weather",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "city": {
+                "type": "string",
+              },
+            },
+            "required": [
+              "city",
+            ],
+            "type": "object",
+          },
+          "type": "function",
+        },
+      ],
+      "user": "<alice>",
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer openai-key",
+      "content-type": "application/json",
+    },
+    "method": "POST",
+    "path": "/openai/v1/responses",
+  },
+  {
+    "body": {
+      "input": [
+        {
+          "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+          "role": "system",
+        },
+        {
+          "content": [
+            {
+              "text": "Is it sunny in Rome?",
+              "type": "input_text",
+            },
+          ],
+          "role": "user",
+        },
+        {
+          "content": [
+            {
+              "text": "Let me look.",
+              "type": "output_text",
+            },
+          ],
+          "role": "assistant",
+        },
+        {
+          "arguments": "{"city":"Rome"}",
+          "call_id": "rome",
+          "name": "sky__weather",
+          "type": "function_call",
+        },
+        {
+          "arguments": "{"city":"Oslo"}",
+          "call_id": "oslo",
+          "name": "sky__weather",
+          "type": "function_call",
+        },
+        {
+          "call_id": "rome",
+          "output": "{"city":"Rome","sky":"clear"}",
+          "type": "function_call_output",
+        },
+        {
+          "call_id": "oslo",
+          "output": "{"city":"Oslo","sky":"clear"}",
+          "type": "function_call_output",
+        },
+        {
+          "content": [
+            {
+              "text": "Yes, it is sunny.",
+              "type": "output_text",
+            },
+          ],
+          "role": "assistant",
+        },
+        {
+          "content": [
+            {
+              "text": "And in Oslo?",
+              "type": "input_text",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "max_output_tokens": 8000,
+      "model": "o-thinker-upstream",
+      "store": false,
+      "stream": true,
+      "tool_choice": "auto",
+      "tools": [
+        {
+          "description": "The weather in a city",
+          "name": "sky__weather",
+          "parameters": {
+            "additionalProperties": false,
+            "properties": {
+              "city": {
+                "type": "string",
+              },
+            },
+            "required": [
+              "city",
+            ],
+            "type": "object",
+          },
+          "type": "function",
+        },
+      ],
+      "user": "<alice>",
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer openai-key",
+      "content-type": "application/json",
+    },
+    "method": "POST",
+    "path": "/openai/v1/responses",
+  },
+]
+`;
+
+exports[`'openai' > reports an error after half an answer 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "openai-error",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Well, ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "Overloaded",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "4",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'openai' > reports an error after half an answer 2`] = `
+[
+  {
+    "text": "Well, ",
+    "type": "text",
+  },
+  {
+    "error": "Overloaded",
+    "type": "error",
+  },
+]
+`;
+
+exports[`'openai' > says nothing at all 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "openai-empty",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 4,
+          "noCacheTokens": 7,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "3",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'openai' > sends something that is not JSON 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "openai-broken",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Well, ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "JSON parsing failed: Text: {"broken.
+Error message: Unterminated string in JSON at position 8 (line 1 column 9)",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "4",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'openai' > stops early (filter) 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "openai-filter",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Once ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "upon ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "a",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "finishReason": "content-filter",
+        "type": "finish",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "7",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'openai' > stops early (length) 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "openai-length",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Once ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "upon ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "a",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "finishReason": "length",
+        "type": "finish",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 0,
+          "noCacheTokens": 11,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "7",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`a LiteLLM stream > may repeat its reasoning after the answer 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "litellm-only-late-reasoning",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Hello",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "finishReason": "other",
+        "type": "finish",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {},
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "totalTokens": 0,
+        "type": "usage",
+      },
+      "id": "5",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`a LiteLLM stream > may send a call without a name 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "litellm-only-without-name",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "Expected 'function.name' to be a string.",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`a LiteLLM stream > may send a call without a type 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "litellm-only-without-type",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "Expected 'function' type.",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`a LiteLLM stream > may send a call without an id 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "litellm-only-without-id",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "Expected 'id' to be a string.",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`a LiteLLM stream > may send a whole call at once 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "litellm-only-whole-call",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "args": {
+            "city": "Rome",
+          },
+          "toolCallId": "whole",
+          "toolId": "<id:3>",
+          "toolName": "sky__weather",
+          "type": "tool-call",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "finishReason": "other",
+        "type": "finish",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {},
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "totalTokens": 0,
+        "type": "usage",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:4>",
+          "parent": "<id:1>",
+          "parts": [],
+          "role": "tool",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "part": {
+          "result": {
+            "type": "json",
+            "value": {
+              "city": "Rome",
+              "sky": "clear",
+            },
+          },
+          "toolCallId": "whole",
+          "toolName": "sky__weather",
+          "type": "tool-result",
+        },
+        "type": "part",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:5>",
+          "parent": "<id:4>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "7",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "8",
+    },
+    {
+      "data": {
+        "text": "Clear.",
+        "type": "text",
+      },
+      "id": "9",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "10",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "cacheReadTokens": 4,
+        },
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
+        "type": "usage",
+      },
+      "id": "11",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`a catalogue of models replaces the built-in one 1`] = `
+[
+  {
+    "capabilities": {
+      "function_calling": true,
+      "vision": true,
+    },
+    "context_length": 100000,
+    "defaultReasoning": "low",
+    "description": "Thinks aloud",
+    "id": "o-thinker",
+    "maxOutputTokens": 8000,
+    "model": "o-thinker-upstream",
+    "name": "o-thinker",
+    "owned_by": "openai",
+    "provider": "openai",
+    "supportedReasoningEfforts": [
+      "low",
+      "medium",
+      "high",
+    ],
+    "tokenizer": "cl100k_base",
+  },
+  {
+    "capabilities": {
+      "function_calling": true,
+      "vision": true,
+    },
+    "context_length": 100000,
+    "defaultReasoning": "low",
+    "description": "Thinks aloud",
+    "id": "claude-thinker",
+    "maxOutputTokens": 8000,
+    "model": "claude-thinker-upstream",
+    "name": "claude-thinker",
+    "owned_by": "anthropic",
+    "provider": "anthropic",
+    "supportedReasoningEfforts": [
+      "low",
+      "medium",
+      "high",
+    ],
+    "tokenizer": "anthropic_heuristic",
+  },
+  {
+    "capabilities": {
+      "function_calling": true,
+      "vision": true,
+    },
+    "context_length": 100000,
+    "defaultReasoning": "low",
+    "description": "Thinks aloud",
+    "id": "gemini-thinker",
+    "maxOutputTokens": 8000,
+    "model": "gemini-thinker-upstream",
+    "name": "gemini-thinker",
+    "owned_by": "google",
+    "provider": "google-ai-studio",
+    "supportedReasoningEfforts": [
+      "low",
+      "medium",
+      "high",
+    ],
+    "tokenizer": "approx_4chars",
+  },
+  {
+    "capabilities": {
+      "function_calling": true,
+      "vision": true,
+    },
+    "context_length": 100000,
+    "defaultReasoning": "low",
+    "description": "Thinks aloud",
+    "id": "open-thinker",
+    "maxOutputTokens": 8000,
+    "model": "open-thinker-upstream",
+    "name": "open-thinker",
+    "owned_by": "meta",
+    "provider": "logiclecloud",
+    "supportedReasoningEfforts": [
+      "low",
+      "medium",
+      "high",
+    ],
+    "tokenizer": "approx_4chars",
+  },
+]
+`;

@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { PNG_DATA_URI, publishAssistant, uploadFile } from './harness/fixtures'
+import { answerMcp } from './harness/mcp'
 import { callTool, isModelRequest, obedientModel } from './harness/model'
+import { assistantWithTools } from './harness/tools'
 import {
   describeUpstream,
   json,
@@ -296,30 +298,74 @@ describe('OpenAPI', () => {
   })
 })
 
+describe('answers of an OpenAPI service', () => {
+  const spec = JSON.stringify({
+    openapi: '3.0.0',
+    info: { title: 'Answers', version: '1' },
+    servers: [{ url: `${upstream.origin}/answers` }],
+    paths: { '/': { get: { operationId: 'ask', responses: { 200: { description: 'ok' } } } } },
+  })
+  const multipart = [
+    '--cut',
+    'content-type: text/plain',
+    'content-disposition: form-data; name="summary"',
+    '',
+    'Two parts',
+    '--cut',
+    'content-type: application/pdf',
+    'content-disposition: attachment; filename="report.pdf"',
+    '',
+    '%PDF-1.4',
+    '--cut--',
+    '',
+  ].join('\r\n')
+
+  it.each([
+    ['plain text', { 'content-type': 'text/plain' }, 'just text'],
+    ['nothing', {}, ''],
+    ['a file without a name', { 'content-type': 'application/pdf' }, '%PDF-1.4'],
+    ['several parts', { 'content-type': 'multipart/mixed; boundary=cut' }, multipart],
+    ['parts without a boundary', { 'content-type': 'multipart/mixed' }, multipart],
+    [
+      'an attachment with an accented name',
+      {
+        'content-type': 'text/csv',
+        'content-disposition': "attachment; filename*=UTF-8''citt%C3%A0.csv",
+      },
+      'a,b',
+    ],
+  ])('may be %s', async (_name, headers, body) => {
+    respond = () => ({ headers: headers as unknown as Record<string, string>, body })
+    await expectCall(await assistantWith('openapi', { spec }), 'ask', {})
+  })
+
+  it.each([
+    ['is not a document', 'not a specification'],
+    ['lacks a secret', JSON.stringify({ ...JSON.parse(spec), components: { securitySchemes: { key: { type: 'apiKey', in: 'header', name: 'x-key' } } } })],
+  ])('are not asked for when the specification %s', async (_name, broken) => {
+    const tool = await world.admin.post('/api/tools', {
+      type: 'openapi',
+      name: 'broken',
+      description: '',
+      configuration: { spec: broken },
+      tags: [],
+      icon: null,
+      sharing: { type: 'public' },
+      promptFragment: '',
+    })
+    expect(tool.status, tool.text).toBe(201)
+    const assistantId = await assistantWithTools(world, backendId, [tool.json().id])
+    const run = await callTool(world.alice, upstream.requests, assistantId, 'ask', {})
+    expect(world.normalizer.value({ events: run.events, output: run.output ?? null })).toMatchSnapshot()
+    expect(run.serviceRequests).toEqual([])
+  })
+})
+
 describe('MCP over HTTP', () => {
   const serve = (callResult: (args: any) => unknown) => (request: UpstreamRequest) => {
     if (request.method !== 'POST') return { status: 405 }
-    const { id, method, params } = request.body
-    if (id === undefined) return { status: 202 }
-    const results: Record<string, () => unknown> = {
-      initialize: () => ({
-        protocolVersion: params.protocolVersion,
-        capabilities: { tools: {} },
-        serverInfo: { name: 'fake', version: '1' },
-      }),
-      'tools/list': () => ({
-        tools: [
-          {
-            name: 'lookup',
-            description: 'Looks something up',
-            inputSchema: { type: 'object', properties: { key: { type: 'string' } } },
-          },
-        ],
-      }),
-      'tools/call': () => callResult(params.arguments),
-      ping: () => ({}),
-    }
-    return json({ jsonrpc: '2.0', id, result: results[method]() })
+    const answer = answerMcp(request.body, callResult)
+    return answer ? json(answer) : { status: 202 }
   }
   const configuration = (path: string) => ({
     url: `${upstream.origin}/${path}`,
@@ -358,6 +404,35 @@ describe('MCP over HTTP', () => {
     const run = await expectCall(assistantId, 'lookup', { key: 'k' })
     const file = await contentOfOutputFile(run.conversationId)
     expect(Buffer.from(file.bytes).equals(PNG)).toBe(true)
+  })
+
+  it('understands every kind of content', async () => {
+    const blob = Buffer.from('%PDF-1.4').toString('base64')
+    const content = [
+      { type: 'resource', resource: { uri: 'doc://a', mimeType: 'text/plain', text: 'inline text' } },
+      { type: 'resource', resource: { uri: 'a.pdf', mimeType: 'application/pdf', blob } },
+      { type: 'resource_link', uri: 'link://text', name: 'text' },
+      { type: 'resource_link', uri: 'link://file', name: 'linked.pdf', mimeType: 'application/pdf' },
+      { type: 'resource_link', uri: 'link://broken', name: 'broken' },
+      { type: 'audio', mimeType: 'audio/wav', data: 'UklGRg==' },
+    ]
+    const read = (uri: string) => {
+      if (uri === 'link://text') return { contents: [{ uri, text: 'linked text' }] }
+      if (uri === 'link://file') return { contents: [{ uri, blob }] }
+      throw new Error('gone')
+    }
+    respond = (request) => {
+      if (request.method !== 'POST') return { status: 405 }
+      const structuredContent = { total: 6 }
+      const answer = answerMcp(request.body, () => ({ content, structuredContent }), read)
+      return answer ? json(answer) : { status: 202 }
+    }
+    await expectCall(await assistantWith('mcp', configuration('mcp-contents')), 'lookup', {})
+  })
+
+  it('returns an answer without content as it is', async () => {
+    respond = serve(() => ({ content: [], isError: false }))
+    await expectCall(await assistantWith('mcp', configuration('mcp-empty')), 'lookup', {})
   })
 
   it('reports a failed call', async () => {

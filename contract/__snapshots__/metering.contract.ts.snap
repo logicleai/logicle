@@ -1,0 +1,315 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`images made by Google > Gemini creates and edits 1`] = `
+[
+  {
+    "body": {
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "a dot",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "generationConfig": {
+        "imageConfig": {
+          "aspectRatio": "3:4",
+        },
+        "responseModalities": [
+          "IMAGE",
+          "TEXT",
+        ],
+      },
+      "safetySettings": [],
+    },
+    "headers": {
+      "accept": "*/*",
+      "content-type": "application/json",
+      "x-goog-api-key": "google-key",
+    },
+    "host": "generativelanguage.googleapis.com",
+    "method": "POST",
+    "path": "/v1beta/models/gemini-2.5-flash-image:streamGenerateContent?alt=sse",
+  },
+]
+`;
+
+exports[`images made by Google > Gemini creates and edits 2`] = `
+[
+  {
+    "authorization": "Bearer meter-key",
+    "body": [
+      {
+        "data": {
+          "model": "gemini-2.5-flash-image",
+          "operation": "generate",
+          "provider": "gemini",
+          "toolId": "<id:2>",
+          "toolName": "imagegen.google",
+          "userId": "<alice>",
+        },
+        "id": "<id:1>",
+        "source": "logicle-backend",
+        "specversion": "1.0",
+        "subject": "customer-1",
+        "time": "<date>",
+        "type": "image_generation",
+      },
+    ],
+    "method": "POST",
+    "path": "/meter/api/v1/events",
+    "type": "application/cloudevents-batch+json",
+  },
+]
+`;
+
+exports[`images made by Google > Gemini creates and edits 3`] = `
+[
+  {
+    "body": {
+      "contents": [
+        {
+          "parts": [
+            {
+              "text": "bigger",
+            },
+            {
+              "inlineData": {
+                "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=",
+                "mimeType": "image/png",
+              },
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "generationConfig": {
+        "responseModalities": [
+          "IMAGE",
+          "TEXT",
+        ],
+      },
+      "safetySettings": [],
+    },
+    "headers": {
+      "accept": "*/*",
+      "content-type": "application/json",
+      "x-goog-api-key": "google-key",
+    },
+    "host": "generativelanguage.googleapis.com",
+    "method": "POST",
+    "path": "/v1beta/models/gemini-2.5-flash-image:generateContent",
+  },
+]
+`;
+
+exports[`images made by Google > Gemini creates and edits 4`] = `
+[
+  {
+    "authorization": "Bearer meter-key",
+    "body": [
+      {
+        "data": {
+          "model": "gemini-2.5-flash-image",
+          "operation": "edit",
+          "provider": "gemini",
+          "toolId": "<id:2>",
+          "toolName": "imagegen.google",
+          "userId": "<alice>",
+        },
+        "id": "<id:3>",
+        "source": "logicle-backend",
+        "specversion": "1.0",
+        "subject": "customer-1",
+        "time": "<date>",
+        "type": "image_generation",
+      },
+    ],
+    "method": "POST",
+    "path": "/meter/api/v1/events",
+    "type": "application/cloudevents-batch+json",
+  },
+]
+`;
+
+exports[`images made by Google > Imagen creates 1`] = `
+[
+  {
+    "body": {
+      "instances": [
+        {
+          "prompt": "a dot",
+        },
+      ],
+      "parameters": {
+        "sampleCount": 1,
+      },
+    },
+    "headers": {
+      "accept": "*/*",
+      "content-type": "application/json",
+      "x-goog-api-key": "google-key",
+    },
+    "host": "generativelanguage.googleapis.com",
+    "method": "POST",
+    "path": "/v1beta/models/imagen-4.0-generate-001:predict",
+  },
+]
+`;
+
+exports[`images made by Google > Imagen creates 2`] = `
+[
+  {
+    "authorization": "Bearer meter-key",
+    "body": [
+      {
+        "data": {
+          "model": "imagen-4.0-generate-001",
+          "operation": "generate",
+          "provider": "imagen",
+          "toolId": "<id:2>",
+          "toolName": "imagegen.google",
+          "userId": "<alice>",
+        },
+        "id": "<id:1>",
+        "source": "logicle-backend",
+        "specversion": "1.0",
+        "subject": "customer-1",
+        "time": "<date>",
+        "type": "image_generation",
+      },
+    ],
+    "method": "POST",
+    "path": "/meter/api/v1/events",
+    "type": "application/cloudevents-batch+json",
+  },
+]
+`;
+
+exports[`images made by Google > a refusal is reported and not metered 1`] = `"[GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:streamGenerateContent?alt=sse: [400 Bad Request] policy"`;
+
+exports[`images made by Replicate > are awaited and downloaded 1`] = `
+[
+  {
+    "body": {
+      "input": {
+        "prompt": "a dot",
+        "steps": 4,
+      },
+      "version": "version-1",
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer replicate-key",
+      "content-type": "application/json",
+    },
+    "host": "api.replicate.com",
+    "method": "POST",
+    "path": "/v1/predictions",
+  },
+  {
+    "body": "",
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer replicate-key",
+      "content-type": "application/json",
+    },
+    "host": "api.replicate.com",
+    "method": "GET",
+    "path": "/v1/predictions/p1",
+  },
+  {
+    "body": "",
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer replicate-key",
+      "content-type": "application/json",
+    },
+    "host": "api.replicate.com",
+    "method": "GET",
+    "path": "/v1/predictions/p1",
+  },
+  {
+    "body": "",
+    "headers": {
+      "accept": "*/*",
+    },
+    "host": "replicate.delivery",
+    "method": "GET",
+    "path": "/out.png",
+  },
+]
+`;
+
+exports[`images made by Replicate > are awaited and downloaded 2`] = `
+[
+  {
+    "authorization": "Bearer meter-key",
+    "body": [
+      {
+        "data": {
+          "model": "version-1",
+          "operation": "generate",
+          "provider": "replicate",
+          "toolId": "<id:2>",
+          "toolName": "imagegen.replicate",
+          "userId": "<alice>",
+        },
+        "id": "<id:1>",
+        "source": "logicle-backend",
+        "specversion": "1.0",
+        "subject": "customer-1",
+        "time": "<date>",
+        "type": "image_generation",
+      },
+    ],
+    "method": "POST",
+    "path": "/meter/api/v1/events",
+    "type": "application/cloudevents-batch+json",
+  },
+]
+`;
+
+exports[`images made by Replicate > may fail 1`] = `"Replicate did not return an image URL"`;
+
+exports[`telemetry > has the requests to other services and the log 1`] = `
+{
+  "body": {
+    "stringValue": "Invoked tool 'websearch__WebSearch'",
+  },
+  "severityNumber": 9,
+  "severityText": "info",
+}
+`;
+
+exports[`transcriptions are metered by duration 1`] = `
+[
+  {
+    "authorization": "Bearer meter-key",
+    "body": [
+      {
+        "data": {
+          "model": "assemblyai-speech-to-text",
+          "provider": "assemblyai",
+          "toolId": "<id:2>",
+          "toolName": "audiotranscribe.assemblyai",
+          "transcription_duration": 75,
+          "userId": "<alice>",
+        },
+        "id": "<id:1>",
+        "source": "logicle-backend",
+        "specversion": "1.0",
+        "subject": "customer-1",
+        "time": "<date>",
+        "type": "audio_transcriptions",
+      },
+    ],
+    "method": "POST",
+    "path": "/meter/api/v1/events",
+    "type": "application/cloudevents-batch+json",
+  },
+]
+`;

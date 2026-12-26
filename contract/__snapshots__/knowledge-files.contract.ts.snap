@@ -1,0 +1,1142 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`knowledge given on request as files > basic.pdf 1`] = `
+[
+  {
+    "text": "Attachment 1: basic.pdf (id <basic.pdf>, application/pdf, 74656 bytes)",
+    "type": "input_text",
+  },
+  {
+    "file_data": "data:application/pdf;base64,<files pdf>",
+    "filename": "data",
+    "type": "input_file",
+  },
+]
+`;
+
+exports[`knowledge given on request as files > basic.pdf 2`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:1>",
+      "parent": "<id:3>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "args": {
+        "id": "<basic.pdf>",
+      },
+      "toolCallId": "call_1",
+      "toolId": "knowledge",
+      "toolName": "knowledge__GetFile",
+      "type": "tool-call",
+    },
+    "type": "part",
+  },
+  {
+    "finishReason": "tool-calls",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:4>",
+      "parent": "<id:1>",
+      "parts": [],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "result": {
+        "type": "content",
+        "value": [
+          {
+            "id": "<basic.pdf>",
+            "mimetype": "application/pdf",
+            "name": "basic.pdf",
+            "size": 74656,
+            "type": "file",
+          },
+        ],
+      },
+      "toolCallId": "call_1",
+      "toolName": "knowledge__GetFile",
+      "type": "tool-result",
+    },
+    "type": "part",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:5>",
+      "parent": "<id:4>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "text": "",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "text": "Done",
+    "type": "text",
+  },
+  {
+    "finishReason": "stop",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+]
+`;
+
+exports[`knowledge given on request as files > empty.bin 1`] = `
+[
+  {
+    "text": "Attachment 1: empty.bin (id <empty.bin>, application/octet-stream, 4 bytes)",
+    "type": "input_text",
+  },
+  {
+    "text": "The content of the file "empty.bin" with id <empty.bin> could not be extracted. It is possible that some tools can return the content on demand",
+    "type": "input_text",
+  },
+]
+`;
+
+exports[`knowledge given on request as files > empty.bin 2`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:1>",
+      "parent": "<id:3>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "args": {
+        "id": "<empty.bin>",
+      },
+      "toolCallId": "call_1",
+      "toolId": "knowledge",
+      "toolName": "knowledge__GetFile",
+      "type": "tool-call",
+    },
+    "type": "part",
+  },
+  {
+    "finishReason": "tool-calls",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:4>",
+      "parent": "<id:1>",
+      "parts": [],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "result": {
+        "type": "content",
+        "value": [
+          {
+            "id": "<empty.bin>",
+            "mimetype": "application/octet-stream",
+            "name": "empty.bin",
+            "size": 4,
+            "type": "file",
+          },
+        ],
+      },
+      "toolCallId": "call_1",
+      "toolName": "knowledge__GetFile",
+      "type": "tool-result",
+    },
+    "type": "part",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:5>",
+      "parent": "<id:4>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "text": "",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "text": "Done",
+    "type": "text",
+  },
+  {
+    "finishReason": "stop",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+]
+`;
+
+exports[`knowledge given on request as files > foreign 1`] = `"File not found"`;
+
+exports[`knowledge given on request as files > foreign 2`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:1>",
+      "parent": "<id:3>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "args": {
+        "id": "<foreign>",
+      },
+      "toolCallId": "call_1",
+      "toolId": "knowledge",
+      "toolName": "knowledge__GetFile",
+      "type": "tool-call",
+    },
+    "type": "part",
+  },
+  {
+    "finishReason": "tool-calls",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:4>",
+      "parent": "<id:1>",
+      "parts": [],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "result": {
+        "type": "error-text",
+        "value": "File not found",
+      },
+      "toolCallId": "call_1",
+      "toolName": "knowledge__GetFile",
+      "type": "tool-result",
+    },
+    "type": "part",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:5>",
+      "parent": "<id:4>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "text": "",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "text": "Done",
+    "type": "text",
+  },
+  {
+    "finishReason": "stop",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+]
+`;
+
+exports[`knowledge given on request as files > note.txt 1`] = `
+[
+  {
+    "text": "Attachment 1: note.txt (id <note.txt>, text/plain, 25 bytes)",
+    "type": "input_text",
+  },
+  {
+    "text": "Here is the text content of the file "note.txt" with id <note.txt>
+the note of the assistant",
+    "type": "input_text",
+  },
+]
+`;
+
+exports[`knowledge given on request as files > note.txt 2`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:1>",
+      "parent": "<id:3>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "args": {
+        "id": "<note.txt>",
+      },
+      "toolCallId": "call_1",
+      "toolId": "knowledge",
+      "toolName": "knowledge__GetFile",
+      "type": "tool-call",
+    },
+    "type": "part",
+  },
+  {
+    "finishReason": "tool-calls",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:4>",
+      "parent": "<id:1>",
+      "parts": [],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "result": {
+        "type": "content",
+        "value": [
+          {
+            "id": "<note.txt>",
+            "mimetype": "text/plain",
+            "name": "note.txt",
+            "size": 25,
+            "type": "file",
+          },
+        ],
+      },
+      "toolCallId": "call_1",
+      "toolName": "knowledge__GetFile",
+      "type": "tool-result",
+    },
+    "type": "part",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:5>",
+      "parent": "<id:4>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "text": "",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "text": "Done",
+    "type": "text",
+  },
+  {
+    "finishReason": "stop",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+]
+`;
+
+exports[`knowledge given on request as files > unknown 1`] = `"File not found"`;
+
+exports[`knowledge given on request as files > unknown 2`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:1>",
+      "parent": "<id:3>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "args": {
+        "id": "<unknown>",
+      },
+      "toolCallId": "call_1",
+      "toolId": "knowledge",
+      "toolName": "knowledge__GetFile",
+      "type": "tool-call",
+    },
+    "type": "part",
+  },
+  {
+    "finishReason": "tool-calls",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:4>",
+      "parent": "<id:1>",
+      "parts": [],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "result": {
+        "type": "error-text",
+        "value": "File not found",
+      },
+      "toolCallId": "call_1",
+      "toolName": "knowledge__GetFile",
+      "type": "tool-result",
+    },
+    "type": "part",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:5>",
+      "parent": "<id:4>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "text": "",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "text": "Done",
+    "type": "text",
+  },
+  {
+    "finishReason": "stop",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+]
+`;
+
+exports[`knowledge given on request as text > basic.pdf 1`] = `
+"Sample Document for PDF Testing
+Introduction
+This is a simple document created to test basic PDF functionality. It includes various text formatting
+options to ensure proper rendering in PDF readers.
+Text Formatting Examples
+1. Bold text is used for emphasis.
+2. Italic text can be used for titles or subtle emphasis.
+3. Strikethrough is used to show deleted text.
+Lists
+Here's an example of an unordered list:
+Item 1
+Item 2
+Item 3
+And here's an ordered list:
+1. First item
+2. Second item
+3. Third item
+Quote
+This is an example of a block quote. It can be used to highlight important information or
+citations.
+Table
+Header 1 Header 2 Header 3
+Row 1, Col 1 Row 1, Col 2 Row 1, Col 3
+Row 2, Col 1 Row 2, Col 2 Row 2, Col 3
+This document demonstrates various formatting options that should translate well to PDF format.
+This sample PDF file is provided by Sample-Files.com. Visit us for more sample files and resources."
+`;
+
+exports[`knowledge given on request as text > basic.pdf 2`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:1>",
+      "parent": "<id:3>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "args": {
+        "id": "<basic.pdf>",
+      },
+      "toolCallId": "call_1",
+      "toolId": "knowledge",
+      "toolName": "knowledge__GetFile",
+      "type": "tool-call",
+    },
+    "type": "part",
+  },
+  {
+    "finishReason": "tool-calls",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:4>",
+      "parent": "<id:1>",
+      "parts": [],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "result": {
+        "type": "text",
+        "value": "Sample Document for PDF Testing
+Introduction
+This is a simple document created to test basic PDF functionality. It includes various text formatting
+options to ensure proper rendering in PDF readers.
+Text Formatting Examples
+1. Bold text is used for emphasis.
+2. Italic text can be used for titles or subtle emphasis.
+3. Strikethrough is used to show deleted text.
+Lists
+Here's an example of an unordered list:
+Item 1
+Item 2
+Item 3
+And here's an ordered list:
+1. First item
+2. Second item
+3. Third item
+Quote
+This is an example of a block quote. It can be used to highlight important information or
+citations.
+Table
+Header 1 Header 2 Header 3
+Row 1, Col 1 Row 1, Col 2 Row 1, Col 3
+Row 2, Col 1 Row 2, Col 2 Row 2, Col 3
+This document demonstrates various formatting options that should translate well to PDF format.
+This sample PDF file is provided by Sample-Files.com. Visit us for more sample files and resources.",
+      },
+      "toolCallId": "call_1",
+      "toolName": "knowledge__GetFile",
+      "type": "tool-result",
+    },
+    "type": "part",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:5>",
+      "parent": "<id:4>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "text": "",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "text": "Done",
+    "type": "text",
+  },
+  {
+    "finishReason": "stop",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+]
+`;
+
+exports[`knowledge given on request as text > empty.bin 1`] = `"Failed extracting the content of the file"`;
+
+exports[`knowledge given on request as text > empty.bin 2`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:1>",
+      "parent": "<id:3>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "args": {
+        "id": "<empty.bin>",
+      },
+      "toolCallId": "call_1",
+      "toolId": "knowledge",
+      "toolName": "knowledge__GetFile",
+      "type": "tool-call",
+    },
+    "type": "part",
+  },
+  {
+    "finishReason": "tool-calls",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:4>",
+      "parent": "<id:1>",
+      "parts": [],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "result": {
+        "type": "error-text",
+        "value": "Failed extracting the content of the file",
+      },
+      "toolCallId": "call_1",
+      "toolName": "knowledge__GetFile",
+      "type": "tool-result",
+    },
+    "type": "part",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:5>",
+      "parent": "<id:4>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "text": "",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "text": "Done",
+    "type": "text",
+  },
+  {
+    "finishReason": "stop",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+]
+`;
+
+exports[`knowledge given on request as text > foreign 1`] = `"File not found"`;
+
+exports[`knowledge given on request as text > foreign 2`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:1>",
+      "parent": "<id:3>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "args": {
+        "id": "<foreign>",
+      },
+      "toolCallId": "call_1",
+      "toolId": "knowledge",
+      "toolName": "knowledge__GetFile",
+      "type": "tool-call",
+    },
+    "type": "part",
+  },
+  {
+    "finishReason": "tool-calls",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:4>",
+      "parent": "<id:1>",
+      "parts": [],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "result": {
+        "type": "error-text",
+        "value": "File not found",
+      },
+      "toolCallId": "call_1",
+      "toolName": "knowledge__GetFile",
+      "type": "tool-result",
+    },
+    "type": "part",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:5>",
+      "parent": "<id:4>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "text": "",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "text": "Done",
+    "type": "text",
+  },
+  {
+    "finishReason": "stop",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+]
+`;
+
+exports[`knowledge given on request as text > note.txt 1`] = `"the note of the assistant"`;
+
+exports[`knowledge given on request as text > note.txt 2`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:1>",
+      "parent": "<id:3>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "args": {
+        "id": "<note.txt>",
+      },
+      "toolCallId": "call_1",
+      "toolId": "knowledge",
+      "toolName": "knowledge__GetFile",
+      "type": "tool-call",
+    },
+    "type": "part",
+  },
+  {
+    "finishReason": "tool-calls",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:4>",
+      "parent": "<id:1>",
+      "parts": [],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "result": {
+        "type": "text",
+        "value": "the note of the assistant",
+      },
+      "toolCallId": "call_1",
+      "toolName": "knowledge__GetFile",
+      "type": "tool-result",
+    },
+    "type": "part",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:5>",
+      "parent": "<id:4>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "text": "",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "text": "Done",
+    "type": "text",
+  },
+  {
+    "finishReason": "stop",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+]
+`;
+
+exports[`knowledge given on request as text > unknown 1`] = `"File not found"`;
+
+exports[`knowledge given on request as text > unknown 2`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:1>",
+      "parent": "<id:3>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "args": {
+        "id": "<unknown>",
+      },
+      "toolCallId": "call_1",
+      "toolId": "knowledge",
+      "toolName": "knowledge__GetFile",
+      "type": "tool-call",
+    },
+    "type": "part",
+  },
+  {
+    "finishReason": "tool-calls",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:4>",
+      "parent": "<id:1>",
+      "parts": [],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "result": {
+        "type": "error-text",
+        "value": "File not found",
+      },
+      "toolCallId": "call_1",
+      "toolName": "knowledge__GetFile",
+      "type": "tool-result",
+    },
+    "type": "part",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:5>",
+      "parent": "<id:4>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "text": "",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "text": "Done",
+    "type": "text",
+  },
+  {
+    "finishReason": "stop",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+]
+`;

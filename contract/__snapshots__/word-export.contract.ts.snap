@@ -1,0 +1,348 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a picture on a private address is not included 1`] = `
+{
+  "blocks": [
+    {
+      "runs": [
+        "Before",
+      ],
+    },
+    {
+      "runs": [],
+    },
+    {
+      "runs": [
+        "After",
+      ],
+    },
+  ],
+  "pictures": [],
+  "status": 200,
+}
+`;
+
+exports[`code and formulas keep their content 1`] = `
+[
+  {
+    "runs": [
+      {
+        "marks": [
+          "color=D73A49",
+        ],
+        "text": "const",
+      },
+      {
+        "marks": [
+          "color=24292E",
+        ],
+        "text": " ",
+      },
+      {
+        "marks": [
+          "color=005CC5",
+        ],
+        "text": "a",
+      },
+      {
+        "marks": [
+          "color=24292E",
+        ],
+        "text": " ",
+      },
+      {
+        "marks": [
+          "color=D73A49",
+        ],
+        "text": "=",
+      },
+      {
+        "marks": [
+          "color=24292E",
+        ],
+        "text": " ",
+      },
+      {
+        "marks": [
+          "color=005CC5",
+        ],
+        "text": "1",
+      },
+    ],
+  },
+  {
+    "runs": [],
+  },
+  {
+    "runs": [
+      {
+        "marks": [
+          "color=24292E",
+        ],
+        "text": "console.",
+      },
+      {
+        "marks": [
+          "color=6F42C1",
+        ],
+        "text": "log",
+      },
+      {
+        "marks": [
+          "color=24292E",
+        ],
+        "text": "(a)",
+      },
+    ],
+  },
+  {
+    "runs": [
+      "Inline ",
+      {
+        "formula": "a2",
+      },
+      " and",
+    ],
+  },
+  {
+    "runs": [
+      {
+        "formula": "12",
+      },
+    ],
+  },
+]
+`;
+
+exports[`pictures and files of the user are included 1`] = `
+[
+  {
+    "runs": [
+      "<picture>",
+    ],
+  },
+  {
+    "runs": [
+      {
+        "link": "<origin>/api/files/<id:1>/content",
+        "text": "data",
+      },
+    ],
+  },
+  {
+    "runs": [
+      "<picture>",
+    ],
+  },
+]
+`;
+
+exports[`text keeps its structure 1`] = `
+[
+  {
+    "runs": [
+      "Title",
+    ],
+    "style": "Title",
+  },
+  {
+    "runs": [
+      "Section",
+    ],
+    "style": "Heading1",
+  },
+  {
+    "runs": [
+      "Plain, ",
+      {
+        "marks": [
+          "b",
+        ],
+        "text": "bold",
+      },
+      ", ",
+      {
+        "marks": [
+          "i",
+        ],
+        "text": "italic",
+      },
+      ", ",
+      {
+        "marks": [
+          "strike",
+        ],
+        "text": "old",
+      },
+      ", ",
+      {
+        "marks": [
+          "highlight=lightGray",
+        ],
+        "text": "code",
+      },
+      ", ",
+      {
+        "marks": [
+          "b",
+          "i",
+        ],
+        "text": "both",
+      },
+      " and a ",
+      {
+        "link": "https://example.com/a",
+        "text": "link",
+      },
+      ".",
+    ],
+  },
+  {
+    "runs": [
+      "First line",
+      "
+",
+      "second line",
+    ],
+  },
+  {
+    "list": "level 0",
+    "runs": [
+      "one",
+    ],
+    "style": "ListParagraph",
+  },
+  {
+    "list": "level 1",
+    "runs": [
+      "nested",
+    ],
+    "style": "ListParagraph",
+  },
+  {
+    "list": "level 0",
+    "runs": [
+      "two",
+    ],
+    "style": "ListParagraph",
+  },
+  {
+    "list": "level 0",
+    "runs": [
+      "first",
+    ],
+    "style": "ListParagraph",
+  },
+  {
+    "list": "level 0",
+    "runs": [
+      "second",
+    ],
+    "style": "ListParagraph",
+  },
+  {
+    "list": "level 0",
+    "runs": [
+      "done",
+    ],
+    "style": "ListParagraph",
+  },
+  {
+    "list": "level 0",
+    "runs": [
+      "to do",
+    ],
+    "style": "ListParagraph",
+  },
+  {
+    "runs": [
+      "A quote",
+    ],
+  },
+  {
+    "table": [
+      [
+        [
+          {
+            "runs": [
+              "Name",
+            ],
+          },
+        ],
+        [
+          {
+            "runs": [
+              "Price",
+            ],
+          },
+        ],
+      ],
+      [
+        [
+          {
+            "runs": [
+              "Pen",
+            ],
+          },
+        ],
+        [
+          {
+            "runs": [
+              {
+                "marks": [
+                  "b",
+                ],
+                "text": "1.50",
+              },
+            ],
+          },
+        ],
+      ],
+    ],
+  },
+  {
+    "runs": [
+      "Perché 日本語 🎉 ",
+      {
+        "marks": [
+          "color=FF0000",
+        ],
+        "text": "red",
+      },
+      " ",
+      {
+        "marks": [
+          "b",
+          "color=00FF00",
+        ],
+        "text": "green",
+      },
+    ],
+  },
+  {
+    "runs": [],
+  },
+]
+`;
+
+exports[`the picture of another user is not included 1`] = `
+{
+  "blocks": [
+    {
+      "runs": [
+        "Before",
+      ],
+    },
+    {
+      "runs": [],
+    },
+    {
+      "runs": [
+        "After",
+      ],
+    },
+  ],
+  "pictures": [],
+  "status": 200,
+}
+`;

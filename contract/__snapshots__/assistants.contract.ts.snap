@@ -735,6 +735,92 @@ exports[`assistant sharing > transfers ownership 1`] = `
 }
 `;
 
+exports[`evaluation > estimates a draft without messages, or with messages of no conversation 1`] = `
+{
+  "assistant": 58,
+  "messages": 0,
+  "total": 58,
+}
+`;
+
+exports[`evaluation > estimates a draft without messages, or with messages of no conversation 2`] = `
+{
+  "assistant": 58,
+  "messages": 1,
+  "total": 59,
+}
+`;
+
+exports[`evaluation > refuses what it cannot run 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No messages provided",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/assistants/evaluate",
+  "status": 400,
+}
+`;
+
+exports[`evaluation > refuses what it cannot run 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "No backend",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/assistants/evaluate",
+  "status": 400,
+}
+`;
+
+exports[`evaluation > refuses what it cannot run 3`] = `
+{
+  "body": {
+    "error": {
+      "message": "Assistant references files that are not accessible to the current user",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/assistants/evaluate",
+  "status": 403,
+}
+`;
+
+exports[`evaluation > refuses what it cannot run 4`] = `
+{
+  "body": {
+    "error": {
+      "message": "Model not available for estimation",
+      "values": {
+        "model": "unknown",
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/assistants/tokens/estimate",
+  "status": 400,
+}
+`;
+
 exports[`evaluation > runs a draft and estimates its size without saving anything 1`] = `
 {
   "body": [
@@ -852,4 +938,75 @@ exports[`evaluation > runs a draft and estimates its size without saving anythin
     "saved": 0,
   },
 ]
+`;
+
+exports[`the estimate of a message > refuses what the user cannot read 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Assistant not found",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/me/assistants/unknown/tokens/estimate",
+  "status": 404,
+}
+`;
+
+exports[`the estimate of a message > refuses what the user cannot read 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "Conversation not found",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/me/assistants/<id:1>/tokens/estimate",
+  "status": 404,
+}
+`;
+
+exports[`the estimate of a message > refuses what the user cannot read 3`] = `
+{
+  "body": {
+    "error": {
+      "message": "Conversation assistant mismatch",
+      "values": {
+        "assistantId": "<id:1>",
+        "conversationAssistantId": "<id:2>",
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/me/assistants/<id:1>/tokens/estimate",
+  "status": 400,
+}
+`;
+
+exports[`the estimate of a message > refuses what the user cannot read 4`] = `
+{
+  "body": {
+    "error": {
+      "message": "Target message not found",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/me/assistants/<id:2>/tokens/estimate",
+  "status": 404,
+}
 `;

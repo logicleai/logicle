@@ -92,3 +92,28 @@ export const eventually = async <T>(read: () => Promise<T | undefined>, timeoutM
   }
   throw new Error(`Condition not met within ${timeoutMs}ms`)
 }
+
+/** A message as an earlier exchange, or an earlier version of the server, left it. */
+export const storeMessage = (
+  database: { change: (sql: string, ...params: any[]) => Promise<unknown> },
+  message: {
+    id: string
+    conversationId: string
+    parent: string | null
+    role: string
+    content: string
+    sentAt: string
+    version: number | null
+  }
+) =>
+  database.change(
+    `insert into "Message" (id, "conversationId", parent, role, content, "sentAt", version)
+     values (?, ?, ?, ?, ?, ?, ?)`,
+    message.id,
+    message.conversationId,
+    message.parent,
+    message.role,
+    message.content,
+    message.sentAt,
+    message.version
+  )

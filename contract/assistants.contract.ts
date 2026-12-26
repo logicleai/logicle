@@ -2,10 +2,12 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import {
   assistantDraft,
   createAssistant,
+  createConversation,
   createMockBackend,
   PNG_DATA_URI,
   publishAssistant,
   uploadFile,
+  userMessage,
 } from './harness/fixtures'
 import { expectReply, expectRows, useWorld } from './harness/world'
 
@@ -185,5 +187,70 @@ describe('evaluation', () => {
     expectReply(world, await world.alice.post('/api/assistants/evaluate', request), 200)
     expectReply(world, await world.alice.post(`${estimate}?detail=true`, request), 200)
     await expectRows(world, `select count(*) as saved from "Message" where id like 'evaluation%'`)
+  })
+
+  const draftOf = async (overrides: Record<string, unknown> = {}) => {
+    const { assistantId } = await createAssistant(world.alice, backendId, { name: 'Checked' })
+    const reply = await world.alice.get(`/api/assistants/${assistantId}`)
+    return { ...reply.json(), ...overrides }
+  }
+  const question = (overrides: Record<string, unknown> = {}) =>
+    userMessage('evaluation', 'evaluation-2', 'Ping', overrides)
+
+  it('refuses what it cannot run', async () => {
+    const run = (assistant: unknown, messages: unknown[]) =>
+      world.alice.post('/api/assistants/evaluate', { assistant, messages })
+    expectReply(world, await run(await draftOf(), []), 400)
+    expectReply(world, await run(await draftOf({ backendId: 'unknown' }), [question()]), 400)
+    const fileId = await uploadFile(world.bob, 'bob.txt', 'text/plain', 'Private to Bob')
+    const files = [{ id: fileId, name: 'bob.txt', type: 'text/plain', size: 14 }]
+    expectReply(world, await run(await draftOf({ files }), [question()]), 403)
+    const request = { assistant: await draftOf({ model: 'unknown' }), messages: [] }
+    expectReply(world, await world.alice.post('/api/assistants/tokens/estimate', request), 400)
+  })
+
+  it('estimates a draft without messages, or with messages of no conversation', async () => {
+    const assistant = await draftOf()
+    const { conversationId: _none, ...message } = question()
+    for (const messages of [[], [message]]) {
+      const reply = await world.alice.post('/api/assistants/tokens/estimate', { assistant, messages })
+      expect(reply.status, reply.text).toBe(200)
+      expect(reply.json().estimate).toMatchSnapshot()
+    }
+  })
+})
+
+describe('the estimate of a message', () => {
+  const estimate = (assistantId: string, body: Record<string, unknown>) =>
+    world.alice.post(`/api/me/assistants/${assistantId}/tokens/estimate`, body)
+
+  it('refuses what the user cannot read', async () => {
+    const assistantId = await publishAssistant(world.alice, backendId)
+    const other = await publishAssistant(world.alice, backendId)
+    const conversationId = await createConversation(world.alice, other)
+    const foreign = await createConversation(world.bob, assistantId)
+    expectReply(world, await estimate('unknown', {}), 404)
+    expectReply(world, await estimate(assistantId, { conversationId: foreign }), 404)
+    expectReply(world, await estimate(assistantId, { conversationId }), 400)
+    const missing = { conversationId, targetMessageId: 'unknown' }
+    expectReply(world, await estimate(other, missing), 404)
+  })
+
+  it('counts the attachments', async () => {
+    const assistantId = await publishAssistant(world.alice, backendId)
+    const text = 'one two three four five '.repeat(100)
+    const file = await uploadFile(world.alice, 'words.txt', 'text/plain', text)
+    const foreign = await uploadFile(world.bob, 'words.txt', 'text/plain', text)
+    const draftOf = async (attachmentFileIds: string[]) => {
+      const reply = await estimate(assistantId, { draftText: 'Read', attachmentFileIds })
+      expect(reply.status, reply.text).toBe(200)
+      return reply.json().estimate.draft as number
+    }
+    expect(await draftOf([])).toBe(1)
+    expect(await draftOf(['unknown'])).toBe(1)
+    // 500 words, and a description with a random id whose size changes by a few tokens.
+    expect(Math.abs((await draftOf([file])) - 565)).toBeLessThan(15)
+    // The size of a file is given even to who cannot read it.
+    expect(Math.abs((await draftOf([foreign])) - 565)).toBeLessThan(15)
   })
 })

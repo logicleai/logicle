@@ -120,6 +120,59 @@ hidden value",
 ]
 `;
 
+exports[`text of documents > PDF with columns, a table, accents and several pages 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    Assistant knowledge files are embedded in this conversation, each preceded by a brief descriptor.
+When the user requests to gather information from unspecified files, he's referring to files attached in the same message, so **do not mention / use the knowledge if it's not useful to answer the user question**.",
+    "role": "developer",
+  },
+  {
+    "content": [
+      {
+        "text": "Knowledge 1: layout.pdf (id <file layout.pdf>, application/pdf, 1932 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "layout.pdf" with id <file layout.pdf>
+A title
+Left line 1 Right line 1
+Left line 2 Right line 2
+Left line 3 Right line 3
+Left line 4 Right line 4
+Name Price Note
+Pen 1.50
+Book 12.00 perché no
+Second page
+Kerned word
+d
+e
+n
+r
+u
+T
+Footer 2
+",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Read",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
 exports[`text of documents > PowerPoint 1`] = `
 [
   {

@@ -1,0 +1,856 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a provider tool named in the configuration is passed on 1`] = `
+{
+  "include": [
+    "web_search_call.action.sources",
+  ],
+  "model": "gpt-4.1",
+  "prompt_cache_retention": "24h",
+  "store": false,
+  "stream": true,
+  "temperature": 0.2,
+  "tool_choice": "auto",
+  "tools": [
+    {
+      "type": "web_search",
+    },
+  ],
+  "user": "<alice>",
+}
+`;
+
+exports[`a provider tool named in the configuration is passed on 2`] = `
+{
+  "include": [
+    "web_search_call.action.sources",
+  ],
+  "model": "gpt-4.1",
+  "prompt_cache_retention": "24h",
+  "store": false,
+  "stream": true,
+  "temperature": 0.2,
+  "tool_choice": "auto",
+  "tools": [
+    {
+      "search_context_size": "low",
+      "type": "web_search",
+    },
+  ],
+  "user": "<alice>",
+}
+`;
+
+exports[`a router picks the first choice that suits the model 1`] = `
+{
+  "claude-sonnet-4-5": [
+    {
+      "name": "web_search",
+      "type": "web_search_20250305",
+    },
+  ],
+  "gpt-4.1": [
+    {
+      "type": "web_search",
+    },
+  ],
+  "gpt-4o": [
+    {
+      "description": "Retrieve the current time",
+      "name": "router__timeOfDay",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {},
+        "required": [],
+        "type": "object",
+      },
+      "type": "function",
+    },
+  ],
+  "o3-mini": undefined,
+}
+`;
+
+exports[`anthropic.web_search > is run by the provider 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "query": "weather",
+        },
+        "toolCallId": "srvtoolu_1",
+        "toolId": "<id:4>",
+        "toolName": "web_search",
+        "type": "builtin-tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "part": {
+        "result": [
+          {
+            "encryptedContent": "abc",
+            "pageAge": null,
+            "title": "Source A",
+            "type": "web_search_result",
+            "url": "https://example.com/a",
+          },
+        ],
+        "toolCallId": "srvtoolu_1",
+        "toolName": "web_search",
+        "type": "builtin-tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "citations": [
+        {
+          "summary": "",
+          "title": "Source A",
+          "url": "https://example.com/a",
+        },
+      ],
+      "type": "citations",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Sunny",
+      "type": "text",
+    },
+    {
+      "citations": [
+        {
+          "summary": "",
+          "title": "Source A",
+          "url": "https://example.com/a",
+        },
+      ],
+      "type": "citations",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "noCacheTokens": 11,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "options": {
+    "cache_control": {
+      "ttl": "5m",
+      "type": "ephemeral",
+    },
+    "max_tokens": 64000,
+    "model": "claude-sonnet-4-5",
+    "stream": true,
+    "tool_choice": {
+      "type": "auto",
+    },
+    "tools": [
+      {
+        "name": "web_search",
+        "type": "web_search_20250305",
+      },
+    ],
+  },
+}
+`;
+
+exports[`anthropic.web_search > is run by the provider 2`] = `
+[
+  {
+    "attachments": [],
+    "content": "Weather?",
+    "conversationId": "<id:2>",
+    "id": "<id:3>",
+    "parent": null,
+    "role": "user",
+    "sentAt": "<date>",
+  },
+  {
+    "citations": [
+      {
+        "summary": "",
+        "title": "Source A",
+        "url": "https://example.com/a",
+      },
+      {
+        "summary": "",
+        "title": "Source A",
+        "url": "https://example.com/a",
+      },
+    ],
+    "conversationId": "<id:2>",
+    "finishReason": "stop",
+    "id": "<id:1>",
+    "parent": "<id:3>",
+    "parts": [
+      {
+        "args": {
+          "query": "weather",
+        },
+        "toolCallId": "srvtoolu_1",
+        "toolId": "<id:4>",
+        "toolName": "web_search",
+        "type": "builtin-tool-call",
+      },
+      {
+        "result": [
+          {
+            "encryptedContent": "abc",
+            "pageAge": null,
+            "title": "Source A",
+            "type": "web_search_result",
+            "url": "https://example.com/a",
+          },
+        ],
+        "toolCallId": "srvtoolu_1",
+        "toolName": "web_search",
+        "type": "builtin-tool-result",
+      },
+      {
+        "text": "Sunny",
+        "type": "text",
+      },
+    ],
+    "role": "assistant",
+    "sentAt": "<date>",
+  },
+]
+`;
+
+exports[`anthropic.web_search > is run by the provider 3`] = `
+[
+  {
+    "content": [
+      {
+        "text": "Weather?",
+        "type": "text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Sunny",
+        "type": "text",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "content": [
+      {
+        "text": "And tomorrow?",
+        "type": "text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`google_ai_studio.web_search > is run by the provider 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "citations": [
+        {
+          "summary": "",
+          "title": "Source A",
+          "url": "https://example.com/a",
+        },
+      ],
+      "type": "citations",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Sunny",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 0,
+        "noCacheTokens": 11,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "options": {
+    "generationConfig": {},
+    "tools": [
+      {
+        "googleSearch": {},
+      },
+    ],
+  },
+}
+`;
+
+exports[`google_ai_studio.web_search > is run by the provider 2`] = `
+[
+  {
+    "attachments": [],
+    "content": "Weather?",
+    "conversationId": "<id:2>",
+    "id": "<id:3>",
+    "parent": null,
+    "role": "user",
+    "sentAt": "<date>",
+  },
+  {
+    "citations": [
+      {
+        "summary": "",
+        "title": "Source A",
+        "url": "https://example.com/a",
+      },
+    ],
+    "conversationId": "<id:2>",
+    "finishReason": "stop",
+    "id": "<id:1>",
+    "parent": "<id:3>",
+    "parts": [
+      {
+        "text": "Sunny",
+        "type": "text",
+      },
+    ],
+    "role": "assistant",
+    "sentAt": "<date>",
+  },
+]
+`;
+
+exports[`google_ai_studio.web_search > is run by the provider 3`] = `
+[
+  {
+    "parts": [
+      {
+        "text": "Weather?",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "parts": [
+      {
+        "text": "Sunny",
+      },
+    ],
+    "role": "model",
+  },
+  {
+    "parts": [
+      {
+        "text": "And tomorrow?",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`logicle.web_search is offered to the models of every vendor 1`] = `
+{
+  "anthropic": {
+    "max_tokens": 8192,
+    "model": "claude-3-5-sonnet-latest",
+    "stream": true,
+    "temperature": 0.2,
+  },
+  "google": {
+    "generationConfig": {},
+  },
+  "openai": {
+    "model": "openai/gpt-4.1",
+    "prompt_cache_retention": "24h",
+    "store": false,
+    "stream": true,
+    "temperature": 0.2,
+    "user": "<alice>",
+  },
+}
+`;
+
+exports[`openai.image_generation > is run by the provider 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {},
+        "toolCallId": "ig_1",
+        "toolId": "<id:4>",
+        "toolName": "image_generation",
+        "type": "builtin-tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "part": {
+        "result": {
+          "result": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=",
+        },
+        "toolCallId": "ig_1",
+        "toolName": "image_generation",
+        "type": "builtin-tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "options": {
+    "model": "gpt-4.1",
+    "prompt_cache_retention": "24h",
+    "store": false,
+    "stream": true,
+    "temperature": 0.2,
+    "tool_choice": "auto",
+    "tools": [
+      {
+        "type": "image_generation",
+      },
+    ],
+    "user": "<alice>",
+  },
+}
+`;
+
+exports[`openai.image_generation > is run by the provider 2`] = `
+[
+  {
+    "attachments": [],
+    "content": "Weather?",
+    "conversationId": "<id:2>",
+    "id": "<id:3>",
+    "parent": null,
+    "role": "user",
+    "sentAt": "<date>",
+  },
+  {
+    "conversationId": "<id:2>",
+    "finishReason": "stop",
+    "id": "<id:1>",
+    "parent": "<id:3>",
+    "parts": [
+      {
+        "args": {},
+        "toolCallId": "ig_1",
+        "toolId": "<id:4>",
+        "toolName": "image_generation",
+        "type": "builtin-tool-call",
+      },
+      {
+        "result": {
+          "result": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=",
+        },
+        "toolCallId": "ig_1",
+        "toolName": "image_generation",
+        "type": "builtin-tool-result",
+      },
+    ],
+    "role": "assistant",
+    "sentAt": "<date>",
+  },
+]
+`;
+
+exports[`openai.image_generation > is run by the provider 3`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+    "role": "system",
+  },
+  {
+    "content": [
+      {
+        "text": "Weather?",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "And tomorrow?",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`openai.web_search > is run by the provider 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {},
+        "toolCallId": "ws_1",
+        "toolId": "<id:4>",
+        "toolName": "web_search",
+        "type": "builtin-tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "part": {
+        "result": {
+          "action": {
+            "query": "weather",
+            "type": "search",
+          },
+        },
+        "toolCallId": "ws_1",
+        "toolName": "web_search",
+        "type": "builtin-tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Sunny",
+      "type": "text",
+    },
+    {
+      "citations": [
+        {
+          "summary": "",
+          "title": "Source A",
+          "url": "https://example.com/a",
+        },
+      ],
+      "type": "citations",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "options": {
+    "include": [
+      "web_search_call.action.sources",
+    ],
+    "model": "gpt-4.1",
+    "prompt_cache_retention": "24h",
+    "store": false,
+    "stream": true,
+    "temperature": 0.2,
+    "tool_choice": "auto",
+    "tools": [
+      {
+        "type": "web_search",
+      },
+    ],
+    "user": "<alice>",
+  },
+}
+`;
+
+exports[`openai.web_search > is run by the provider 2`] = `
+[
+  {
+    "attachments": [],
+    "content": "Weather?",
+    "conversationId": "<id:2>",
+    "id": "<id:3>",
+    "parent": null,
+    "role": "user",
+    "sentAt": "<date>",
+  },
+  {
+    "citations": [
+      {
+        "summary": "",
+        "title": "Source A",
+        "url": "https://example.com/a",
+      },
+    ],
+    "conversationId": "<id:2>",
+    "finishReason": "stop",
+    "id": "<id:1>",
+    "parent": "<id:3>",
+    "parts": [
+      {
+        "args": {},
+        "toolCallId": "ws_1",
+        "toolId": "<id:4>",
+        "toolName": "web_search",
+        "type": "builtin-tool-call",
+      },
+      {
+        "result": {
+          "action": {
+            "query": "weather",
+            "type": "search",
+          },
+        },
+        "toolCallId": "ws_1",
+        "toolName": "web_search",
+        "type": "builtin-tool-result",
+      },
+      {
+        "text": "Sunny",
+        "type": "text",
+      },
+    ],
+    "role": "assistant",
+    "sentAt": "<date>",
+  },
+]
+`;
+
+exports[`openai.web_search > is run by the provider 3`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+    "role": "system",
+  },
+  {
+    "content": [
+      {
+        "text": "Weather?",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "text": "Sunny",
+        "type": "output_text",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "content": [
+      {
+        "text": "And tomorrow?",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`sub-assistants > answer the assistant that invokes them 1`] = `
+[
+  {
+    "input": [
+      {
+        "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    
+You have access to the following sub-assistants that you can invoke as tools:
+- id: <id:1>, name: Child, description: A helpful assistant
+When the user references an assistant by name (e.g. @name), map it to the corresponding id.
+",
+        "role": "system",
+      },
+      {
+        "content": [
+          {
+            "text": "{"call":"invoke_assistant","args":{"assistantId":"<id:1>","input":"Help me","attachments":[{"id":"<id:2>"},{"id":"<id:3>"}]}}",
+            "type": "input_text",
+          },
+        ],
+        "role": "user",
+      },
+    ],
+    "model": "gpt-4o",
+    "store": false,
+    "stream": true,
+    "temperature": 0.2,
+    "tool_choice": "auto",
+    "tools": [
+      {
+        "description": "Invoke a sub-assistant by its id.",
+        "name": "invoke_assistant__invoke_assistant",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "assistantId": {
+              "description": "The ID of the assistant to invoke",
+              "enum": [
+                "<id:1>",
+              ],
+              "type": "string",
+            },
+            "attachments": {
+              "description": "Optional file attachments to send along with the input message",
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "description": "File ID",
+                    "type": "string",
+                  },
+                },
+                "required": [
+                  "id",
+                ],
+                "type": "object",
+              },
+              "type": "array",
+            },
+            "input": {
+              "description": "The input message to send to the assistant",
+              "type": "string",
+            },
+          },
+          "required": [
+            "assistantId",
+            "input",
+          ],
+          "type": "object",
+        },
+        "type": "function",
+      },
+    ],
+    "user": "<alice>",
+  },
+  [
+    {
+      "content": "You are the child.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+      "role": "system",
+    },
+    {
+      "content": [
+        {
+          "text": "Help me",
+          "type": "input_text",
+        },
+        {
+          "text": "Attachment 1: note.txt (id <id:2>, text/plain, 8 bytes)",
+          "type": "input_text",
+        },
+        {
+          "text": "Here is the text content of the file "note.txt" with id <id:2>
+the note",
+          "type": "input_text",
+        },
+      ],
+      "role": "user",
+    },
+  ],
+]
+`;
+
+exports[`sub-assistants > report their failure 1`] = `"overloaded"`;

@@ -1,0 +1,992 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a call that needs a confirmation > cannot be confirmed by another user 1`] = `
+{
+  "status": 403,
+  "text": "{"error":{"message":"Trying to add a message to a non owned conversation","values":{}}}",
+}
+`;
+
+exports[`a call that needs a confirmation > does not run when denied 1`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:1>",
+      "parent": "<id:3>",
+      "parts": [],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "result": {
+        "type": "error-text",
+        "value": "User denied access to function",
+      },
+      "toolCallId": "call_1",
+      "toolName": "Orders__deleteItem",
+      "type": "tool-result",
+    },
+    "type": "part",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:4>",
+      "parent": "<id:1>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "text": "",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "text": "Done",
+    "type": "text",
+  },
+  {
+    "finishReason": "stop",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+]
+`;
+
+exports[`a call that needs a confirmation > does not run when denied 2`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+    "role": "system",
+  },
+  {
+    "content": [
+      {
+        "text": "{"call":"deleteItem","args":{"id":"7"}}",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "arguments": "{"id":"7"}",
+    "call_id": "call_1",
+    "name": "Orders__deleteItem",
+    "type": "function_call",
+  },
+  {
+    "call_id": "call_1",
+    "output": "User denied access to function",
+    "type": "function_call_output",
+  },
+]
+`;
+
+exports[`a call that needs a confirmation > is asked once for all calls of a turn 1`] = `
+{
+  "conversationId": "<id:2>",
+  "id": "<id:1>",
+  "parent": "<id:3>",
+  "request": {
+    "toolCalls": [
+      {
+        "args": {
+          "id": "1",
+        },
+        "toolCallId": "call_1",
+        "toolName": "Orders__deleteItem",
+      },
+      {
+        "args": {
+          "id": "2",
+        },
+        "toolCallId": "call_2",
+        "toolName": "Orders__deleteItem",
+      },
+    ],
+    "type": "tool-call-authorization-multiple",
+  },
+  "role": "user-request",
+  "sentAt": "<date>",
+}
+`;
+
+exports[`a call that needs a confirmation > waits, then runs when allowed 1`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:1>",
+      "parent": "<id:3>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "args": {
+        "id": "7",
+      },
+      "toolCallId": "call_1",
+      "toolId": "<id:4>",
+      "toolName": "Orders__deleteItem",
+      "type": "tool-call",
+    },
+    "type": "part",
+  },
+  {
+    "finishReason": "tool-calls",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:5>",
+      "parent": "<id:1>",
+      "request": {
+        "toolCalls": [
+          {
+            "args": {
+              "id": "7",
+            },
+            "toolCallId": "call_1",
+            "toolName": "Orders__deleteItem",
+          },
+        ],
+        "type": "tool-call-authorization-multiple",
+      },
+      "role": "user-request",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+]
+`;
+
+exports[`a call that needs a confirmation > waits, then runs when allowed 2`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:6>",
+      "parent": "<id:7>",
+      "parts": [],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "result": {
+        "type": "json",
+        "value": {
+          "ok": true,
+        },
+      },
+      "toolCallId": "call_1",
+      "toolName": "Orders__deleteItem",
+      "type": "tool-result",
+    },
+    "type": "part",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:8>",
+      "parent": "<id:6>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "text": "",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "text": "Done",
+    "type": "text",
+  },
+  {
+    "finishReason": "stop",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+]
+`;
+
+exports[`a call that needs a confirmation > waits, then runs when allowed 3`] = `
+[
+  {
+    "attachments": [],
+    "content": "{"call":"deleteItem","args":{"id":"7"}}",
+    "conversationId": "<id:2>",
+    "id": "<id:3>",
+    "parent": null,
+    "role": "user",
+    "sentAt": "<date>",
+  },
+  {
+    "conversationId": "<id:2>",
+    "finishReason": "tool-calls",
+    "id": "<id:1>",
+    "parent": "<id:3>",
+    "parts": [
+      {
+        "args": {
+          "id": "7",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "Orders__deleteItem",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+    "sentAt": "<date>",
+  },
+  {
+    "conversationId": "<id:2>",
+    "id": "<id:5>",
+    "parent": "<id:1>",
+    "request": {
+      "toolCalls": [
+        {
+          "args": {
+            "id": "7",
+          },
+          "toolCallId": "call_1",
+          "toolName": "Orders__deleteItem",
+        },
+      ],
+      "type": "tool-call-authorization-multiple",
+    },
+    "role": "user-request",
+    "sentAt": "<date>",
+  },
+  {
+    "allow": true,
+    "conversationId": "<id:2>",
+    "id": "<id:7>",
+    "parent": "<id:5>",
+    "role": "user-response",
+    "sentAt": "<date>",
+  },
+  {
+    "conversationId": "<id:2>",
+    "id": "<id:6>",
+    "parent": "<id:7>",
+    "parts": [
+      {
+        "result": {
+          "type": "json",
+          "value": {
+            "ok": true,
+          },
+        },
+        "toolCallId": "call_1",
+        "toolName": "Orders__deleteItem",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+    "sentAt": "<date>",
+  },
+  {
+    "conversationId": "<id:2>",
+    "finishReason": "stop",
+    "id": "<id:8>",
+    "parent": "<id:6>",
+    "parts": [
+      {
+        "text": "Done",
+        "type": "text",
+      },
+    ],
+    "role": "assistant",
+    "sentAt": "<date>",
+  },
+]
+`;
+
+exports[`a long sequence of calls > continues when the user agrees 1`] = `
+{
+  "conversationId": "<id:2>",
+  "id": "<id:1>",
+  "parent": "<id:3>",
+  "request": {
+    "maxIterations": 2,
+    "type": "tool-step-limit",
+  },
+  "role": "user-request",
+  "sentAt": "<date>",
+}
+`;
+
+exports[`a long sequence of calls > continues when the user agrees 2`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:4>",
+      "parent": "<id:5>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "args": {
+        "id": "3",
+      },
+      "toolCallId": "call_1",
+      "toolId": "<id:6>",
+      "toolName": "Orders__deleteItem",
+      "type": "tool-call",
+    },
+    "type": "part",
+  },
+  {
+    "finishReason": "tool-calls",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:7>",
+      "parent": "<id:4>",
+      "parts": [],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "result": {
+        "type": "json",
+        "value": {
+          "ok": true,
+        },
+      },
+      "toolCallId": "call_1",
+      "toolName": "Orders__deleteItem",
+      "type": "tool-result",
+    },
+    "type": "part",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:8>",
+      "parent": "<id:7>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "text": "",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "text": "Done",
+    "type": "text",
+  },
+  {
+    "finishReason": "stop",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+]
+`;
+
+exports[`a long sequence of calls > runs the calls of one turn together 1`] = `
+[
+  {
+    "content": "You are helpful.
+      Files uploaded by the user are described in the conversation.
+      They are listed in the message to which they are attached. The content, if possible, is in the message. They can also be retrieved or processed by means of function calls referring to their id.
+    ",
+    "role": "system",
+  },
+  {
+    "content": [
+      {
+        "text": "{"parallel":[{"call":"deleteItem","args":{"id":"1"}},{"call":"deleteItem","args":{"id":"2"}},{"call":"deleteItem","args":{"id":"3"}}]}",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "arguments": "{"id":"1"}",
+    "call_id": "call_1",
+    "name": "Orders__deleteItem",
+    "type": "function_call",
+  },
+  {
+    "arguments": "{"id":"2"}",
+    "call_id": "call_2",
+    "name": "Orders__deleteItem",
+    "type": "function_call",
+  },
+  {
+    "arguments": "{"id":"3"}",
+    "call_id": "call_3",
+    "name": "Orders__deleteItem",
+    "type": "function_call",
+  },
+  {
+    "call_id": "call_1",
+    "output": "{"ok":true}",
+    "type": "function_call_output",
+  },
+  {
+    "call_id": "call_2",
+    "output": "{"ok":true}",
+    "type": "function_call_output",
+  },
+  {
+    "call_id": "call_3",
+    "output": "{"ok":true}",
+    "type": "function_call_output",
+  },
+]
+`;
+
+exports[`a long sequence of calls > stops when the user refuses 1`] = `[]`;
+
+exports[`an MCP server that needs a login > asks again when the renewal is rejected 1`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:1>",
+      "parent": "<id:3>",
+      "request": {
+        "authorizationUrl": "<origin>/api/mcp/oauth/start?toolId=<id:4>",
+        "status": "missing",
+        "toolId": "<id:4>",
+        "toolName": "Vault",
+        "topLevelNavigation": false,
+        "type": "mcp-oauth",
+      },
+      "role": "user-request",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+]
+`;
+
+exports[`an MCP server that needs a login > asks before answering 1`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:1>",
+      "parent": "<id:3>",
+      "request": {
+        "authorizationUrl": "<origin>/api/mcp/oauth/start?toolId=<id:4>",
+        "status": "missing",
+        "toolId": "<id:4>",
+        "toolName": "Vault",
+        "topLevelNavigation": false,
+        "type": "mcp-oauth",
+      },
+      "role": "user-request",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+]
+`;
+
+exports[`an MCP server that needs a login > asks before answering 2`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:5>",
+      "parent": "<id:6>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "args": {
+        "key": "k",
+      },
+      "toolCallId": "call_1",
+      "toolId": "<id:4>",
+      "toolName": "Vault__lookup",
+      "type": "tool-call",
+    },
+    "type": "part",
+  },
+  {
+    "finishReason": "tool-calls",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:7>",
+      "parent": "<id:5>",
+      "parts": [],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "result": {
+        "type": "content",
+        "value": [
+          {
+            "text": "value of k",
+            "type": "text",
+          },
+        ],
+      },
+      "toolCallId": "call_1",
+      "toolName": "Vault__lookup",
+      "type": "tool-result",
+    },
+    "type": "part",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:8>",
+      "parent": "<id:7>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "text": "",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "text": "Done",
+    "type": "text",
+  },
+  {
+    "finishReason": "stop",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+]
+`;
+
+exports[`an MCP server that needs a login > asks only when the model needs the server, in lazy mode 1`] = `
+{
+  "conversationId": "<id:2>",
+  "id": "<id:1>",
+  "parent": "<id:3>",
+  "request": {
+    "authorizationUrl": "<origin>/api/mcp/oauth/start?toolId=<id:4>",
+    "pendingAction": {
+      "result": {
+        "type": "json",
+        "value": {
+          "status": "ok",
+        },
+      },
+      "toolCall": {
+        "args": {},
+        "toolCallId": "call_1",
+        "toolName": "Vault__enable",
+      },
+    },
+    "status": "missing",
+    "toolId": "<id:4>",
+    "toolName": "Vault",
+    "topLevelNavigation": false,
+    "type": "mcp-oauth",
+  },
+  "role": "user-request",
+  "sentAt": "<date>",
+}
+`;
+
+exports[`an MCP server that needs a login > asks only when the model needs the server, in lazy mode 2`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:5>",
+      "parent": "<id:6>",
+      "parts": [],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "result": {
+        "type": "json",
+        "value": {
+          "status": "ok",
+        },
+      },
+      "toolCallId": "call_1",
+      "toolName": "Vault__enable",
+      "type": "tool-result",
+    },
+    "type": "part",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:7>",
+      "parent": "<id:5>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "args": {
+        "key": "k",
+      },
+      "toolCallId": "call_1",
+      "toolId": "<id:4>",
+      "toolName": "Vault__lookup",
+      "type": "tool-call",
+    },
+    "type": "part",
+  },
+  {
+    "finishReason": "tool-calls",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:8>",
+      "parent": "<id:7>",
+      "parts": [],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "result": {
+        "type": "content",
+        "value": [
+          {
+            "text": "value of k",
+            "type": "text",
+          },
+        ],
+      },
+      "toolCallId": "call_1",
+      "toolName": "Vault__lookup",
+      "type": "tool-result",
+    },
+    "type": "part",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:9>",
+      "parent": "<id:8>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "text": "",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "text": "Done",
+    "type": "text",
+  },
+  {
+    "finishReason": "stop",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+]
+`;
+
+exports[`an MCP server that needs a login > asks only when the model needs the server, in lazy mode 3`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:11>",
+      "id": "<id:10>",
+      "parent": "<id:12>",
+      "parts": [],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "result": {
+        "type": "error-text",
+        "value": "MCP authentication was denied.",
+      },
+      "toolCallId": "call_1",
+      "toolName": "Vault__enable",
+      "type": "tool-result",
+    },
+    "type": "part",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:11>",
+      "id": "<id:13>",
+      "parent": "<id:10>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "text": "",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "text": "Done",
+    "type": "text",
+  },
+  {
+    "finishReason": "stop",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+]
+`;
+
+exports[`an MCP server that needs a login > does not ask when the login server is down 1`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:1>",
+      "parent": "<id:3>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "text": "",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "text": "No ",
+    "type": "text",
+  },
+  {
+    "text": "tool ",
+    "type": "text",
+  },
+  {
+    "text": "called ",
+    "type": "text",
+  },
+  {
+    "text": "lookup",
+    "type": "text",
+  },
+  {
+    "finishReason": "stop",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+]
+`;
+
+exports[`an MCP server that needs a login > renews an expired token 1`] = `
+{
+  "client_id": "client",
+  "grant_type": "refresh_token",
+  "resource": "<upstream>/mcp",
+}
+`;
+
+exports[`an MCP server that needs a login > reports a refused login 1`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:1>",
+      "parent": "<id:3>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "error": "MCP authentication was denied.",
+      "type": "error",
+    },
+    "type": "part",
+  },
+]
+`;

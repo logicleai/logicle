@@ -1,0 +1,707 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`'chat' > refuses a deleted assistant 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "This assistant has been deleted",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 403,
+}
+`;
+
+exports[`'chat' > refuses an assistant that is no longer shared 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "You no longer have access to this assistant",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 403,
+}
+`;
+
+exports[`'chat' > refuses the files of another user 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Message references files that are not accessible to the current user",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 403,
+}
+`;
+
+exports[`'chat' > reports an assistant whose model no longer exists 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "<id:3>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "Internal error",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'chat' > uses the key of the user when the administrator asks for one 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "<id:3>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "This backend requires your API key. Add it in Settings > API Keys.",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'chat' > uses the key of the user when the administrator asks for one 2`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:5>",
+          "id": "<id:4>",
+          "parent": "<id:6>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "Your saved API key could not be decrypted. Please re-enter it in Settings > API Keys.",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`'responses API' > refuses a deleted assistant 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Trying to create a conversation with an inaccessible assistant",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/v1/responses",
+  "status": 403,
+}
+`;
+
+exports[`'responses API' > refuses an assistant that is no longer shared 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Trying to create a conversation with an inaccessible assistant",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/v1/responses",
+  "status": 403,
+}
+`;
+
+exports[`'responses API' > refuses the files of another user 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Message references files that are not accessible to the current user",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/v1/responses",
+  "status": 403,
+}
+`;
+
+exports[`'responses API' > reports an assistant whose model no longer exists 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Internal server error",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/v1/responses",
+  "status": 500,
+}
+`;
+
+exports[`'responses API' > uses the key of the user when the administrator asks for one 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "This backend requires your API key. Add it in Settings > API Keys.",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/v1/responses",
+  "status": 400,
+}
+`;
+
+exports[`'responses API' > uses the key of the user when the administrator asks for one 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "Your saved API key could not be decrypted. Please re-enter it in Settings > API Keys.",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/v1/responses",
+  "status": 400,
+}
+`;
+
+exports[`starting a run > needs a conversation 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Trying to add a message to a non existing conversation with id unknown",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat/runs",
+  "status": 400,
+}
+`;
+
+exports[`starting a run > needs a message of the user 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "A chat run can only be started with a user message or a response to a pending request",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat/runs",
+  "status": 400,
+}
+`;
+
+exports[`starting a run > needs a request to answer to 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Response does not target a valid pending request",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat/runs",
+  "status": 400,
+}
+`;
+
+exports[`starting a run > needs an identifier that is free 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Internal server error",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat/runs",
+  "status": 500,
+}
+`;
+
+exports[`stopping a run > keeps what the model had written 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "A chat run is already active for this conversation",
+      "values": {
+        "runId": "<id:1>",
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat/runs",
+  "status": 409,
+}
+`;
+
+exports[`stopping a run > keeps what the model had written 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "A chat run is already active for this conversation",
+      "values": {
+        "runId": "<id:1>",
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 409,
+}
+`;
+
+exports[`stopping a run > keeps what the model had written 3`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:3>",
+          "id": "<id:2>",
+          "parent": "<id:4>",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Once ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "upon ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "a ",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "text": "time ",
+        "type": "text",
+      },
+      "id": "6",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/chat/runs/<id:1>/events",
+  "status": 200,
+}
+`;
+
+exports[`stopping a run > keeps what the model had written 4`] = `
+{
+  "body": [
+    {
+      "attachments": [],
+      "content": "Tell me a story",
+      "conversationId": "<id:3>",
+      "id": "<id:4>",
+      "parent": null,
+      "role": "user",
+      "sentAt": "<date>",
+    },
+    {
+      "conversationId": "<id:3>",
+      "id": "<id:2>",
+      "parent": "<id:4>",
+      "parts": [
+        {
+          "text": "Once upon a time ",
+          "type": "text",
+        },
+      ],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/<id:3>/messages",
+  "status": 200,
+}
+`;
+
+exports[`stopping a run > keeps what the model had written 5`] = `
+{
+  "body": {
+    "completedAt": "<date>",
+    "conversationId": "<id:3>",
+    "createdAt": "<date>",
+    "error": "Chat run was aborted",
+    "id": "<id:1>",
+    "lastEventSequence": 6,
+    "ownerId": "<alice>",
+    "requestMessageId": "<id:4>",
+    "status": "stopped",
+    "stopRequestedAt": "<date>",
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat/runs/<id:1>/stop",
+  "status": 200,
+}
+`;
+
+exports[`stopping a run > waits for a tool that is running 1`] = `
+{
+  "body": [
+    {
+      "attachments": [],
+      "content": "{"call":"fetch","args":{}}",
+      "conversationId": "<id:2>",
+      "id": "<id:1>",
+      "parent": null,
+      "role": "user",
+      "sentAt": "<date>",
+    },
+    {
+      "conversationId": "<id:2>",
+      "finishReason": "tool-calls",
+      "id": "<id:4>",
+      "parent": "<id:1>",
+      "parts": [
+        {
+          "args": {},
+          "toolCallId": "call_1",
+          "toolId": "<id:3>",
+          "toolName": "files__fetch",
+          "type": "tool-call",
+        },
+      ],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    {
+      "conversationId": "<id:2>",
+      "id": "<id:5>",
+      "parent": "<id:4>",
+      "parts": [
+        {
+          "result": {
+            "type": "json",
+            "value": "done",
+          },
+          "toolCallId": "call_1",
+          "toolName": "files__fetch",
+          "type": "tool-result",
+        },
+      ],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/<id:2>/messages",
+  "status": 200,
+}
+`;
+
+exports[`the responses API > refuses an unknown starting point 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No such assistant",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/v1/responses",
+  "status": 400,
+}
+`;
+
+exports[`the responses API > refuses an unknown starting point 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "No such previous response",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/v1/responses",
+  "status": 400,
+}
+`;
+
+exports[`the responses API > refuses an unknown starting point 3`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [],
+        "assistant": {
+          "_errors": [
+            "Provide exactly one of \`assistant\` or \`previous_response\`.",
+          ],
+        },
+        "previous_response": {
+          "_errors": [
+            "Provide exactly one of \`assistant\` or \`previous_response\`.",
+          ],
+        },
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/v1/responses",
+  "status": 400,
+}
+`;
+
+exports[`the responses API > refuses the conversation of another user 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Trying to add a message to a non owned conversation",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/v1/responses",
+  "status": 403,
+}
+`;
+
+exports[`the responses API > reports a failure of the model 1`] = `
+{
+  "body": {
+    "id": "<id:1>",
+    "parts": [],
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/v1/responses",
+  "status": 200,
+}
+`;
+
+exports[`the responses API > returns the files of the tools 1`] = `
+{
+  "body": {
+    "id": "<id:1>",
+    "parts": [
+      {
+        "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=",
+        "type": "image",
+      },
+      {
+        "text": "Done",
+        "type": "text",
+      },
+    ],
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/v1/responses",
+  "status": 200,
+}
+`;
+
+exports[`the responses API > returns the files of the tools 2`] = `
+{
+  "body": {
+    "id": "<id:2>",
+    "parts": [
+      {
+        "file": "data:application/pdf;base64,JVBERi0xLjQ=",
+        "type": "file",
+      },
+      {
+        "text": "Done",
+        "type": "text",
+      },
+    ],
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/v1/responses",
+  "status": 200,
+}
+`;

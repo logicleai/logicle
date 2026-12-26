@@ -149,6 +149,16 @@ describe('OIDC login', () => {
     expect((await world.admin.get(`/api/users/${id}`)).json().email).toBe('only-subject')
   })
 
+  it('refuses a disabled user', async () => {
+    const claims = { sub: 'd', email: 'disabled@example.com' }
+    const { id } = await nameAfter(claims)
+    const disabled = await world.admin.patch(`/api/users/${id}`, { enabled: false })
+    expect(disabled.status, disabled.text).toBeLessThan(300)
+    const { client, reply } = await logInAs(claims)
+    expectReply(world, reply, 403)
+    expect((await client.get('/api/me/profile')).status).toBe(401)
+  })
+
   it('rejects a forged state', async () => {
     const { client } = await begin()
     expectReply(world, await client.get('/api/oauth/oidc?code=code-1&state=forged'), 400)
@@ -194,6 +204,34 @@ describe('SAML login', () => {
     expect((await client.get('/api/me/profile')).json().email).toBe('ivan@example.com')
     // The login attempt is consumed: replaying it must not open another session.
     expectReply(world, await submit(client, response, relayState), 400)
+  })
+
+  it('reads the attributes of each kind of provider', async () => {
+    const { origin } = world.backend
+    const microsoft = 'http://schemas.xmlsoap.org/ws/2005/05/identity/claims'
+    const kinds: Record<string, string>[] = [
+      { mail: 'mail@example.com', displayName: 'By Mail' },
+      {
+        [`${microsoft}/emailaddress`]: 'adfs@example.com',
+        [`${microsoft}/givenname`]: 'Grace',
+        [`${microsoft}/surname`]: 'Hopper',
+      },
+      { email: 'not an address' },
+    ]
+    const names: unknown[] = []
+    for (const attributes of kinds) {
+      const { client, location } = await begin()
+      const response = signSamlResponse(tls, { origin, email: 'nameid@example.com', attributes })
+      const relayState = location.searchParams.get('RelayState') as string
+      expect((await submit(client, response, relayState)).status).toBe(303)
+      const { name, email } = (await client.get('/api/me/profile')).json()
+      names.push([name, email])
+    }
+    expect(names).toEqual([
+      ['By Mail', 'mail@example.com'],
+      ['Grace Hopper', 'adfs@example.com'],
+      ['nameid', 'nameid@example.com'],
+    ])
   })
 
   it('rejects tampered, misdirected and unsolicited assertions', async () => {

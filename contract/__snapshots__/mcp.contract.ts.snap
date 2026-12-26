@@ -1,0 +1,280 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MCP over SSE > calls a tool 1`] = `
+{
+  "messages": [
+    {
+      "authorization": "Bearer sse-token",
+      "body": {
+        "id": 0,
+        "jsonrpc": "2.0",
+        "method": "initialize",
+        "params": {
+          "capabilities": {},
+          "clientInfo": {
+            "name": "example-client",
+            "version": "1.0.0",
+          },
+          "protocolVersion": "2025-11-25",
+        },
+      },
+    },
+    {
+      "authorization": "Bearer sse-token",
+      "body": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized",
+      },
+    },
+    {
+      "authorization": "Bearer sse-token",
+      "body": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+      },
+    },
+    {
+      "authorization": "Bearer sse-token",
+      "body": {
+        "id": 2,
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "_meta": {
+            "logicle/conversationId": "<id:1>",
+            "logicle/messageId": "<id:2>",
+            "logicle/userId": "<alice>",
+          },
+          "arguments": {
+            "key": "k",
+          },
+          "name": "lookup",
+        },
+      },
+    },
+  ],
+  "output": [
+    {
+      "text": "value of k",
+      "type": "input_text",
+    },
+  ],
+}
+`;
+
+exports[`MCP over SSE > connects again after a dropped connection 1`] = `
+[
+  [
+    {
+      "text": "value of a",
+      "type": "input_text",
+    },
+  ],
+  [
+    {
+      "text": "value of b",
+      "type": "input_text",
+    },
+  ],
+]
+`;
+
+exports[`MCP over standard input and output > starts the declared command 1`] = `
+{
+  "arguments": [
+    "one",
+    "two words",
+  ],
+}
+`;
+
+exports[`MCP over standard input and output > survives a crash of the process 1`] = `"MCP error -32000: Connection closed"`;
+
+exports[`a sandboxed MCP server > gives files to the user 1`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:1>",
+      "parent": "<id:3>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "args": {
+        "text": "made è",
+      },
+      "toolCallId": "call_1",
+      "toolId": "sandboxed",
+      "toolName": "Sandboxed__publish_file",
+      "type": "tool-call",
+    },
+    "type": "part",
+  },
+  {
+    "finishReason": "tool-calls",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:4>",
+      "parent": "<id:1>",
+      "parts": [],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "result": {
+        "type": "content",
+        "value": [
+          {
+            "text": "{"header":{"type":"artifact","requestId":"r2"}}",
+            "type": "text",
+          },
+          {
+            "id": "<id:5>",
+            "mimetype": "text/plain",
+            "name": "made.txt",
+            "size": 7,
+            "type": "file",
+          },
+        ],
+      },
+      "toolCallId": "call_1",
+      "toolName": "Sandboxed__publish_file",
+      "type": "tool-result",
+    },
+    "type": "part",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:6>",
+      "parent": "<id:4>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "text": "",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "text": "Done",
+    "type": "text",
+  },
+  {
+    "finishReason": "stop",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+]
+`;
+
+exports[`a sandboxed MCP server > has a directory and a process for each conversation 1`] = `
+{
+  "arguments": [
+    "one",
+    "two words",
+  ],
+  "directory": "<directory>/sandboxes/<conversation>",
+  "environment": {
+    "FAKE_SETTING": "on",
+    "HOME": "<directory>/sandboxes/<conversation>/home",
+    "LANG": "C.UTF-8",
+    "LOGICLE_FILE_BRIDGE_FD": "3",
+    "LOGICLE_MCP_SANDBOX": "1",
+    "MCP_SANDBOX_DIR": "<directory>/sandboxes/<conversation>",
+    "TMPDIR": "<directory>/sandboxes/<conversation>/tmp",
+  },
+}
+`;
+
+exports[`a sandboxed MCP server > reads only the files of the user 1`] = `
+[
+  {
+    "content": "perché no?",
+    "header": {
+      "mimeType": "text/plain",
+      "name": "own.txt",
+      "requestId": "r1",
+      "size": 11,
+      "type": "file",
+    },
+  },
+  {
+    "header": {
+      "message": "File access denied",
+      "requestId": "r1",
+      "type": "error",
+    },
+  },
+  {
+    "header": {
+      "message": "File access denied",
+      "requestId": "r1",
+      "type": "error",
+    },
+  },
+  {
+    "header": {
+      "message": "Invalid file request",
+      "requestId": "r1",
+      "type": "error",
+    },
+  },
+]
+`;
+
+exports[`the context sent with a call > names the conversation, the user and the shared workspaces 1`] = `
+{
+  "_meta": {
+    "logicle/conversationId": "<conversation>",
+    "logicle/messageId": "<id:1>",
+    "logicle/userId": "<alice>",
+    "logicle/workspaceMemberships": [
+      {
+        "role": "EDITOR",
+        "workspaceId": "<shared workspace>",
+      },
+    ],
+  },
+  "arguments": {
+    "key": "k",
+  },
+  "name": "lookup",
+}
+`;

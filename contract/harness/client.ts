@@ -57,6 +57,8 @@ export class Client {
       method,
       headers,
       body: options.json !== undefined ? JSON.stringify(options.json) : options.body,
+      // Needed to send a stream, and not yet in the type of the options.
+      ...{ duplex: 'half' },
       redirect: 'manual',
       signal: options.signal ?? AbortSignal.timeout(30_000),
     })
