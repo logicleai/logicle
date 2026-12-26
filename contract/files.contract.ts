@@ -125,6 +125,15 @@ describe.each([
     )
   })
 
+  it('keep their own type when their bytes were already stored with another one', async () => {
+    const markup = '<p>same bytes, other type</p>'
+    await uploadFile(world.bob, 'first.html', 'text/html', markup)
+    const id = await uploadFile(world.alice, 'second.txt', 'text/plain', markup)
+    expect((await world.alice.get(`/api/files/${id}`)).json().type).toBe('text/plain')
+    const content = await world.alice.get(`/api/files/${id}/content`)
+    expect(content.headers.get('content-type')).toContain('text/plain')
+  })
+
   it('are analysed after upload', async () => {
     const bytes = sample('basic-text.pdf')
     const id = await uploadFile(world.alice, 'basic.pdf', 'application/pdf', bytes)

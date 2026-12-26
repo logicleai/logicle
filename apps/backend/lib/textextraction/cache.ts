@@ -17,7 +17,8 @@ const cacheExtractedText = (key: string, text: string): string | undefined => {
 
 export const cachingExtractor = {
   extractFromFile: async (fileEntry: FileDbRow) => {
-    const key = `path:${fileEntry.path}`
+    // Files with the same bytes share the path, but their type decides how they are read.
+    const key = `path:${fileEntry.path}:${fileEntry.type}`
     const cached = extractedTextCache.get(key)
     if (cached) {
       return cached
