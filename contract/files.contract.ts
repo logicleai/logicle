@@ -1,19 +1,74 @@
-import { readFileSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
+import path from 'node:path'
+import { afterAll, beforeEach, describe, expect, it } from 'vitest'
 import { eventually, PNG_DATA_URI, uploadFile } from './harness/fixtures'
+import { startObjectStore } from './harness/objectStore'
+import { temporaryRoot } from './harness/paths'
 import { expectReply, expectRows, useWorld } from './harness/world'
 
 const sample = (name: string) =>
   readFileSync(new URL(`../apps/backend/scripts/data/${name}`, import.meta.url))
 
+const encryption = { FILE_STORAGE_ENCRYPTION_ENABLE: '1', FILE_STORAGE_ENCRYPTION_KEY: 'file-key' }
+const cacheDir = mkdtempSync(path.join(temporaryRoot, 'logicle-contract-cache-'))
+const bucket = await startObjectStore('contract-bucket')
+const s3 = {
+  FILE_STORAGE_LOCATION: 's3://contract-bucket',
+  AWS_ENDPOINT_URL: bucket.origin,
+  AWS_DEFAULT_REGION: 'eu-west-1',
+  AWS_ACCESS_KEY_ID: 'access-key',
+  AWS_SECRET_ACCESS_KEY: 'secret-key',
+}
+// The cases share the bucket, one after the other, each with a new database.
+beforeEach(() => bucket.objects.clear())
+
+afterAll(async () => {
+  await bucket.close()
+  rmSync(cacheDir, { recursive: true, force: true })
+})
+
+/** Everything the storage holds, wherever it is. */
+const storedObjects = (dataDir: string): Buffer[] => {
+  const files = path.join(dataDir, 'files')
+  if (!existsSync(files)) return [...bucket.objects.values()]
+  return readdirSync(files, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => readFileSync(path.join(entry.parentPath, entry.name)))
+}
+
 describe.each([
   ['plain', {}],
+  ['encrypted', encryption],
+  ['PGP encrypted', { ...encryption, FILE_STORAGE_ENCRYPTION_PROVIDER: 'pgp' }],
+  ['S3', s3],
+  ['encrypted S3', { ...s3, ...encryption }],
   [
-    'encrypted',
-    { FILE_STORAGE_ENCRYPTION_ENABLE: '1', FILE_STORAGE_ENCRYPTION_KEY: 'contract-file-key' },
+    'disk-cached S3',
+    { ...s3, FILE_STORAGE_DISK_CACHE_DIR: cacheDir, FILE_STORAGE_DISK_CACHE_SIZE_MB: '50' },
   ],
+  ['memory-cached', { FILE_STORAGE_CACHE_SIZE_MB: '50' }],
 ])('files in %s storage', (_name, env: Record<string, string>) => {
   const world = useWorld(env)
+
+  it('are encrypted only when configured', async () => {
+    const before = storedObjects(world.backend.dataDir).length
+    const secret = 'a recognizable sentence that must not be readable'
+    const id = await uploadFile(world.alice, 'secret.txt', 'text/plain', secret)
+    for (let read = 0; read < 2; read++) {
+      expect((await world.alice.get(`/api/files/${id}/content`)).text).toBe(secret)
+    }
+    const stored = storedObjects(world.backend.dataDir)
+    expect(stored).toHaveLength(before + 1)
+    const readable = stored.some((content) => content.includes(secret))
+    expect(readable).toBe(!env.FILE_STORAGE_ENCRYPTION_ENABLE)
+  })
+
+  it('may exceed the size of one upload part', async () => {
+    const content = Buffer.alloc(6 * 1024 * 1024 + 7, 'large file ')
+    const id = await uploadFile(world.alice, 'large.bin', 'application/octet-stream', content)
+    const reply = await world.alice.get(`/api/files/${id}/content`)
+    expect(Buffer.from(reply.bytes).equals(content)).toBe(true)
+  })
 
   it('round-trip byte for byte', async () => {
     // Crosses several encryption chunks and is not a multiple of any block size.
@@ -30,8 +85,11 @@ describe.each([
       ['bytes=-5', 299_996, 300_001],
     ] as const) {
       const part = await world.alice.get(`/api/files/${id}/content`, { headers: { range } })
-      expect(part.status, range).toBe(206)
-      expect(Buffer.from(part.bytes).equals(Buffer.from(content.slice(from, to))), range).toBe(true)
+      // A PGP stream cannot be read from the middle: the server sends all of it.
+      const isWhole = env.FILE_STORAGE_ENCRYPTION_PROVIDER === 'pgp'
+      expect(part.status, range).toBe(isWhole ? 200 : 206)
+      const expected = Buffer.from(isWhole ? content : content.slice(from, to))
+      expect(Buffer.from(part.bytes).equals(expected), range).toBe(true)
     }
     const beyond = { headers: { range: 'bytes=400000-' } }
     const outside = await world.alice.get(`/api/files/${id}/content`, beyond)
@@ -43,7 +101,8 @@ describe.each([
     expectReply(world, await world.alice.get(`/api/files/${id}`), 200)
     expectReply(world, await world.alice.get(`/api/files/${id}/content`), 200)
     const partial = { headers: { range: 'bytes=0-4' } }
-    expectReply(world, await world.alice.get(`/api/files/${id}/content`, partial), 206)
+    const partialReply = await world.alice.get(`/api/files/${id}/content`, partial)
+    expectReply(world, partialReply, env.FILE_STORAGE_ENCRYPTION_PROVIDER === 'pgp' ? 200 : 206)
     for (const suffix of ['', '/content', '/analysis']) {
       const reply = await world.bob.get(`/api/files/${id}${suffix}`)
       expect(reply.status, suffix).toBeGreaterThanOrEqual(400)

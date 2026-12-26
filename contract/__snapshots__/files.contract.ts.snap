@@ -1,5 +1,787 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`files in PGP encrypted storage > are analysed after upload 1`] = `
+{
+  "body": {
+    "analyzerVersion": 2,
+    "createdAt": "<date>",
+    "error": null,
+    "fileId": "<id:1>",
+    "kind": "pdf",
+    "payload": {
+      "contentMode": "text",
+      "extractedTextPath": "<id:2>-basic-pdf.analysis-v2.txt",
+      "hasExtractableText": true,
+      "imagePageCount": 0,
+      "kind": "pdf",
+      "mimeType": "application/pdf",
+      "pageCount": 1,
+      "sizeBytes": 74656,
+      "textCharCount": 915,
+      "visionPageCount": 0,
+    },
+    "status": "ready",
+    "updatedAt": "<date>",
+    "warnings": [],
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/analysis",
+  "status": 200,
+}
+`;
+
+exports[`files in PGP encrypted storage > are described and kept private 1`] = `
+{
+  "body": {
+    "blob": {
+      "contentHash": "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9",
+      "createdAt": "<date>",
+      "encryption": "pgp",
+      "id": "<id:3>",
+      "size": 11,
+    },
+    "createdAt": "<date>",
+    "id": "<id:1>",
+    "name": "è un file.txt",
+    "owner": {
+      "ownerId": "<alice>",
+      "ownerName": "Alice",
+      "ownerType": "USER",
+    },
+    "path": "<id:2>--un-file-txt",
+    "type": "text/plain",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`files in PGP encrypted storage > are described and kept private 2`] = `
+{
+  "body": "hello world",
+  "headers": {
+    "accept-ranges": "none",
+    "content-disposition": "attachment; filename="è un file.txt"",
+    "content-type": "text/plain",
+    "x-content-type-options": "nosniff",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 200,
+}
+`;
+
+exports[`files in PGP encrypted storage > are described and kept private 3`] = `
+{
+  "body": "hello world",
+  "headers": {
+    "accept-ranges": "none",
+    "content-disposition": "attachment; filename="è un file.txt"",
+    "content-type": "text/plain",
+    "x-content-type-options": "nosniff",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 200,
+}
+`;
+
+exports[`files in PGP encrypted storage > are described and kept private 4`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>",
+  "status": 403,
+}
+`;
+
+exports[`files in PGP encrypted storage > are described and kept private 5`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 403,
+}
+`;
+
+exports[`files in PGP encrypted storage > are described and kept private 6`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/analysis",
+  "status": 403,
+}
+`;
+
+exports[`files in PGP encrypted storage > list images 1`] = `
+{
+  "body": [],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/images",
+  "status": 200,
+}
+`;
+
+exports[`files in PGP encrypted storage > list images 2`] = `
+{
+  "body": [],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/images",
+  "status": 200,
+}
+`;
+
+exports[`files in PGP encrypted storage > round-trip byte for byte 1`] = `
+{
+  "body": "<300001 bytes>",
+  "headers": {
+    "accept-ranges": "none",
+    "content-disposition": "attachment; filename="data.bin"",
+    "content-type": "application/octet-stream",
+    "x-content-type-options": "nosniff",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 200,
+}
+`;
+
+exports[`files in PGP encrypted storage > share storage between identical uploads 1`] = `
+[
+  {
+    "contentHash": "a636bd7cd42060a4d07fa1bfbcc010eb7794c2ba721e1e3e4c20335a15b66eaf",
+    "encryption": "pgp",
+    "name": "one.txt",
+    "size": 12,
+  },
+  {
+    "contentHash": "a636bd7cd42060a4d07fa1bfbcc010eb7794c2ba721e1e3e4c20335a15b66eaf",
+    "encryption": "pgp",
+    "name": "two.txt",
+    "size": 12,
+  },
+]
+`;
+
+exports[`files in S3 storage > are analysed after upload 1`] = `
+{
+  "body": {
+    "analyzerVersion": 2,
+    "createdAt": "<date>",
+    "error": null,
+    "fileId": "<id:1>",
+    "kind": "pdf",
+    "payload": {
+      "contentMode": "text",
+      "extractedTextPath": "<id:2>-basic-pdf.analysis-v2.txt",
+      "hasExtractableText": true,
+      "imagePageCount": 0,
+      "kind": "pdf",
+      "mimeType": "application/pdf",
+      "pageCount": 1,
+      "sizeBytes": 74656,
+      "textCharCount": 915,
+      "visionPageCount": 0,
+    },
+    "status": "ready",
+    "updatedAt": "<date>",
+    "warnings": [],
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/analysis",
+  "status": 200,
+}
+`;
+
+exports[`files in S3 storage > are described and kept private 1`] = `
+{
+  "body": {
+    "blob": null,
+    "createdAt": "<date>",
+    "id": "<id:1>",
+    "name": "è un file.txt",
+    "owner": {
+      "ownerId": "<alice>",
+      "ownerName": "Alice",
+      "ownerType": "USER",
+    },
+    "path": "<id:2>--un-file-txt",
+    "type": "text/plain",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`files in S3 storage > are described and kept private 2`] = `
+{
+  "body": "hello world",
+  "headers": {
+    "accept-ranges": "bytes",
+    "content-disposition": "attachment; filename="è un file.txt"",
+    "content-type": "text/plain",
+    "x-content-type-options": "nosniff",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 200,
+}
+`;
+
+exports[`files in S3 storage > are described and kept private 3`] = `
+{
+  "body": "hello",
+  "headers": {
+    "accept-ranges": "bytes",
+    "content-disposition": "attachment; filename="è un file.txt"",
+    "content-range": "bytes 0-4/11",
+    "content-type": "text/plain",
+    "x-content-type-options": "nosniff",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 206,
+}
+`;
+
+exports[`files in S3 storage > are described and kept private 4`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>",
+  "status": 403,
+}
+`;
+
+exports[`files in S3 storage > are described and kept private 5`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 403,
+}
+`;
+
+exports[`files in S3 storage > are described and kept private 6`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/analysis",
+  "status": 403,
+}
+`;
+
+exports[`files in S3 storage > list images 1`] = `
+{
+  "body": [],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/images",
+  "status": 200,
+}
+`;
+
+exports[`files in S3 storage > list images 2`] = `
+{
+  "body": [],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/images",
+  "status": 200,
+}
+`;
+
+exports[`files in S3 storage > round-trip byte for byte 1`] = `
+{
+  "body": null,
+  "headers": {
+    "content-range": "bytes */300001",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 416,
+}
+`;
+
+exports[`files in S3 storage > share storage between identical uploads 1`] = `
+[
+  {
+    "contentHash": "a636bd7cd42060a4d07fa1bfbcc010eb7794c2ba721e1e3e4c20335a15b66eaf",
+    "encryption": null,
+    "name": "one.txt",
+    "size": 12,
+  },
+  {
+    "contentHash": "a636bd7cd42060a4d07fa1bfbcc010eb7794c2ba721e1e3e4c20335a15b66eaf",
+    "encryption": null,
+    "name": "two.txt",
+    "size": 12,
+  },
+]
+`;
+
+exports[`files in disk-cached S3 storage > are analysed after upload 1`] = `
+{
+  "body": {
+    "analyzerVersion": 2,
+    "createdAt": "<date>",
+    "error": null,
+    "fileId": "<id:1>",
+    "kind": "pdf",
+    "payload": {
+      "contentMode": "text",
+      "extractedTextPath": "<id:2>-basic-pdf.analysis-v2.txt",
+      "hasExtractableText": true,
+      "imagePageCount": 0,
+      "kind": "pdf",
+      "mimeType": "application/pdf",
+      "pageCount": 1,
+      "sizeBytes": 74656,
+      "textCharCount": 915,
+      "visionPageCount": 0,
+    },
+    "status": "ready",
+    "updatedAt": "<date>",
+    "warnings": [],
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/analysis",
+  "status": 200,
+}
+`;
+
+exports[`files in disk-cached S3 storage > are described and kept private 1`] = `
+{
+  "body": {
+    "blob": null,
+    "createdAt": "<date>",
+    "id": "<id:1>",
+    "name": "è un file.txt",
+    "owner": {
+      "ownerId": "<alice>",
+      "ownerName": "Alice",
+      "ownerType": "USER",
+    },
+    "path": "<id:2>--un-file-txt",
+    "type": "text/plain",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`files in disk-cached S3 storage > are described and kept private 2`] = `
+{
+  "body": "hello world",
+  "headers": {
+    "accept-ranges": "bytes",
+    "content-disposition": "attachment; filename="è un file.txt"",
+    "content-type": "text/plain",
+    "x-content-type-options": "nosniff",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 200,
+}
+`;
+
+exports[`files in disk-cached S3 storage > are described and kept private 3`] = `
+{
+  "body": "hello",
+  "headers": {
+    "accept-ranges": "bytes",
+    "content-disposition": "attachment; filename="è un file.txt"",
+    "content-range": "bytes 0-4/11",
+    "content-type": "text/plain",
+    "x-content-type-options": "nosniff",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 206,
+}
+`;
+
+exports[`files in disk-cached S3 storage > are described and kept private 4`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>",
+  "status": 403,
+}
+`;
+
+exports[`files in disk-cached S3 storage > are described and kept private 5`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 403,
+}
+`;
+
+exports[`files in disk-cached S3 storage > are described and kept private 6`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/analysis",
+  "status": 403,
+}
+`;
+
+exports[`files in disk-cached S3 storage > list images 1`] = `
+{
+  "body": [],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/images",
+  "status": 200,
+}
+`;
+
+exports[`files in disk-cached S3 storage > list images 2`] = `
+{
+  "body": [],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/images",
+  "status": 200,
+}
+`;
+
+exports[`files in disk-cached S3 storage > round-trip byte for byte 1`] = `
+{
+  "body": null,
+  "headers": {
+    "content-range": "bytes */300001",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 416,
+}
+`;
+
+exports[`files in disk-cached S3 storage > share storage between identical uploads 1`] = `
+[
+  {
+    "contentHash": "a636bd7cd42060a4d07fa1bfbcc010eb7794c2ba721e1e3e4c20335a15b66eaf",
+    "encryption": null,
+    "name": "one.txt",
+    "size": 12,
+  },
+  {
+    "contentHash": "a636bd7cd42060a4d07fa1bfbcc010eb7794c2ba721e1e3e4c20335a15b66eaf",
+    "encryption": null,
+    "name": "two.txt",
+    "size": 12,
+  },
+]
+`;
+
+exports[`files in encrypted S3 storage > are analysed after upload 1`] = `
+{
+  "body": {
+    "analyzerVersion": 2,
+    "createdAt": "<date>",
+    "error": null,
+    "fileId": "<id:1>",
+    "kind": "pdf",
+    "payload": {
+      "contentMode": "text",
+      "extractedTextPath": "<id:2>-basic-pdf.analysis-v2.txt",
+      "hasExtractableText": true,
+      "imagePageCount": 0,
+      "kind": "pdf",
+      "mimeType": "application/pdf",
+      "pageCount": 1,
+      "sizeBytes": 74656,
+      "textCharCount": 915,
+      "visionPageCount": 0,
+    },
+    "status": "ready",
+    "updatedAt": "<date>",
+    "warnings": [],
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/analysis",
+  "status": 200,
+}
+`;
+
+exports[`files in encrypted S3 storage > are described and kept private 1`] = `
+{
+  "body": {
+    "blob": {
+      "contentHash": "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9",
+      "createdAt": "<date>",
+      "encryption": "aead",
+      "id": "<id:3>",
+      "size": 11,
+    },
+    "createdAt": "<date>",
+    "id": "<id:1>",
+    "name": "è un file.txt",
+    "owner": {
+      "ownerId": "<alice>",
+      "ownerName": "Alice",
+      "ownerType": "USER",
+    },
+    "path": "<id:2>--un-file-txt",
+    "type": "text/plain",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`files in encrypted S3 storage > are described and kept private 2`] = `
+{
+  "body": "hello world",
+  "headers": {
+    "accept-ranges": "bytes",
+    "content-disposition": "attachment; filename="è un file.txt"",
+    "content-type": "text/plain",
+    "x-content-type-options": "nosniff",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 200,
+}
+`;
+
+exports[`files in encrypted S3 storage > are described and kept private 3`] = `
+{
+  "body": "hello",
+  "headers": {
+    "accept-ranges": "bytes",
+    "content-disposition": "attachment; filename="è un file.txt"",
+    "content-range": "bytes 0-4/11",
+    "content-type": "text/plain",
+    "x-content-type-options": "nosniff",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 206,
+}
+`;
+
+exports[`files in encrypted S3 storage > are described and kept private 4`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>",
+  "status": 403,
+}
+`;
+
+exports[`files in encrypted S3 storage > are described and kept private 5`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 403,
+}
+`;
+
+exports[`files in encrypted S3 storage > are described and kept private 6`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/analysis",
+  "status": 403,
+}
+`;
+
+exports[`files in encrypted S3 storage > list images 1`] = `
+{
+  "body": [],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/images",
+  "status": 200,
+}
+`;
+
+exports[`files in encrypted S3 storage > list images 2`] = `
+{
+  "body": [],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/images",
+  "status": 200,
+}
+`;
+
+exports[`files in encrypted S3 storage > round-trip byte for byte 1`] = `
+{
+  "body": null,
+  "headers": {
+    "content-range": "bytes */300001",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 416,
+}
+`;
+
+exports[`files in encrypted S3 storage > share storage between identical uploads 1`] = `
+[
+  {
+    "contentHash": "a636bd7cd42060a4d07fa1bfbcc010eb7794c2ba721e1e3e4c20335a15b66eaf",
+    "encryption": "aead",
+    "name": "one.txt",
+    "size": 12,
+  },
+  {
+    "contentHash": "a636bd7cd42060a4d07fa1bfbcc010eb7794c2ba721e1e3e4c20335a15b66eaf",
+    "encryption": "aead",
+    "name": "two.txt",
+    "size": 12,
+  },
+]
+`;
+
 exports[`files in encrypted storage > are analysed after upload 1`] = `
 {
   "body": {
@@ -192,6 +974,198 @@ exports[`files in encrypted storage > share storage between identical uploads 1`
   {
     "contentHash": "a636bd7cd42060a4d07fa1bfbcc010eb7794c2ba721e1e3e4c20335a15b66eaf",
     "encryption": "aead",
+    "name": "two.txt",
+    "size": 12,
+  },
+]
+`;
+
+exports[`files in memory-cached storage > are analysed after upload 1`] = `
+{
+  "body": {
+    "analyzerVersion": 2,
+    "createdAt": "<date>",
+    "error": null,
+    "fileId": "<id:1>",
+    "kind": "pdf",
+    "payload": {
+      "contentMode": "text",
+      "extractedTextPath": "<id:2>-basic-pdf.analysis-v2.txt",
+      "hasExtractableText": true,
+      "imagePageCount": 0,
+      "kind": "pdf",
+      "mimeType": "application/pdf",
+      "pageCount": 1,
+      "sizeBytes": 74656,
+      "textCharCount": 915,
+      "visionPageCount": 0,
+    },
+    "status": "ready",
+    "updatedAt": "<date>",
+    "warnings": [],
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/analysis",
+  "status": 200,
+}
+`;
+
+exports[`files in memory-cached storage > are described and kept private 1`] = `
+{
+  "body": {
+    "blob": null,
+    "createdAt": "<date>",
+    "id": "<id:1>",
+    "name": "è un file.txt",
+    "owner": {
+      "ownerId": "<alice>",
+      "ownerName": "Alice",
+      "ownerType": "USER",
+    },
+    "path": "<id:2>--un-file-txt",
+    "type": "text/plain",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`files in memory-cached storage > are described and kept private 2`] = `
+{
+  "body": "hello world",
+  "headers": {
+    "accept-ranges": "bytes",
+    "content-disposition": "attachment; filename="è un file.txt"",
+    "content-type": "text/plain",
+    "x-content-type-options": "nosniff",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 200,
+}
+`;
+
+exports[`files in memory-cached storage > are described and kept private 3`] = `
+{
+  "body": "hello",
+  "headers": {
+    "accept-ranges": "bytes",
+    "content-disposition": "attachment; filename="è un file.txt"",
+    "content-range": "bytes 0-4/11",
+    "content-type": "text/plain",
+    "x-content-type-options": "nosniff",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 206,
+}
+`;
+
+exports[`files in memory-cached storage > are described and kept private 4`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>",
+  "status": 403,
+}
+`;
+
+exports[`files in memory-cached storage > are described and kept private 5`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 403,
+}
+`;
+
+exports[`files in memory-cached storage > are described and kept private 6`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/analysis",
+  "status": 403,
+}
+`;
+
+exports[`files in memory-cached storage > list images 1`] = `
+{
+  "body": [],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/images",
+  "status": 200,
+}
+`;
+
+exports[`files in memory-cached storage > list images 2`] = `
+{
+  "body": [],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/images",
+  "status": 200,
+}
+`;
+
+exports[`files in memory-cached storage > round-trip byte for byte 1`] = `
+{
+  "body": null,
+  "headers": {
+    "content-range": "bytes */300001",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 416,
+}
+`;
+
+exports[`files in memory-cached storage > share storage between identical uploads 1`] = `
+[
+  {
+    "contentHash": "a636bd7cd42060a4d07fa1bfbcc010eb7794c2ba721e1e3e4c20335a15b66eaf",
+    "encryption": null,
+    "name": "one.txt",
+    "size": 12,
+  },
+  {
+    "contentHash": "a636bd7cd42060a4d07fa1bfbcc010eb7794c2ba721e1e3e4c20335a15b66eaf",
+    "encryption": null,
     "name": "two.txt",
     "size": 12,
   },
