@@ -251,7 +251,7 @@ async function convertMcpSpecToToolFunctions(
       invoke: async (invokeParams: ToolInvokeParams) => {
         const { params, userId, conversationId } = invokeParams
         let clientToUse = client
-        let accessToken = bearerToken
+        let reconnect = () => getClient(toolParams, bearerToken, userId)
         if (isMcpStdioPluginParams(toolParams) && toolParams.sandbox) {
           if (!conversationId) {
             return {
@@ -266,12 +266,9 @@ async function convertMcpSpecToToolFunctions(
               userId,
             )
             if (sandbox) {
-              clientToUse = await getClient(
-                toolParams,
-                undefined,
-                `conversation:${conversationId}`,
-                sandbox
-              )
+              reconnect = () =>
+                getClient(toolParams, undefined, `conversation:${conversationId}`, sandbox)
+              clientToUse = await reconnect()
             }
           } catch (error) {
             logger.warn(`Failed preparing MCP sandbox for conversation ${conversationId}`, error)
@@ -306,8 +303,8 @@ async function convertMcpSpecToToolFunctions(
                   : 'MCP credentials missing or expired. Please enable the tool.',
             }
           }
-          accessToken = resolution.accessToken
-          clientToUse = await getClient(toolParams, accessToken, userId)
+          reconnect = () => getClient(toolParams, resolution.accessToken, userId)
+          clientToUse = await reconnect()
         }
 
         const requestMeta = await buildMcpRequestMeta(invokeParams)
@@ -333,7 +330,7 @@ async function convertMcpSpecToToolFunctions(
             if (attempt + 1 >= maxAttempts) break
             // The transport may have been torn down (e.g. an idle proxy closed the
             // connection mid-call); reconnect with a fresh client before retrying.
-            clientToUse = await getClient(toolParams, accessToken, userId)
+            clientToUse = await reconnect()
           }
         }
         if (lastError !== undefined) {

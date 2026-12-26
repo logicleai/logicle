@@ -1,6 +1,6 @@
 // An MCP server on standard input and output, started by the server under test.
 // Its tools show how it was started and use the file bridge on descriptor 3.
-import { appendFileSync } from 'node:fs'
+import { appendFileSync, existsSync, writeFileSync } from 'node:fs'
 import net from 'node:net'
 import readline from 'node:readline'
 
@@ -56,6 +56,12 @@ const tools = {
     return { header: await readHeader() }
   },
   crash: async () => process.exit(1),
+  // The first process dies. The one that serves the second attempt answers.
+  crash_once: async ({ marker }) => {
+    if (existsSync(marker)) return tools.describe_process()
+    writeFileSync(marker, '')
+    process.exit(1)
+  },
 }
 const bytesOr = (size) => (received.length >= size ? size : undefined)
 

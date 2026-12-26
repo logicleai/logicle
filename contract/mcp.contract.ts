@@ -149,6 +149,14 @@ describe('a sandboxed MCP server', () => {
     expect(textOf(other.output).directory).toBe(path.join(sandboxes, other.conversationId))
   })
 
+  it('stays in its sandbox when a call is tried again', async () => {
+    const assistantId = await assistantWith('sandboxed')
+    const run = await call(assistantId, 'crash_once', { marker: path.join(directory, 'crashed') })
+    const { directory: cwd, environment } = textOf(run.output)
+    expect(cwd).toBe(path.join(sandboxes, run.conversationId))
+    expect(environment.MCP_SANDBOX_DIR).toBe(cwd)
+  })
+
   it('lists its functions without the secrets of the server', async () => {
     const run = await call(await assistantWith('discovered'), 'describe_process')
     expect(textOf(run.output).environment.FAKE_SETTING).toBe('on')
