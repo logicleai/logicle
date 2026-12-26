@@ -12,7 +12,7 @@ const {
   mockCreateVertex,
   mockCreatePerplexity,
   mockCreateLitellm,
-  mockWrapLanguageModel,
+  mockWrapProvider,
   mockExtractReasoningMiddleware,
   mockGetBackends,
   mockContextRetrieveFunctions,
@@ -23,7 +23,7 @@ const {
   mockCreateVertex: vi.fn(),
   mockCreatePerplexity: vi.fn(),
   mockCreateLitellm: vi.fn(),
-  mockWrapLanguageModel: vi.fn(),
+  mockWrapProvider: vi.fn(),
   mockExtractReasoningMiddleware: vi.fn(),
   mockGetBackends: vi.fn(),
   mockContextRetrieveFunctions: vi.fn().mockResolvedValue({}),
@@ -51,7 +51,7 @@ vi.mock('ai', async (importOriginal) => {
   const actual = await importOriginal<typeof import('ai')>()
   return {
     ...actual,
-    wrapLanguageModel: mockWrapLanguageModel,
+    wrapProvider: mockWrapProvider,
     extractReasoningMiddleware: mockExtractReasoningMiddleware,
   }
 })
@@ -580,7 +580,7 @@ describe('ChatAssistant.createLanguageModel', () => {
     vi.clearAllMocks()
     mockCreatePerplexity.mockReturnValue({ languageModel: () => ({ provider: 'perplexity' }) })
     mockCreateOpenAI.mockReturnValue({ responses: () => ({ provider: 'openai.responses' }) })
-    mockWrapLanguageModel.mockReturnValue({ provider: 'wrapped' })
+    mockWrapProvider.mockReturnValue({ languageModel: () => ({ provider: 'wrapped' }) })
     mockExtractReasoningMiddleware.mockReturnValue({})
   })
 
@@ -588,8 +588,8 @@ describe('ChatAssistant.createLanguageModel', () => {
     const config: ProviderConfig = { providerType: 'perplexity', apiKey: 'key', provisioned: false } as any
     const model = makeFakeLlmModel({ owned_by: 'perplexity' })
     ChatAssistant.createLanguageModel(config, model)
-    expect(mockWrapLanguageModel).toHaveBeenCalledWith(
-      expect.objectContaining({ middleware: expect.anything() })
+    expect(mockWrapProvider).toHaveBeenCalledWith(
+      expect.objectContaining({ languageModelMiddleware: expect.anything() })
     )
   })
 
@@ -597,7 +597,7 @@ describe('ChatAssistant.createLanguageModel', () => {
     const config: ProviderConfig = { providerType: 'openai', apiKey: 'key', provisioned: false } as any
     const model = makeFakeLlmModel({ owned_by: 'openai' })
     ChatAssistant.createLanguageModel(config, model)
-    expect(mockWrapLanguageModel).not.toHaveBeenCalled()
+    expect(mockWrapProvider).not.toHaveBeenCalled()
   })
 })
 

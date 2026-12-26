@@ -1,5 +1,5 @@
 import * as ai from 'ai'
-import { LanguageModelV3 } from '@ai-sdk/provider'
+import { LanguageModelV3, ProviderV2 } from '@ai-sdk/provider'
 import * as openai from '@ai-sdk/openai'
 import * as anthropic from '@ai-sdk/anthropic'
 import * as google from '@ai-sdk/google'
@@ -156,12 +156,17 @@ export function createLanguageModel(
   model: LlmModel,
   options: CreateLanguageModelOptions = {}
 ): LanguageModelV3 {
-  let languageModel = createLanguageModelBasic(params, model, options)
+  const languageModel = createLanguageModelBasic(params, model, options)
   if (model.owned_by === 'perplexity') {
-    languageModel = ai.wrapLanguageModel({
-      model: languageModel,
-      middleware: ai.extractReasoningMiddleware({ tagName: 'think' }),
-    })
+    // LiteLLM models follow an older version of the interface. wrapProvider converts
+    // them, while wrapLanguageModel would lose their token counts.
+    const provider = { languageModel: () => languageModel } as unknown as ProviderV2
+    return ai
+      .wrapProvider({
+        provider,
+        languageModelMiddleware: ai.extractReasoningMiddleware({ tagName: 'think' }),
+      })
+      .languageModel(model.model)
   }
   return languageModel
 }
