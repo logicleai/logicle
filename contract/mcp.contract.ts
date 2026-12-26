@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { createConversation, uploadFile, userMessage } from './harness/fixtures'
@@ -21,6 +21,7 @@ afterAll(async () => {
 })
 
 const sandboxes = path.join(directory, 'sandboxes')
+const discoveryLog = path.join(directory, 'discovery.jsonl')
 const local = (overrides: Record<string, unknown> = {}) => ({
   transport: 'stdio',
   command: process.execPath,
@@ -35,6 +36,14 @@ writeFileSync(
   JSON.stringify({
     backends: { openai: { providerType: 'openai', name: 'OpenAI', apiKey: 'openai-key' } },
     tools: {
+      discovered: {
+        type: 'mcp',
+        name: 'Discovered',
+        configuration: local({
+          sandbox: { mode: 'conversation', root: sandboxes },
+          env: { FAKE_SETTING: 'on', FAKE_DISCOVERY_LOG: discoveryLog },
+        }),
+      },
       local: { type: 'mcp', name: 'Local', configuration: local() },
       sandboxed: {
         type: 'mcp',
@@ -138,6 +147,18 @@ describe('a sandboxed MCP server', () => {
     expect(world.normalizer.value(description)).toMatchSnapshot()
     const other = await call(assistantId, 'describe_process')
     expect(textOf(other.output).directory).toBe(path.join(sandboxes, other.conversationId))
+  })
+
+  it('lists its functions without the secrets of the server', async () => {
+    const run = await call(await assistantWith('discovered'), 'describe_process')
+    expect(textOf(run.output).environment.FAKE_SETTING).toBe('on')
+    const processes = readFileSync(discoveryLog, 'utf8').trim().split('\n')
+    for (const names of processes.map((line) => JSON.parse(line) as string[])) {
+      expect(names).toEqual(expect.arrayContaining(['PATH', 'FAKE_SETTING', 'LOGICLE_MCP_SANDBOX']))
+      for (const secret of ['DATABASE_URL', 'NEXTAUTH_SECRET', 'MCP_TOKEN']) {
+        expect(names).not.toContain(secret)
+      }
+    }
   })
 
   it('reads only the files of the user', async () => {

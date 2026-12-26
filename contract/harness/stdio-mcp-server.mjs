@@ -1,5 +1,6 @@
 // An MCP server on standard input and output, started by the server under test.
 // Its tools show how it was started and use the file bridge on descriptor 3.
+import { appendFileSync } from 'node:fs'
 import net from 'node:net'
 import readline from 'node:readline'
 
@@ -67,6 +68,10 @@ const answer = async ({ method, params }) => {
         serverInfo: { name: 'stdio', version: '1' },
       }
     case 'tools/list':
+      if (process.env.FAKE_DISCOVERY_LOG) {
+        const names = JSON.stringify(Object.keys(process.env))
+        appendFileSync(process.env.FAKE_DISCOVERY_LOG, `${names}\n`)
+      }
       return {
         tools: Object.keys(tools).map((name) => ({ name, inputSchema: { type: 'object' } })),
       }
