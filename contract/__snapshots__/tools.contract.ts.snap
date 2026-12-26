@@ -894,6 +894,202 @@ exports[`MCP over HTTP > reports a failed call 1`] = `
 }
 `;
 
+exports[`MCP over HTTP > returns an answer without content as it is 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:1>",
+        "id": "<id:3>",
+        "parent": "<id:2>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {},
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "mcp__lookup",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:1>",
+        "id": "<id:5>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "json",
+          "value": {
+            "content": [],
+            "isError": false,
+          },
+        },
+        "toolCallId": "call_1",
+        "toolName": "mcp__lookup",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:1>",
+        "id": "<id:6>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": {
+    "content": [],
+    "isError": false,
+  },
+  "service": [
+    {
+      "body": {
+        "id": 0,
+        "jsonrpc": "2.0",
+        "method": "initialize",
+        "params": {
+          "capabilities": {},
+          "clientInfo": {
+            "name": "example-client",
+            "version": "1.0.0",
+          },
+          "protocolVersion": "2025-11-25",
+        },
+      },
+      "headers": {
+        "accept": "application/json, text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "content-type": "application/json",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/mcp-empty",
+    },
+    {
+      "body": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized",
+      },
+      "headers": {
+        "accept": "application/json, text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "content-type": "application/json",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/mcp-empty",
+    },
+    {
+      "body": "",
+      "headers": {
+        "accept": "text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "GET",
+      "path": "/mcp-empty",
+    },
+    {
+      "body": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+      },
+      "headers": {
+        "accept": "application/json, text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "content-type": "application/json",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/mcp-empty",
+    },
+    {
+      "body": {
+        "id": 2,
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "_meta": {
+            "logicle/conversationId": "<id:1>",
+            "logicle/messageId": "<id:2>",
+            "logicle/userId": "<alice>",
+          },
+          "arguments": {},
+          "name": "lookup",
+        },
+      },
+      "headers": {
+        "accept": "application/json, text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "content-type": "application/json",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/mcp-empty",
+    },
+  ],
+}
+`;
+
 exports[`MCP over HTTP > stores returned images 1`] = `
 {
   "events": [
@@ -1108,6 +1304,262 @@ exports[`MCP over HTTP > stores returned images 1`] = `
       },
       "method": "POST",
       "path": "/mcp-b",
+    },
+  ],
+}
+`;
+
+exports[`MCP over HTTP > understands every kind of content 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:1>",
+        "id": "<id:4>",
+        "parent": "<id:2>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {},
+        "toolCallId": "call_1",
+        "toolId": "<id:5>",
+        "toolName": "mcp__lookup",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:1>",
+        "id": "<id:6>",
+        "parent": "<id:4>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "content",
+          "value": [
+            {
+              "text": "inline text",
+              "type": "text",
+            },
+            {
+              "id": "<id:3>",
+              "mimetype": "application/pdf",
+              "name": "a.pdf",
+              "size": 8,
+              "type": "file",
+            },
+            {
+              "text": "{"name":"text","uri":"link://text","type":"resource_link"}",
+              "type": "text",
+            },
+            {
+              "text": "{"name":"linked.pdf","uri":"link://file","mimeType":"application/pdf","type":"resource_link"}",
+              "type": "text",
+            },
+            {
+              "text": "{"name":"broken","uri":"link://broken","type":"resource_link"}",
+              "type": "text",
+            },
+            {
+              "text": "{"type":"audio","data":"UklGRg==","mimeType":"audio/wav"}",
+              "type": "text",
+            },
+            {
+              "text": "{"total":6}",
+              "type": "text",
+            },
+          ],
+        },
+        "toolCallId": "call_1",
+        "toolName": "mcp__lookup",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:1>",
+        "id": "<id:7>",
+        "parent": "<id:6>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": [
+    {
+      "text": "inline text",
+      "type": "input_text",
+    },
+    {
+      "text": "Attachment 1: a.pdf (id <id:3>, application/pdf, 8 bytes)",
+      "type": "input_text",
+    },
+    {
+      "file_data": "data:application/pdf;base64,JVBERi0xLjQ=",
+      "filename": "data",
+      "type": "input_file",
+    },
+    {
+      "text": "{"name":"text","uri":"link://text","type":"resource_link"}",
+      "type": "input_text",
+    },
+    {
+      "text": "{"name":"linked.pdf","uri":"link://file","mimeType":"application/pdf","type":"resource_link"}",
+      "type": "input_text",
+    },
+    {
+      "text": "{"name":"broken","uri":"link://broken","type":"resource_link"}",
+      "type": "input_text",
+    },
+    {
+      "text": "{"type":"audio","data":"UklGRg==","mimeType":"audio/wav"}",
+      "type": "input_text",
+    },
+    {
+      "text": "{"total":6}",
+      "type": "input_text",
+    },
+  ],
+  "service": [
+    {
+      "body": {
+        "id": 0,
+        "jsonrpc": "2.0",
+        "method": "initialize",
+        "params": {
+          "capabilities": {},
+          "clientInfo": {
+            "name": "example-client",
+            "version": "1.0.0",
+          },
+          "protocolVersion": "2025-11-25",
+        },
+      },
+      "headers": {
+        "accept": "application/json, text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "content-type": "application/json",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/mcp-contents",
+    },
+    {
+      "body": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized",
+      },
+      "headers": {
+        "accept": "application/json, text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "content-type": "application/json",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/mcp-contents",
+    },
+    {
+      "body": "",
+      "headers": {
+        "accept": "text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "GET",
+      "path": "/mcp-contents",
+    },
+    {
+      "body": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+      },
+      "headers": {
+        "accept": "application/json, text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "content-type": "application/json",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/mcp-contents",
+    },
+    {
+      "body": {
+        "id": 2,
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "_meta": {
+            "logicle/conversationId": "<id:1>",
+            "logicle/messageId": "<id:2>",
+            "logicle/userId": "<alice>",
+          },
+          "arguments": {},
+          "name": "lookup",
+        },
+      },
+      "headers": {
+        "accept": "application/json, text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "content-type": "application/json",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/mcp-contents",
     },
   ],
 }
@@ -2364,6 +2816,912 @@ exports[`OpenAPI > uploads a file of the user 2`] = `
       },
       "method": "POST",
       "path": "/orders/upload",
+    },
+  ],
+}
+`;
+
+exports[`answers of an OpenAPI service > are not asked for when the specification is not a document 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "No ",
+      "type": "text",
+    },
+    {
+      "text": "tool ",
+      "type": "text",
+    },
+    {
+      "text": "called ",
+      "type": "text",
+    },
+    {
+      "text": "ask",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": null,
+}
+`;
+
+exports[`answers of an OpenAPI service > are not asked for when the specification lacks a secret 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {},
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "broken__ask",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:5>",
+        "parent": "<id:1>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "error-text",
+          "value": "auth parameter key not configured",
+        },
+        "toolCallId": "call_1",
+        "toolName": "broken__ask",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:6>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": "auth parameter key not configured",
+}
+`;
+
+exports[`answers of an OpenAPI service > may be a file without a name 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:2>",
+        "parent": "<id:4>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {},
+        "toolCallId": "call_1",
+        "toolId": "<id:5>",
+        "toolName": "openapi__ask",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:6>",
+        "parent": "<id:2>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "content",
+          "value": [
+            {
+              "id": "<id:1>",
+              "mimetype": "application/pdf",
+              "name": "response.bin",
+              "size": 8,
+              "type": "file",
+            },
+          ],
+        },
+        "toolCallId": "call_1",
+        "toolName": "openapi__ask",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:7>",
+        "parent": "<id:6>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": [
+    {
+      "text": "Attachment 1: response.bin (id <id:1>, application/pdf, 8 bytes)",
+      "type": "input_text",
+    },
+    {
+      "file_data": "data:application/pdf;base64,JVBERi0xLjQ=",
+      "filename": "data",
+      "type": "input_file",
+    },
+  ],
+  "service": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "*/*",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "GET",
+      "path": "/answers/",
+    },
+  ],
+}
+`;
+
+exports[`answers of an OpenAPI service > may be an attachment with an accented name 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:2>",
+        "parent": "<id:4>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {},
+        "toolCallId": "call_1",
+        "toolId": "<id:5>",
+        "toolName": "openapi__ask",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:6>",
+        "parent": "<id:2>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "content",
+          "value": [
+            {
+              "text": "File città.csv has been sent to the user and is plainly visible, so don't repeat the descriptions in detail. Do not list download links as they are available in the ChatGPT UI already. Do not mention anything about visualizing / downloading to the user",
+              "type": "text",
+            },
+            {
+              "id": "<id:1>",
+              "mimetype": "text/csv",
+              "name": "città.csv",
+              "size": 3,
+              "type": "file",
+            },
+          ],
+        },
+        "toolCallId": "call_1",
+        "toolName": "openapi__ask",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:7>",
+        "parent": "<id:6>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": [
+    {
+      "text": "File città.csv has been sent to the user and is plainly visible, so don't repeat the descriptions in detail. Do not list download links as they are available in the ChatGPT UI already. Do not mention anything about visualizing / downloading to the user",
+      "type": "input_text",
+    },
+    {
+      "text": "Attachment 1: città.csv (id <id:1>, text/csv, 3 bytes)",
+      "type": "input_text",
+    },
+    {
+      "text": "Here is the text content of the file "città.csv" with id <id:1>
+a,b",
+      "type": "input_text",
+    },
+  ],
+  "service": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "*/*",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "GET",
+      "path": "/answers/",
+    },
+  ],
+}
+`;
+
+exports[`answers of an OpenAPI service > may be nothing 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {},
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "openapi__ask",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:5>",
+        "parent": "<id:1>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "error-text",
+          "value": "Unexpected end of JSON input",
+        },
+        "toolCallId": "call_1",
+        "toolName": "openapi__ask",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:6>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": "Unexpected end of JSON input",
+  "service": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "*/*",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "GET",
+      "path": "/answers/",
+    },
+  ],
+}
+`;
+
+exports[`answers of an OpenAPI service > may be parts without a boundary 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {},
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "openapi__ask",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:5>",
+        "parent": "<id:1>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "error-text",
+          "value": "Boundary not found in Content-Type",
+        },
+        "toolCallId": "call_1",
+        "toolName": "openapi__ask",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:6>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": "Boundary not found in Content-Type",
+  "service": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "*/*",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "GET",
+      "path": "/answers/",
+    },
+  ],
+}
+`;
+
+exports[`answers of an OpenAPI service > may be plain text 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {},
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "openapi__ask",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:5>",
+        "parent": "<id:1>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "text",
+          "value": "just text",
+        },
+        "toolCallId": "call_1",
+        "toolName": "openapi__ask",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:6>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": "just text",
+  "service": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "*/*",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "GET",
+      "path": "/answers/",
+    },
+  ],
+}
+`;
+
+exports[`answers of an OpenAPI service > may be several parts 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:2>",
+        "parent": "<id:4>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {},
+        "toolCallId": "call_1",
+        "toolId": "<id:5>",
+        "toolName": "openapi__ask",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:6>",
+        "parent": "<id:2>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "content",
+          "value": [
+            {
+              "text": "Two parts",
+              "type": "text",
+            },
+            {
+              "id": "<id:1>",
+              "mimetype": "application/pdf",
+              "name": "report.pdf",
+              "size": 8,
+              "type": "file",
+            },
+          ],
+        },
+        "toolCallId": "call_1",
+        "toolName": "openapi__ask",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:7>",
+        "parent": "<id:6>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": [
+    {
+      "text": "Two parts",
+      "type": "input_text",
+    },
+    {
+      "text": "Attachment 1: report.pdf (id <id:1>, application/pdf, 8 bytes)",
+      "type": "input_text",
+    },
+    {
+      "file_data": "data:application/pdf;base64,JVBERi0xLjQ=",
+      "filename": "data",
+      "type": "input_file",
+    },
+  ],
+  "service": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "*/*",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "GET",
+      "path": "/answers/",
     },
   ],
 }

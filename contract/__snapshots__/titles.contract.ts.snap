@@ -1,0 +1,71 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`titles written by the cheapest model > name the conversation after its first answer only 1`] = `
+[
+  {
+    "body": {
+      "input": [
+        {
+          "content": "The user will provide a chat in JSON format. Reply with a title, at most three words. The user preferred language for the title is "it-IT,it;q=0.9". If this preference is not valid, you may use the same language of the messages of the conversion. Be very concise: no apices, nor preamble",
+          "role": "system",
+        },
+        {
+          "content": [
+            {
+              "text": "[{"id":"title-1","conversationId":"<id:1>","parent":null,"role":"user","content":"How is the weather in Rome?","attachments":[],"sentAt":"<date>"},{"id":"<id:2>","role":"assistant","parts":[{"type":"text","text":"It is sunny in Rome today."}],"conversationId":"<id:1>","parent":"title-1","sentAt":"<date>","finishReason":"stop"}]",
+              "type": "input_text",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "model": "gpt-4o-mini",
+      "stream": true,
+      "temperature": 0,
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer openai-key",
+      "content-type": "application/json",
+    },
+    "method": "POST",
+    "path": "/openai/v1/responses",
+  },
+]
+`;
+
+exports[`titles written by the model of the chat > name the conversation after its first answer only 1`] = `
+[
+  {
+    "body": {
+      "input": [
+        {
+          "content": "The user will provide a chat in JSON format. Reply with a title, at most three words. The user preferred language for the title is "it-IT,it;q=0.9". If this preference is not valid, you may use the same language of the messages of the conversion. Be very concise: no apices, nor preamble",
+          "role": "system",
+        },
+        {
+          "content": [
+            {
+              "text": "[{"id":"title-1","conversationId":"<id:1>","parent":null,"role":"user","content":"How is the weather in Rome?","attachments":[],"sentAt":"<date>"},{"id":"<id:2>","role":"assistant","parts":[{"type":"text","text":"It is sunny in Rome today."}],"conversationId":"<id:1>","parent":"title-1","sentAt":"<date>","finishReason":"stop"}]",
+              "type": "input_text",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "model": "gpt-4.1",
+      "stream": true,
+      "temperature": 0,
+    },
+    "headers": {
+      "accept": "*/*",
+      "authorization": "Bearer openai-key",
+      "content-type": "application/json",
+    },
+    "method": "POST",
+    "path": "/openai/v1/responses",
+  },
+]
+`;
+
+exports[`without a provider that can write titles > the chat model does 1`] = `"Echo: [{"id":"mock-title","conversationId":"<id:1>","parent":null,"role":"user","content":"Hello","attachments":[..."`;

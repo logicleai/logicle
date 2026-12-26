@@ -20,7 +20,7 @@ const USAGE = {
   total_tokens: 18,
 }
 
-const openAiStream = (items: Record<string, unknown>[]) =>
+export const openAiStream = (items: Record<string, unknown>[]) =>
   eventStream(
     [
       { type: 'response.created', response: { ...RESPONSE, status: 'in_progress' } },
@@ -56,28 +56,32 @@ export const openAiAnswer = (text: string): UpstreamReply => {
   ])
 }
 
-const openAiToolCall = (name: string, args: unknown): UpstreamReply => {
-  const item = { type: 'function_call', id: 'fc_1', call_id: 'call_1', name }
-  const text = JSON.stringify(args)
-  return openAiStream([
-    {
-      type: 'response.output_item.added',
-      output_index: 0,
-      item: { ...item, status: 'in_progress', arguments: '' },
-    },
-    {
-      type: 'response.function_call_arguments.delta',
-      item_id: 'fc_1',
-      output_index: 0,
-      delta: text,
-    },
-    {
-      type: 'response.output_item.done',
-      output_index: 0,
-      item: { ...item, status: 'completed', arguments: text },
-    },
-  ])
-}
+const openAiToolCalls = (calls: { name: string; args: unknown }[]): UpstreamReply =>
+  openAiStream(
+    calls.flatMap(({ name, args }, index) => {
+      const id = index + 1
+      const item = { type: 'function_call', id: `fc_${id}`, call_id: `call_${id}`, name }
+      const text = JSON.stringify(args)
+      return [
+        {
+          type: 'response.output_item.added',
+          output_index: index,
+          item: { ...item, status: 'in_progress', arguments: '' },
+        },
+        {
+          type: 'response.function_call_arguments.delta',
+          item_id: item.id,
+          output_index: index,
+          delta: text,
+        },
+        {
+          type: 'response.output_item.done',
+          output_index: index,
+          item: { ...item, status: 'completed', arguments: text },
+        },
+      ]
+    })
+  )
 
 const textsOf = (content: any): string[] =>
   typeof content === 'string' ? [content] : content.map(({ text }: any) => text ?? '')
@@ -85,22 +89,29 @@ const textsOf = (content: any): string[] =>
 /**
  * Plays a model that does what the user says: a message such as
  * `{"call":"WebSearch","args":{"query":"x"}}` becomes that tool call, and
- * `{"calls":[...]}` one call after the other. Then, as to any other message, the
+ * `{"calls":[...]}` one call after the other, `{"parallel":[...]}` all of them at once. Then, as to any other message, the
  * answer is "Done".
  */
 export const obedientModel = ({ body }: UpstreamRequest): UpstreamReply => {
   const lastUser = body.input.findLastIndex(({ role }: any) => role === 'user')
   // Attachments add their own parts next to what the user wrote.
-  const request = textsOf(body.input[lastUser].content).find((text) => text.startsWith('{"call'))
+  const request = textsOf(body.input[lastUser].content).find((text) => /^\{"(calls?|parallel)"/.test(text))
   if (!request) return openAiAnswer('Done')
   const order = JSON.parse(request)
   const done = body.input.slice(lastUser).filter(({ type }: any) => type === 'function_call').length
-  const next = (order.calls ?? [order])[done]
+  const turns: { call: string; args: unknown }[][] = order.parallel
+    ? [order.parallel]
+    : (order.calls ?? [order]).map((call: any) => [call])
+  const next = turns[done]
   if (!next) return openAiAnswer('Done')
-  const { call, args } = next
-  // Function names are exposed with the name of the tool in front.
-  const tool = (body.tools ?? []).find(({ name }: any) => name === call || name?.endsWith(call))
-  return tool ? openAiToolCall(tool.name, args) : openAiAnswer(`No tool called ${call}`)
+  const calls: { name: string; args: unknown }[] = []
+  for (const { call, args } of next) {
+    // Function names are exposed with the name of the tool in front.
+    const tool = (body.tools ?? []).find(({ name }: any) => name === call || name?.endsWith(call))
+    if (!tool) return openAiAnswer(`No tool called ${call}`)
+    calls.push({ name: tool.name, args })
+  }
+  return openAiToolCalls(calls)
 }
 
 /** The answer to a request that did not ask for a stream. */

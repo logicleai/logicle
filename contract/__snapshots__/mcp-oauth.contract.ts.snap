@@ -1,0 +1,596 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a tool > asks each user to connect 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "request": {
+          "authorizationUrl": "<origin>/api/mcp/oauth/start?toolId=<id:4>",
+          "status": "missing",
+          "toolId": "<id:4>",
+          "toolName": "mcp",
+          "topLevelNavigation": false,
+          "type": "mcp-oauth",
+        },
+        "role": "user-request",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+  ],
+  "offered": [],
+  "output": undefined,
+  "tokens": [],
+}
+`;
+
+exports[`a tool > cannot renew a token without the means to 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:2>",
+        "parent": "<id:4>",
+        "request": {
+          "authorizationUrl": "<origin>/api/mcp/oauth/start?toolId=<id:1>",
+          "status": "missing",
+          "toolId": "<id:1>",
+          "toolName": "mcp",
+          "topLevelNavigation": false,
+          "type": "mcp-oauth",
+        },
+        "role": "user-request",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+  ],
+  "offered": [],
+  "output": undefined,
+  "tokens": [],
+}
+`;
+
+exports[`a tool > is disconnected when the renewal is refused 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:2>",
+        "parent": "<id:4>",
+        "request": {
+          "authorizationUrl": "<origin>/api/mcp/oauth/start?toolId=<id:1>",
+          "status": "missing",
+          "toolId": "<id:1>",
+          "toolName": "mcp",
+          "topLevelNavigation": false,
+          "type": "mcp-oauth",
+        },
+        "role": "user-request",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+  ],
+  "offered": [],
+  "output": undefined,
+  "tokens": [],
+}
+`;
+
+exports[`a tool > renews its token 1`] = `
+{
+  "client_id": "default-client",
+  "client_secret": "default-secret",
+  "grant_type": "refresh_token",
+  "refresh_token": "refresh-1",
+  "resource": "<upstream>/mcp",
+}
+`;
+
+exports[`a tool > stays connected when the server answers 429 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:2>",
+        "parent": "<id:4>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "No ",
+      "type": "text",
+    },
+    {
+      "text": "tool ",
+      "type": "text",
+    },
+    {
+      "text": "called ",
+      "type": "text",
+    },
+    {
+      "text": "lookup",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "offered": [],
+  "output": undefined,
+  "tokens": [],
+}
+`;
+
+exports[`a tool > stays connected when the server answers 503 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:2>",
+        "parent": "<id:4>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "No ",
+      "type": "text",
+    },
+    {
+      "text": "tool ",
+      "type": "text",
+    },
+    {
+      "text": "called ",
+      "type": "text",
+    },
+    {
+      "text": "lookup",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "offered": [],
+  "output": undefined,
+  "tokens": [],
+}
+`;
+
+exports[`an authorization > is only for tools that use it, and that the user can see 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Missing toolId",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/mcp/oauth/start",
+  "status": 400,
+}
+`;
+
+exports[`an authorization > is only for tools that use it, and that the user can see 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "Tool not found",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/mcp/oauth/start?toolId=unknown",
+  "status": 404,
+}
+`;
+
+exports[`an authorization > is only for tools that use it, and that the user can see 3`] = `
+{
+  "body": {
+    "error": {
+      "message": "Tool not found",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/mcp/oauth/start?toolId=<id:1>",
+  "status": 404,
+}
+`;
+
+exports[`an authorization > is only for tools that use it, and that the user can see 4`] = `
+{
+  "body": {
+    "error": {
+      "message": "Tool does not use OAuth authentication",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/mcp/oauth/start?toolId=<id:2>",
+  "status": 400,
+}
+`;
+
+exports[`an authorization > is only for tools that use it, and that the user can see 5`] = `
+{
+  "body": {
+    "error": {
+      "message": "Tool not found",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/mcp/oauth/start?toolId=<id:3>",
+  "status": 404,
+}
+`;
+
+exports[`an authorization > may be answered with a described error 1`] = `
+[
+  400,
+  {
+    "error": "Code expired",
+    "type": "mcp-oauth-error",
+  },
+]
+`;
+
+exports[`an authorization > may be answered with a form with an error 1`] = `
+[
+  400,
+  {
+    "error": "As a form",
+    "type": "mcp-oauth-error",
+  },
+]
+`;
+
+exports[`an authorization > may be answered with a successful error 1`] = `
+[
+  400,
+  {
+    "error": "bad_verification_code",
+    "type": "mcp-oauth-error",
+  },
+]
+`;
+
+exports[`an authorization > may be answered with an empty failure 1`] = `
+[
+  400,
+  {
+    "error": "OAuth token request failed (500)",
+    "type": "mcp-oauth-error",
+  },
+]
+`;
+
+exports[`an authorization > may be answered with an error 1`] = `
+[
+  400,
+  {
+    "error": "invalid_client",
+    "type": "mcp-oauth-error",
+  },
+]
+`;
+
+exports[`an authorization > may be answered with markup 1`] = `
+[
+  400,
+  {
+    "error": "</script><script>alert(1)</script>",
+    "type": "mcp-oauth-error",
+  },
+]
+`;
+
+exports[`an authorization > may be answered with no token 1`] = `
+[
+  400,
+  {
+    "error": "OAuth token response missing access_token. Response: {"token_type":"Bearer"}",
+    "type": "mcp-oauth-error",
+  },
+]
+`;
+
+exports[`an authorization > may be answered with tokens as a form 1`] = `
+[
+  200,
+  {
+    "toolId": "<id:1>",
+    "toolName": "mcp",
+    "type": "mcp-oauth-complete",
+  },
+]
+`;
+
+exports[`an authorization > may be answered with tokens as plain text 1`] = `
+[
+  200,
+  {
+    "toolId": "<id:1>",
+    "toolName": "mcp",
+    "type": "mcp-oauth-complete",
+  },
+]
+`;
+
+exports[`an authorization > may be answered with tokens as undeclared JSON 1`] = `
+[
+  200,
+  {
+    "toolId": "<id:1>",
+    "toolName": "mcp",
+    "type": "mcp-oauth-complete",
+  },
+]
+`;
+
+exports[`an authorization > may be denied by the user 1`] = `
+[
+  400,
+  {
+    "error": "Authorization was denied or failed",
+    "type": "mcp-oauth-error",
+  },
+]
+`;
+
+exports[`an authorization > may be denied by the user 2`] = `
+[
+  400,
+  {
+    "error": "Missing authorization code",
+    "type": "mcp-oauth-error",
+  },
+]
+`;
+
+exports[`an authorization > returns only to this site 1`] = `
+{
+  "message": {
+    "returnUrl": "<origin>/chat/1",
+    "toolId": "<id:1>",
+    "toolName": "mcp",
+    "type": "mcp-oauth-complete",
+  },
+  "status": 200,
+}
+`;
+
+exports[`an authorization > returns only to this site 2`] = `
+{
+  "message": {
+    "toolId": "<id:1>",
+    "toolName": "mcp",
+    "type": "mcp-oauth-complete",
+  },
+  "status": 200,
+}
+`;
+
+exports[`an authorization > returns only to this site 3`] = `
+{
+  "message": {
+    "toolId": "<id:1>",
+    "toolName": "mcp",
+    "type": "mcp-oauth-complete",
+  },
+  "status": 200,
+}
+`;
+
+exports[`the authorization server > needs a registered client 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Missing OAuth clientId. Configure it in the MCP tool or set MCP_OAUTH_DEFAULT_CLIENT_ID.",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "set-cookie": [
+      "mcp_oauth_session=<value>; Path=/; Max-Age=~14min; HttpOnly; SameSite=lax",
+    ],
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/mcp/oauth/start?toolId=<id:1>",
+  "status": 400,
+}
+`;
+
+exports[`the authorization server > of /mcp is found 1`] = `
+{
+  "client_id": "default-client",
+  "code_challenge_method": "S256",
+  "redirect_uri": "<origin>/api/mcp/oauth/callback",
+  "resource": "<upstream>/mcp",
+  "response_type": "code",
+}
+`;
+
+exports[`the authorization server > of /mcp is found 2`] = `
+{
+  "client_id": "default-client",
+  "client_secret": "default-secret",
+  "code": "c",
+  "grant_type": "authorization_code",
+  "redirect_uri": "<origin>/api/mcp/oauth/callback",
+  "resource": "<upstream>/mcp",
+}
+`;
+
+exports[`the authorization server > of /mcp-elsewhere is missing 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Failed fetching <upstream>/.well-known/oauth-protected-resource/mcp-elsewhere (404)",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "set-cookie": [
+      "mcp_oauth_session=<value>; Path=/; Max-Age=~14min; HttpOnly; SameSite=lax",
+    ],
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/mcp/oauth/start?toolId=<id:1>",
+  "status": 400,
+}
+`;
+
+exports[`the authorization server > of /mcp-incomplete is missing 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Unable to resolve OAuth authorization/token endpoints",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "set-cookie": [
+      "mcp_oauth_session=<value>; Path=/; Max-Age=~14min; HttpOnly; SameSite=lax",
+    ],
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/mcp/oauth/start?toolId=<id:1>",
+  "status": 400,
+}
+`;
+
+exports[`the authorization server > of /mcp-oidc is found 1`] = `
+{
+  "client_id": "default-client",
+  "code_challenge_method": "S256",
+  "redirect_uri": "<origin>/api/mcp/oauth/callback",
+  "resource": "<upstream>/mcp-oidc",
+  "response_type": "code",
+  "scope": "tools offline_access",
+}
+`;
+
+exports[`the authorization server > of /mcp-oidc is found 2`] = `
+{
+  "client_id": "default-client",
+  "client_secret": "default-secret",
+  "code": "c",
+  "grant_type": "authorization_code",
+  "redirect_uri": "<origin>/api/mcp/oauth/callback",
+  "resource": "<upstream>/mcp-oidc",
+}
+`;
+
+exports[`the authorization server > of /mcp-unprotected is missing 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Unable to resolve OAuth authorization/token endpoints",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "set-cookie": [
+      "mcp_oauth_session=<value>; Path=/; Max-Age=~14min; HttpOnly; SameSite=lax",
+    ],
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/mcp/oauth/start?toolId=<id:1>",
+  "status": 400,
+}
+`;
+
+exports[`the authorization server > of https://api.githubcopilot.com/mcp is found 1`] = `
+{
+  "client_id": "github-client",
+  "code_challenge_method": "S256",
+  "redirect_uri": "<origin>/api/mcp/oauth/callback",
+  "resource": "https://api.githubcopilot.com/mcp",
+  "response_type": "code",
+}
+`;
+
+exports[`the authorization server > of https://api.githubcopilot.com/mcp is found 2`] = `
+{
+  "client_id": "github-client",
+  "code": "c",
+  "grant_type": "authorization_code",
+  "redirect_uri": "<origin>/api/mcp/oauth/callback",
+  "resource": "https://api.githubcopilot.com/mcp",
+}
+`;

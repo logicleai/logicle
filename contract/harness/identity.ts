@@ -121,7 +121,13 @@ export const samlMetadata = (tls: Certificate) => {
  */
 export const signSamlResponse = (
   tls: Certificate,
-  options: { origin: string; email: string; audience?: string }
+  options: {
+    origin: string
+    email: string
+    audience?: string
+    /** Replace the one attribute normally sent, the email. */
+    attributes?: Record<string, string>
+  }
 ) => {
   const at = (offsetMs: number) => new Date(Date.now() + offsetMs).toISOString()
   const acs = `${options.origin}/api/oauth/saml`
@@ -145,7 +151,12 @@ export const signSamlResponse = (
     `<saml:AuthnStatement AuthnInstant="${at(0)}"><saml:AuthnContext>`,
     '<saml:AuthnContextClassRef>urn:oasis:names:tc:SAML:2.0:ac:classes:Password</saml:AuthnContextClassRef>',
     '</saml:AuthnContext></saml:AuthnStatement>',
-    `<saml:AttributeStatement><saml:Attribute Name="email"><saml:AttributeValue>${options.email}</saml:AttributeValue></saml:Attribute></saml:AttributeStatement>`,
+    '<saml:AttributeStatement>',
+    ...Object.entries(options.attributes ?? { email: options.email }).map(
+      ([name, value]) =>
+        `<saml:Attribute Name="${name}"><saml:AttributeValue>${value}</saml:AttributeValue></saml:Attribute>`
+    ),
+    '</saml:AttributeStatement>',
     '</saml:Assertion>',
   ].join('')
   const signedInfo = [

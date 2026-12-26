@@ -81,6 +81,31 @@ const zip = (files: Record<string, string>) => {
   return archive.generateAsync({ type: 'uint8array' })
 }
 
+/** A PDF with one content stream for each page. */
+const pdf = (pages: string[]) => {
+  const font = '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'
+  const kids = pages.map((_, index) => `${4 + index * 2} 0 R`).join(' ')
+  const objects = [
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    `<< /Type /Pages /Kids [${kids}] /Count ${pages.length} >>`,
+    font,
+    ...pages.flatMap((content, index) => [
+      `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents ${5 + index * 2} 0 R >>`,
+      `<< /Length ${content.length} >>\nstream\n${content}\nendstream`,
+    ]),
+  ]
+  let file = '%PDF-1.4\n'
+  const offsets = objects.map((object, index) => {
+    const offset = file.length
+    file += `${index + 1} 0 obj\n${object}\nendobj\n`
+    return `${String(offset).padStart(10, '0')} 00000 n \n`
+  })
+  const count = objects.length + 1
+  const start = file.length
+  file += `xref\n0 ${count}\n0000000000 65535 f \n${offsets.join('')}`
+  return `${file}trailer\n<< /Size ${count} /Root 1 0 R >>\nstartxref\n${start}\n%%EOF\n`
+}
+
 const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
 const PACKAGE = 'http://schemas.openxmlformats.org/package/2006'
 const OFFICE_XML = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships'
@@ -108,6 +133,34 @@ describe('text of documents', () => {
     ['sample_100kB.doc', 'application/msword'],
   ])('%s', async (name, type) => {
     await expectText(name, type, sample(name))
+  })
+
+  it('PDF with columns, a table, accents and several pages', async () => {
+    const line = (x: number, y: number, text: string, size = 11) =>
+      `BT /F1 ${size} Tf ${x} ${y} Td (${text}) Tj ET`
+    const columns = Array.from({ length: 4 }, (_, row) => [
+      line(50, 700 - row * 14, `Left line ${row + 1}`),
+      line(320, 700 - row * 14, `Right line ${row + 1}`),
+    ]).flat()
+    const table = [
+      ['Name', 'Price', 'Note'],
+      ['Pen', '1.50', ''],
+      ['Book', '12.00', 'perch\\351 no'],
+    ].flatMap((cells, row) =>
+      cells.map((cell, column) => line(50 + column * 150, 600 - row * 20, cell))
+    )
+    const pages = [
+      [line(50, 750, 'A title', 20), ...columns, ...table],
+      // Drawn from the bottom up, turned by 90 degrees, and split inside a word.
+      [
+        line(50, 100, 'Footer 2'),
+        line(50, 700, 'Second page'),
+        'BT /F1 11 Tf 0 1 -1 0 500 300 Tm (Turned) Tj ET',
+        'BT /F1 11 Tf 50 650 Td [(Ker) 40 (ned wo) -20 (rd)] TJ ET',
+      ],
+      [],
+    ]
+    await expectText('layout.pdf', 'application/pdf', pdf(pages.map((page) => page.join('\n'))))
   })
 
   it('Word with headings, styles, lists, links and tables', async () => {
