@@ -99,12 +99,21 @@ export const getOrCreateUserByEmail = async (
       user.name === emailLocalPart &&
       user.name !== resolvedDisplayName
     ) {
-      await db
-        .updateTable('User')
-        .set({ name: resolvedDisplayName, updatedAt: new Date().toISOString() })
-        .where('id', '=', user.id)
-        .execute()
-      return { ...user, name: resolvedDisplayName }
+      const rename = async (name: string) => {
+        await db
+          .updateTable('User')
+          .set({ name, updatedAt: new Date().toISOString() })
+          .where('id', '=', user.id)
+          .execute()
+        return { ...user, name }
+      }
+      try {
+        return await rename(resolvedDisplayName)
+      } catch (e) {
+        if (interpretDbException(e) !== KnownDbErrorCode.DUPLICATE_KEY) throw e
+        // Names are unique: a homonym gets a suffix, as when the user is created.
+        return await rename(`${resolvedDisplayName}-${nanoid(8)}`)
+      }
     }
     return user
   }
