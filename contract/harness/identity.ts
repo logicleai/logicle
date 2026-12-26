@@ -36,6 +36,8 @@ const encode = (value: unknown) => Buffer.from(JSON.stringify(value)).toString('
 /** An OpenID provider that knows one user and accepts any authorization code. */
 export const startOidcProvider = async (tls: Certificate, clientId: string) => {
   const tokenRequests: Record<string, string>[] = []
+  const authorizations: (string | undefined)[] = []
+  let authenticationMethods: string[] | undefined
   let claims: Record<string, unknown> = {}
   let origin = ''
   const server = https.createServer({ cert: tls.certificate, key: tls.key }, async (req, res) => {
@@ -54,6 +56,7 @@ export const startOidcProvider = async (tls: Certificate, clientId: string) => {
         response_types_supported: ['code'],
         subject_types_supported: ['public'],
         id_token_signing_alg_values_supported: ['RS256'],
+        token_endpoint_auth_methods_supported: authenticationMethods,
       })
     }
     if (req.url === '/jwks') {
@@ -62,6 +65,7 @@ export const startOidcProvider = async (tls: Certificate, clientId: string) => {
     }
     if (req.url === '/token') {
       const body = Buffer.concat(chunks).toString('utf8')
+      authorizations.push(req.headers.authorization)
       tokenRequests.push(Object.fromEntries(new URLSearchParams(body)))
       const now = Math.floor(Date.now() / 1000)
       const unsigned = `${encode({ alg: 'RS256', kid: 'contract', typ: 'JWT' })}.${encode({
@@ -86,6 +90,12 @@ export const startOidcProvider = async (tls: Certificate, clientId: string) => {
   return {
     origin,
     tokenRequests,
+    /** The `Authorization` header of each request of a token. */
+    authorizations,
+    /** How a client can prove who it is. Undefined when the provider does not say. */
+    setAuthenticationMethods: (value: string[] | undefined) => {
+      authenticationMethods = value
+    },
     setClaims: (value: Record<string, unknown>) => {
       claims = value
     },

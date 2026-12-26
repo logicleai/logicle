@@ -93,6 +93,8 @@ describe('OIDC login', () => {
     expectReply(world, reply, 303)
     const [{ code_verifier, redirect_uri, ...parameters }] = oidc.tokenRequests
     expect(code_verifier.length).toBeGreaterThanOrEqual(43)
+    // A provider compares it with the one that began the login.
+    expect(redirect_uri).toBe(location.searchParams.get('redirect_uri'))
     expect(parameters).toMatchSnapshot()
     expectReply(world, await client.get('/api/me/profile'), 200)
     await expectRows(world, `select "authMethod" from "Session" order by "createdAt" desc limit 1`)
@@ -111,6 +113,41 @@ describe('OIDC login', () => {
     const { id, name, email } = (await client.get('/api/me/profile')).json()
     return { id: id as string, name, email }
   }
+
+  it('proves who it is with its secret, in the way that the provider accepts', async () => {
+    const basic = `Basic ${Buffer.from('contract%2Dclient:contract%2Dsecret').toString('base64')}`
+    const cases = [
+      { methods: ['client_secret_basic', 'client_secret_post'], secret: 'contract-secret' },
+      { methods: ['client_secret_basic'], authorization: basic },
+      // The default of OpenID Connect.
+      { methods: undefined, authorization: basic },
+      { methods: ['none'] },
+    ]
+    for (const { methods, secret, authorization } of cases) {
+      oidc.setAuthenticationMethods(methods)
+      oidc.tokenRequests.length = oidc.authorizations.length = 0
+      const { reply } = await logInAs({ sub: 'secret', email: 'secret@example.com' })
+      expect(reply.status, reply.text).toBe(303)
+      expect(oidc.tokenRequests[0].client_secret).toBe(secret)
+      expect(oidc.authorizations).toEqual([authorization])
+    }
+  })
+
+  it('is a public client without a secret', async () => {
+    const connection = { name: 'Public', description: '', discoveryUrl: oidc.origin }
+    const secretless = { ...connection, clientId: 'contract-client', clientSecret: '' }
+    expect((await world.admin.post('/api/sso/oidc', secretless)).status).toBe(200)
+    oidc.setClaims({ sub: 'public', email: 'public@example.com' })
+    oidc.tokenRequests.length = oidc.authorizations.length = 0
+    const client = new Client(world.backend.origin)
+    const id = await connectionId('Public')
+    const location = redirectOf(await client.get(`/api/auth/saml/login?connection=${id}`))
+    const state = location.searchParams.get('state')
+    expect((await client.get(`/api/oauth/oidc?code=c&state=${state}`)).status).toBe(303)
+    expect(oidc.tokenRequests[0]).toMatchObject({ client_id: 'contract-client' })
+    expect(oidc.tokenRequests[0]).not.toHaveProperty('client_secret')
+    expect(oidc.authorizations).toEqual([undefined])
+  })
 
   it('names the user as the provider does', async () => {
     const parts = { sub: 'p', email: 'parts@example.com', given_name: 'Ada', family_name: ' King ' }
