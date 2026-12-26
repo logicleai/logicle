@@ -217,3 +217,45 @@ describe.each(cases)('$name', (testCase) => {
     expectReply(world, reply, 200)
   })
 })
+
+// Anthropic refuses or ignores reasoning whose signature does not come back with it.
+it.each([
+  ['ends with a word', 'Let me think'],
+  ['ends with a space', 'Let me think '],
+  ['has no text', ''],
+])('sends signed reasoning back when it %s', async (_name, thinking) => {
+  const testCase = cases.find(({ name }) => name === 'anthropic reasoning') as (typeof cases)[number]
+  respond = () => {
+    const [start, ...answer] = String(anthropicAnswer('Hello').body).split(/(?<=\n\n)/)
+    const index = 0
+    const block = { type: 'thinking', thinking: '', signature: '' }
+    const thought = [
+      { type: 'content_block_start', index, content_block: block },
+      { type: 'content_block_delta', index, delta: { type: 'thinking_delta', thinking } },
+      { type: 'content_block_delta', index, delta: { type: 'signature_delta', signature: 'sig' } },
+      { type: 'content_block_stop', index },
+    ].map((data) => ({ event: data.type, data }))
+    const text = answer.join('').replaceAll('"index":0', '"index":1')
+    return { ...eventStream([]), body: `${start}${eventStream(thought).body}${text}` }
+  }
+  const id = await startChat(testCase)
+  const messageId = `signed-${thinking.length}`
+  await world.alice.post('/api/chat', userMessage(id, messageId, 'First question'))
+  const messages = (await world.alice.get(`/api/conversations/${id}/messages`)).json()
+  const answer = messages.find(({ role }: { role: string }) => role === 'assistant')
+  expect(answer.parts).toEqual([
+    { type: 'reasoning', reasoning: thinking, reasoning_signature: 'sig' },
+    { type: 'text', text: 'Hello' },
+  ])
+  upstream.requests.length = 0
+  const next = userMessage(id, `${messageId}-next`, 'Second question', { parent: answer.id })
+  await world.alice.post('/api/chat', next)
+  const [, sentAnswer] = upstream.requests[0].body.messages
+  expect(sentAnswer).toEqual({
+    role: 'assistant',
+    content: [
+      { type: 'thinking', thinking, signature: 'sig' },
+      { type: 'text', text: 'Hello' },
+    ],
+  })
+})
