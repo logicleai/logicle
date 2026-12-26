@@ -90,12 +90,15 @@ it('keeps every conversation while it verifies the index', async () => {
   await indexed('Many 19')
   const verifications = () =>
     engine.requests.filter(({ path, body }) => /\/search$/.test(path) && body?.q == null)
-  const isStart = ({ body }: (typeof engine.requests)[number]) => body.filter === 'id > "20"'
+  // Each round starts from the lowest id.
+  const countRounds = () => {
+    const filters = verifications().map(({ body }) => body.filter as string)
+    const start = [...filters].sort()[0]
+    return filters.filter((filter) => filter === start).length
+  }
   const roundsAfter = async (rounds: number) => {
-    const from = verifications().filter(isStart).length
-    await eventually(async () =>
-      verifications().filter(isStart).length >= from + rounds ? true : undefined
-    )
+    const from = countRounds()
+    await eventually(async () => (countRounds() >= from + rounds ? true : undefined))
   }
   await roundsAfter(2)
   engine.requests.length = 0
