@@ -115,6 +115,8 @@ export const insertableAssistantDraftSchema = assistantDraftSchema
     pendingChanges: true,
   })
   .extend({
+    // Stored in a 32-bit integer column.
+    tokenLimit: z.int32(),
     contextCompression: contextCompressionConfigSchema.optional().default(null),
   })
   .meta({ id: 'InsertableAssistantDraft' })

@@ -59,17 +59,10 @@ reached offline, record the reason in `contract/coverage-exceptions.ts`.
 
 ## Differences between the databases
 
-`contract/dialects.contract.ts` records where the current backend answers
-differently on the two databases:
-
-- `PATCH /api/conversations/{id}/share` without any share: `204` on SQLite, `500`
-  on PostgreSQL.
-- Conversations without messages come first in a folder on SQLite, last on
-  PostgreSQL.
-- Search ignores the case of accented letters only on PostgreSQL.
-- A NUL character in a conversation name, a token limit that is not a 32-bit
-  integer and an invalid date in the feedback filter are accepted by SQLite and
-  answer `500` on PostgreSQL.
+There are no known differences in the answers. `contract/dialects.contract.ts`
+covers requests that the two databases would treat differently by themselves:
+empty lists in a query, nulls in an order, letter case beyond ASCII, NUL
+characters, integers beyond 32 bits and invalid dates.
 
 `GET /api/users` has no defined order: on PostgreSQL an updated user moves.
 

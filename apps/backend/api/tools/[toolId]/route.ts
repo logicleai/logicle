@@ -13,7 +13,11 @@ import {
 import { deleteTool, getTool, updateTool } from '@/models/tool'
 import { toolSchema, updateableToolSchema } from '@/types/dto/tool'
 import { upsertToolSecret } from '@/models/toolSecrets'
-import { extractSecretsFromConfig, maskSecretsInConfig } from '@/backend/lib/tools/configSecrets'
+import {
+  extractSecretsFromConfig,
+  maskSecretsInConfig,
+  restoreMaskedSecrets,
+} from '@/backend/lib/tools/configSecrets'
 import { toolConfigSchema } from '@/backend/lib/tools/configSchema'
 
 export const dynamic = 'force-dynamic'
@@ -74,7 +78,9 @@ export const PATCH = operation({
         existingTool.configuration
       )
       if (schema) {
-        const parsed = schema.safeParse(data.configuration)
+        const parsed = schema.safeParse(
+          restoreMaskedSecrets(schema, data.configuration, existingTool.configuration)
+        )
         if (!parsed.success) {
           return error(400, 'Invalid tool configuration')
         }

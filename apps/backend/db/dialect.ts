@@ -26,9 +26,12 @@ async function createDialect() {
       fs.mkdirSync(dirName, { recursive: true })
     }
     const sqliteModule = await import('better-sqlite3')
-    dialect = new SqliteDialect({
-      database: new sqliteModule.default(url.pathname),
-    })
+    const database = new sqliteModule.default(url.pathname)
+    // The built-in lower() only knows ASCII, unlike PostgreSQL's.
+    database.function('lower', { deterministic: true }, (value: unknown) =>
+      typeof value === 'string' ? value.toLowerCase() : value
+    )
+    dialect = new SqliteDialect({ database })
   } else {
     // Disable JSON parsing, we will do the JSON parsing because sqlite does not
     // know anything about JSON

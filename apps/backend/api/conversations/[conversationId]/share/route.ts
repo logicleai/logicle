@@ -99,15 +99,17 @@ export const PATCH = operation({
       return error(500, 'no messages')
     }
     const shares = await getConversationSharing(params.conversationId)
-    await db
-      .updateTable('ConversationSharing')
-      .set('lastMessageId', lastSentMessage.id)
-      .where(
-        'ConversationSharing.id',
-        'in',
-        shares.map((s) => s.id)
-      )
-      .execute()
+    if (shares.length > 0) {
+      await db
+        .updateTable('ConversationSharing')
+        .set('lastMessageId', lastSentMessage.id)
+        .where(
+          'ConversationSharing.id',
+          'in',
+          shares.map((s) => s.id)
+        )
+        .execute()
+    }
     return noBody()
   },
 })

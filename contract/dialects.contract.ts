@@ -9,9 +9,8 @@ import {
 import { useWorld } from './harness/world'
 
 /**
- * The known places where the answer depends on the database. Both results are
- * recorded so that another implementation reproduces, or removes, them knowingly.
- * Everything else in this suite must be identical on SQLite and PostgreSQL.
+ * Requests that SQLite and PostgreSQL would answer differently if left to
+ * themselves. The API must hide the difference.
  */
 const world = useWorld({ ENABLE_CHAT_FOLDERS: '1' })
 let backendId: string
@@ -21,8 +20,6 @@ beforeAll(async () => {
   backendId = await createMockBackend(world.admin)
   assistantId = await publishAssistant(world.admin, backendId)
 })
-
-const on = <T>(expected: { sqlite: T; postgres: T }) => expected[world.backend.database.dialect]
 
 const search = async (query: string) => {
   const reply = await world.alice.post(
@@ -36,7 +33,7 @@ it('refreshing the shares of a conversation that has none', async () => {
   const id = await createConversation(world.alice, assistantId, 'Never shared')
   await world.alice.post('/api/chat', userMessage(id, 'unshared-1', 'Hello'))
   const reply = await world.alice.patch(`/api/conversations/${id}/share`)
-  expect(reply.status).toBe(on({ sqlite: 204, postgres: 500 }))
+  expect(reply.status).toBe(204)
 })
 
 it('conversations without messages in a folder', async () => {
@@ -52,21 +49,22 @@ it('conversations without messages in a folder', async () => {
     )
   }
   const listed = await world.alice.get(`/api/me/folders/${folder.id}/conversations`)
-  expect(listed.json().map(({ name }: any) => name)).toEqual(
-    on({ sqlite: ['Empty', 'Used'], postgres: ['Used', 'Empty'] })
-  )
+  expect(listed.json().map(({ name }: any) => name)).toEqual(['Used', 'Empty'])
 })
 
 it('searching ignores the case of accented capitals', async () => {
   await createConversation(world.alice, assistantId, 'CITTÀ')
   expect(await search('citt')).toEqual(['CITTÀ'])
-  expect(await search('città')).toEqual(on({ sqlite: [], postgres: ['CITTÀ'] }))
+  expect(await search('città')).toEqual(['CITTÀ'])
 })
 
 it('a NUL character in a name', async () => {
   const conversation = { assistantId, name: 'a\u0000b' }
   const reply = await world.alice.post('/api/conversations', conversation)
-  expect(reply.status).toBe(on({ sqlite: 201, postgres: 500 }))
+  expect(reply.status).toBe(400)
+  const { id } = { id: await createConversation(world.alice, assistantId) }
+  const renamed = await world.alice.patch(`/api/conversations/${id}`, { name: 'a\u0000b' })
+  expect(renamed.status).toBe(400)
 })
 
 describe('a token limit', () => {
@@ -78,11 +76,28 @@ describe('a token limit', () => {
       '/api/assistants',
       assistantDraft(backendId, { tokenLimit })
     )
-    expect(reply.status).toBe(on({ sqlite: 201, postgres: 500 }))
+    expect(reply.status).toBe(400)
   })
 })
 
 it('filtering feedback by something that is not a date', async () => {
   const reply = await world.admin.get('/api/feedbacks?from=garbage')
-  expect(reply.status).toBe(on({ sqlite: 200, postgres: 500 }))
+  expect(reply.status).toBe(400)
+})
+
+it.each([
+  ['2020-01-01', 1],
+  ['2020-01-01T00:00:00Z', 1],
+  ['2020-01-01T00:00:00+02:00', 1],
+  ['2100-01-01', 0],
+])('filtering feedback from %s', async (from, count) => {
+  const id = await createConversation(world.alice, assistantId, 'Rated')
+  const messageId = `rated-${from}`
+  await world.alice.post('/api/chat', userMessage(id, messageId, 'Rate me'))
+  const url = `/api/conversations/${id}/messages/${messageId}/feedback`
+  expect((await world.alice.put(url, { feedback: 'like' })).status).toBeLessThan(300)
+  const query = `from=${encodeURIComponent(from)}&conversationIds=${id}`
+  const reply = await world.admin.get(`/api/feedbacks?${query}`)
+  expect(reply.status).toBe(200)
+  expect(reply.json().items).toHaveLength(count)
 })

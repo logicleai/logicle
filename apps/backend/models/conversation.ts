@@ -239,7 +239,9 @@ export const getConversationsWithFolder = async ({
     query = query.where('ConversationFolderMembership.folderId', '=', folderId)
   }
 
-  query = query.orderBy('lastMsgSentAt')
+  // A conversation without messages has no lastMsgSentAt, and databases disagree
+  // on where nulls go.
+  query = query.orderBy(conversationSortKey).orderBy('Conversation.id')
   if (limit) {
     query = query.limit(limit)
   }

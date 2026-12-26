@@ -3977,7 +3977,9 @@ components:
         temperature:
           type: number
         tokenLimit:
-          type: number
+          type: integer
+          minimum: -2147483648
+          maximum: 2147483647
         reasoning_effort:
           anyOf:
             - type: string
@@ -4100,7 +4102,9 @@ components:
         temperature:
           type: number
         tokenLimit:
-          type: number
+          type: integer
+          minimum: -2147483648
+          maximum: 2147483647
         reasoning_effort:
           anyOf:
             - type: string

@@ -93,6 +93,26 @@ export const extractSecretsFromConfig = (schema: z.ZodTypeAny, config: Record<st
   return { sanitizedConfig: next, secrets }
 }
 
+const MASK = '*'.repeat(8)
+
+/**
+ * A client that edits another field sends back the mask it received for a secret
+ * still stored in the configuration. Put the stored value back in its place.
+ */
+export const restoreMaskedSecrets = (
+  schema: z.ZodTypeAny,
+  config: Record<string, any>,
+  stored: Record<string, any>
+) => {
+  const next = JSON.parse(JSON.stringify(config)) as Record<string, any>
+  for (const field of collectSecretFields(schema)) {
+    if (getValueAtPath(next, field.path) !== MASK) continue
+    const value = getValueAtPath(stored, field.path)
+    if (typeof value === 'string') setValueAtPath(next, field.path, value)
+  }
+  return next
+}
+
 export const maskSecretsInConfig = (schema: z.ZodTypeAny, config: Record<string, any>) => {
   const secretFields = collectSecretFields(schema)
   const next = JSON.parse(JSON.stringify(config)) as Record<string, any>
@@ -100,7 +120,7 @@ export const maskSecretsInConfig = (schema: z.ZodTypeAny, config: Record<string,
     const current = getValueAtPath(next, field.path)
     if (current == null) continue
     if (typeof current === 'string' && isRef(current)) continue
-    setValueAtPath(next, field.path, typeof current === 'string' ? '*'.repeat(8) : '[REDACTED]')
+    setValueAtPath(next, field.path, typeof current === 'string' ? MASK : '[REDACTED]')
   }
   return next
 }

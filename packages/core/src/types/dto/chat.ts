@@ -25,6 +25,9 @@ export const insertableConversationSchema = conversationSchema.omit({
   createdAt: true,
   lastMsgSentAt: true,
   ownerId: true,
+}).extend({
+  // PostgreSQL cannot store NUL in text.
+  name: z.string().refine((name) => !name.includes('\0'), 'Invalid character'),
 }).meta({ id: 'InsertableConversation' })
 
 export type InsertableConversation = z.infer<typeof insertableConversationSchema>

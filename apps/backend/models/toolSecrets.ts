@@ -1,5 +1,6 @@
 import { db } from 'db/database'
 import * as schema from '@/db/schema'
+import type { Kysely } from 'kysely'
 import { nanoid } from 'nanoid'
 
 export const getToolSecretValue = async (
@@ -16,16 +17,23 @@ export const getToolSecretValue = async (
   return { status: 'ok', value: secret.value }
 }
 
-export const upsertToolSecret = async (toolId: string, key: string, value: string) => {
+export type ToolSecretValue = { key: string; value: string }
+
+export const upsertToolSecret = async (
+  toolId: string,
+  key: string,
+  value: string,
+  executor: Kysely<schema.DB> = db
+) => {
   const now = new Date().toISOString()
-  const existing = await db
+  const existing = await executor
     .selectFrom('ToolSecret')
     .select(['id'])
     .where('toolId', '=', toolId)
     .where('key', '=', key)
     .executeTakeFirst()
   if (existing) {
-    await db
+    await executor
       .updateTable('ToolSecret')
       .set({ value, updatedAt: now })
       .where('id', '=', existing.id)
@@ -40,5 +48,5 @@ export const upsertToolSecret = async (toolId: string, key: string, value: strin
     createdAt: now,
     updatedAt: now,
   }
-  await db.insertInto('ToolSecret').values(record).execute()
+  await executor.insertInto('ToolSecret').values(record).execute()
 }
