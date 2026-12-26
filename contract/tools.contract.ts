@@ -92,6 +92,34 @@ const contentOfOutputFile = async (conversationId: string) => {
   return world.alice.get(`/api/files/${id}/content`)
 }
 
+describe('the responses API', () => {
+  it('gives the attached files to the model', async () => {
+    const assistantId = await publishAssistant(world.alice, backendId, { model: 'gpt-4o' })
+    const attachments = [
+      (await attach('note.txt', 'text/plain', 'the attached note')).id,
+      (await attach('dot.png', 'image/png', PNG)).id,
+    ]
+    upstream.requests.length = 0
+    const request = { assistant: assistantId, content: 'Read these', attachments }
+    const reply = await world.alice.post('/api/v1/responses', request)
+    expect(reply.status, reply.text).toBe(200)
+    const [asked] = upstream.requests.filter(isModelRequest)
+    const question = JSON.stringify(asked.body.input.at(-1))
+    expect(question).toContain('the attached note')
+    expect(question).toContain(PNG.toString('base64'))
+
+    const [{ conversationId }] = await world.backend.database.query(
+      'select "conversationId" from "Message" where id = ?',
+      reply.json().id
+    )
+    const messages = await world.alice.get(`/api/conversations/${conversationId}/messages`)
+    expect(messages.json()[0].attachments).toEqual([
+      { id: attachments[0], name: 'note.txt', mimetype: 'text/plain', size: 17 },
+      { id: attachments[1], name: 'dot.png', mimetype: 'image/png', size: PNG.length },
+    ])
+  })
+})
+
 describe('web search', () => {
   const configuration = { apiKey: 'exa-key', apiUrl: `${upstream.origin}/exa` }
 

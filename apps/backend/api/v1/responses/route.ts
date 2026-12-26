@@ -124,6 +124,7 @@ export const POST = operation({
     if (!(await canUserAccessAssistant(session.userId, assistant.assistantId))) {
       return forbidden('You no longer have access to this assistant')
     }
+    const attachments: dto.Attachment[] = []
     if (userMessage.attachments && userMessage.attachments.length > 0) {
       const accessChecks = await Promise.all(
         userMessage.attachments.map((id) => canAccessFile({ userId: session.userId }, id))
@@ -136,6 +137,11 @@ export const POST = operation({
         userId: session.userId,
         conversationId: conversation.id,
       })
+      for (const id of userMessage.attachments) {
+        const file = await getFileWithId(id)
+        if (!file) return error(400, `No such file: ${id}`)
+        attachments.push({ id, name: file.name, mimetype: file.type, size: file.size ?? 0 })
+      }
     }
     const dtoUserMessage = {
       content: userMessage.content,
@@ -143,7 +149,7 @@ export const POST = operation({
       conversationId: conversation.id,
       parent: userMessage.previous_response ?? null,
       sentAt: new Date().toISOString(),
-      attachments: [],
+      attachments,
       role: 'user',
     } satisfies dto.UserMessage
     if (assistant.deleted) {
