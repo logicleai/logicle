@@ -66,13 +66,19 @@ characters, integers beyond 32 bits and invalid dates.
 
 `GET /api/users` has no defined order: on PostgreSQL an updated user moves.
 
+## Services and their URLs
+
+A server under test must honor the variables that redirect external services to
+the tests. Some belong to the SDKs the current backend uses, not to Logicle:
+`OPENAI_BASE_URL`, `ANTHROPIC_BASE_URL`, `TOGETHER_BASE_URL` and
+`AWS_ENDPOINT_URL`.
+
 ## Not covered yet
 
-- Direct Google AI Studio, Vertex AI and Perplexity backends, whose URL cannot
-  be redirected. Their models are covered through LogicleCloud.
-- Tools that call external services (OpenAPI, MCP calls, web search, image
-  generation, transcription, translation, code interpreter).
-- S3, PGP and disk-cache storage, Meilisearch, provisioning, telemetry, orphan
-  cleanup, knowledge box ingestion and context compression.
+- Direct Google AI Studio, Vertex AI and Perplexity backends, and image
+  generation with Google and Replicate, whose URLs cannot be redirected.
+- MCP over SSE and stdio, and tools that need a confirmation from the user.
+- Meilisearch, telemetry, usage metering, orphan cleanup, knowledge box
+  ingestion and context compression.
 - Contents of generated Word files, and text extraction beyond a simple PDF.
 - The static frontend and its page access rules, which `smoke.ts` covers.

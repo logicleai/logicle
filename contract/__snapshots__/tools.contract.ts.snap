@@ -1,0 +1,4803 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`DeepL > refuses the file of another user 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:2>",
+        "parent": "<id:4>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "fileId": "<id:1>",
+          "targetLang": "IT",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:5>",
+        "toolName": "translate_deepl__translate_document",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:6>",
+        "parent": "<id:2>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "error-text",
+          "value": "You are not authorized to access file: <id:1>",
+        },
+        "toolCallId": "call_1",
+        "toolName": "translate_deepl__translate_document",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:7>",
+        "parent": "<id:6>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": "You are not authorized to access file: <id:1>",
+  "service": [],
+}
+`;
+
+exports[`DeepL > translates a document 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:2>",
+        "parent": "<id:4>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "fileId": "<file hello.txt>",
+          "targetLang": "IT",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:5>",
+        "toolName": "translate_deepl__translate_document",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:6>",
+        "parent": "<id:2>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "content",
+          "value": [
+            {
+              "text": "The document has been translated to IT and attached as hello_IT.txt. Do not provide a download link, it is already available in the UI.",
+              "type": "text",
+            },
+            {
+              "id": "<id:1>",
+              "mimetype": "text/plain",
+              "name": "hello_IT.txt",
+              "size": 10,
+              "type": "file",
+            },
+          ],
+        },
+        "toolCallId": "call_1",
+        "toolName": "translate_deepl__translate_document",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:7>",
+        "parent": "<id:6>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": [
+    {
+      "text": "The document has been translated to IT and attached as hello_IT.txt. Do not provide a download link, it is already available in the UI.",
+      "type": "input_text",
+    },
+    {
+      "text": "Attachment 1: hello_IT.txt (id <id:1>, text/plain, 10 bytes)",
+      "type": "input_text",
+    },
+    {
+      "text": "Here is the text content of the file "hello_IT.txt" with id <id:1>
+Ciao mondo",
+      "type": "input_text",
+    },
+  ],
+  "service": [
+    {
+      "body": [
+        [
+          "target_lang",
+          "IT",
+        ],
+        [
+          "formality",
+          "more",
+        ],
+        [
+          "file",
+          {
+            "file": "hello.txt",
+            "size": 11,
+            "type": "text/plain",
+          },
+        ],
+      ],
+      "headers": {
+        "accept": "*/*",
+        "authorization": "DeepL-Auth-Key deepl-key",
+        "content-type": "multipart/form-data",
+      },
+      "method": "POST",
+      "path": "/deepl/v2/document",
+    },
+    {
+      "body": {
+        "document_key": "k1",
+      },
+      "headers": {
+        "accept": "*/*",
+        "authorization": "DeepL-Auth-Key deepl-key",
+        "content-type": "application/json",
+      },
+      "method": "POST",
+      "path": "/deepl/v2/document/d1",
+    },
+    {
+      "body": {
+        "document_key": "k1",
+      },
+      "headers": {
+        "accept": "*/*",
+        "authorization": "DeepL-Auth-Key deepl-key",
+        "content-type": "application/json",
+      },
+      "method": "POST",
+      "path": "/deepl/v2/document/d1",
+    },
+    {
+      "body": {
+        "document_key": "k1",
+      },
+      "headers": {
+        "accept": "*/*",
+        "authorization": "DeepL-Auth-Key deepl-key",
+        "content-type": "application/json",
+      },
+      "method": "POST",
+      "path": "/deepl/v2/document/d1/result",
+    },
+  ],
+}
+`;
+
+exports[`DeepL > translates a text 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "sourceLang": "en-us",
+          "targetLang": "it",
+          "text": "Hello",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "translate_deepl__translate_text",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:5>",
+        "parent": "<id:1>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "json",
+          "value": {
+            "detectedSourceLanguage": "EN",
+            "targetLanguage": "IT",
+            "translatedText": "Ciao",
+          },
+        },
+        "toolCallId": "call_1",
+        "toolName": "translate_deepl__translate_text",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:6>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": {
+    "detectedSourceLanguage": "EN",
+    "targetLanguage": "IT",
+    "translatedText": "Ciao",
+  },
+  "service": [
+    {
+      "body": {
+        "formality": "more",
+        "source_lang": "EN",
+        "target_lang": "IT",
+        "text": [
+          "Hello",
+        ],
+      },
+      "headers": {
+        "accept": "*/*",
+        "authorization": "DeepL-Auth-Key deepl-key",
+        "content-type": "application/json",
+      },
+      "method": "POST",
+      "path": "/deepl/v2/translate",
+    },
+  ],
+}
+`;
+
+exports[`MCP over HTTP > answers the user when the server is down 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "error": "Tool "mcp" could not be initialized",
+        "type": "error",
+      },
+      "type": "part",
+    },
+  ],
+  "output": undefined,
+  "service": [
+    {
+      "body": {
+        "id": 0,
+        "jsonrpc": "2.0",
+        "method": "initialize",
+        "params": {
+          "capabilities": {},
+          "clientInfo": {
+            "name": "example-client",
+            "version": "1.0.0",
+          },
+          "protocolVersion": "2025-11-25",
+        },
+      },
+      "headers": {
+        "accept": "application/json, text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "content-type": "application/json",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/mcp-d",
+    },
+  ],
+}
+`;
+
+exports[`MCP over HTTP > calls a tool 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:1>",
+        "id": "<id:3>",
+        "parent": "<id:2>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "key": "k",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "mcp__lookup",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:1>",
+        "id": "<id:5>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "content",
+          "value": [
+            {
+              "text": "value of k",
+              "type": "text",
+            },
+          ],
+        },
+        "toolCallId": "call_1",
+        "toolName": "mcp__lookup",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:1>",
+        "id": "<id:6>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": [
+    {
+      "text": "value of k",
+      "type": "input_text",
+    },
+  ],
+  "service": [
+    {
+      "body": {
+        "id": 0,
+        "jsonrpc": "2.0",
+        "method": "initialize",
+        "params": {
+          "capabilities": {},
+          "clientInfo": {
+            "name": "example-client",
+            "version": "1.0.0",
+          },
+          "protocolVersion": "2025-11-25",
+        },
+      },
+      "headers": {
+        "accept": "application/json, text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "content-type": "application/json",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/mcp-a",
+    },
+    {
+      "body": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized",
+      },
+      "headers": {
+        "accept": "application/json, text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "content-type": "application/json",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/mcp-a",
+    },
+    {
+      "body": "",
+      "headers": {
+        "accept": "text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "GET",
+      "path": "/mcp-a",
+    },
+    {
+      "body": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+      },
+      "headers": {
+        "accept": "application/json, text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "content-type": "application/json",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/mcp-a",
+    },
+    {
+      "body": {
+        "id": 2,
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "_meta": {
+            "logicle/conversationId": "<id:1>",
+            "logicle/messageId": "<id:2>",
+            "logicle/userId": "<alice>",
+          },
+          "arguments": {
+            "key": "k",
+          },
+          "name": "lookup",
+        },
+      },
+      "headers": {
+        "accept": "application/json, text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "content-type": "application/json",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/mcp-a",
+    },
+  ],
+}
+`;
+
+exports[`MCP over HTTP > reports a failed call 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:1>",
+        "id": "<id:3>",
+        "parent": "<id:2>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "key": "k",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "mcp__lookup",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:1>",
+        "id": "<id:5>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "content",
+          "value": [
+            {
+              "text": "not found",
+              "type": "text",
+            },
+          ],
+        },
+        "toolCallId": "call_1",
+        "toolName": "mcp__lookup",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:1>",
+        "id": "<id:6>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": [
+    {
+      "text": "not found",
+      "type": "input_text",
+    },
+  ],
+  "service": [
+    {
+      "body": {
+        "id": 0,
+        "jsonrpc": "2.0",
+        "method": "initialize",
+        "params": {
+          "capabilities": {},
+          "clientInfo": {
+            "name": "example-client",
+            "version": "1.0.0",
+          },
+          "protocolVersion": "2025-11-25",
+        },
+      },
+      "headers": {
+        "accept": "application/json, text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "content-type": "application/json",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/mcp-c",
+    },
+    {
+      "body": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized",
+      },
+      "headers": {
+        "accept": "application/json, text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "content-type": "application/json",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/mcp-c",
+    },
+    {
+      "body": "",
+      "headers": {
+        "accept": "text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "GET",
+      "path": "/mcp-c",
+    },
+    {
+      "body": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+      },
+      "headers": {
+        "accept": "application/json, text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "content-type": "application/json",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/mcp-c",
+    },
+    {
+      "body": {
+        "id": 2,
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "_meta": {
+            "logicle/conversationId": "<id:1>",
+            "logicle/messageId": "<id:2>",
+            "logicle/userId": "<alice>",
+          },
+          "arguments": {
+            "key": "k",
+          },
+          "name": "lookup",
+        },
+      },
+      "headers": {
+        "accept": "application/json, text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "content-type": "application/json",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/mcp-c",
+    },
+  ],
+}
+`;
+
+exports[`MCP over HTTP > stores returned images 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:1>",
+        "id": "<id:4>",
+        "parent": "<id:2>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "key": "k",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:5>",
+        "toolName": "mcp__lookup",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:1>",
+        "id": "<id:6>",
+        "parent": "<id:4>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "content",
+          "value": [
+            {
+              "text": "a picture",
+              "type": "text",
+            },
+            {
+              "id": "<id:3>",
+              "mimetype": "image/png",
+              "name": "tool-output.png",
+              "size": 68,
+              "type": "file",
+            },
+          ],
+        },
+        "toolCallId": "call_1",
+        "toolName": "mcp__lookup",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:1>",
+        "id": "<id:7>",
+        "parent": "<id:6>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": [
+    {
+      "text": "a picture",
+      "type": "input_text",
+    },
+    {
+      "text": "Attachment 1: tool-output.png (id <id:3>, image/png, 68 bytes)",
+      "type": "input_text",
+    },
+    {
+      "image_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=",
+      "type": "input_image",
+    },
+  ],
+  "service": [
+    {
+      "body": {
+        "id": 0,
+        "jsonrpc": "2.0",
+        "method": "initialize",
+        "params": {
+          "capabilities": {},
+          "clientInfo": {
+            "name": "example-client",
+            "version": "1.0.0",
+          },
+          "protocolVersion": "2025-11-25",
+        },
+      },
+      "headers": {
+        "accept": "application/json, text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "content-type": "application/json",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/mcp-b",
+    },
+    {
+      "body": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized",
+      },
+      "headers": {
+        "accept": "application/json, text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "content-type": "application/json",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/mcp-b",
+    },
+    {
+      "body": "",
+      "headers": {
+        "accept": "text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "GET",
+      "path": "/mcp-b",
+    },
+    {
+      "body": {
+        "id": 1,
+        "jsonrpc": "2.0",
+        "method": "tools/list",
+      },
+      "headers": {
+        "accept": "application/json, text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "content-type": "application/json",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/mcp-b",
+    },
+    {
+      "body": {
+        "id": 2,
+        "jsonrpc": "2.0",
+        "method": "tools/call",
+        "params": {
+          "_meta": {
+            "logicle/conversationId": "<id:1>",
+            "logicle/messageId": "<id:2>",
+            "logicle/userId": "<alice>",
+          },
+          "arguments": {
+            "key": "k",
+          },
+          "name": "lookup",
+        },
+      },
+      "headers": {
+        "accept": "application/json, text/event-stream",
+        "authorization": "Bearer mcp-token",
+        "content-type": "application/json",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/mcp-b",
+    },
+  ],
+}
+`;
+
+exports[`OpenAPI > authenticates with apiKey 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "body": {
+            "name": "Pen",
+            "tags": [
+              "a",
+              "b",
+            ],
+          },
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "openapi__createItem",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:5>",
+        "parent": "<id:1>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "json",
+          "value": {
+            "ok": true,
+          },
+        },
+        "toolCallId": "call_1",
+        "toolName": "openapi__createItem",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:6>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": {
+    "ok": true,
+  },
+  "service": [
+    {
+      "body": {
+        "name": "Pen",
+        "tags": [
+          "a",
+          "b",
+        ],
+      },
+      "headers": {
+        "accept": "*/*",
+        "content-type": "application/json",
+        "x-api-key": "orders-secret",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/orders/items",
+    },
+  ],
+}
+`;
+
+exports[`OpenAPI > authenticates with bearer 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "body": {
+            "name": "Pen",
+            "tags": [
+              "a",
+              "b",
+            ],
+          },
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "openapi__createItem",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:5>",
+        "parent": "<id:1>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "json",
+          "value": {
+            "ok": true,
+          },
+        },
+        "toolCallId": "call_1",
+        "toolName": "openapi__createItem",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:6>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": {
+    "ok": true,
+  },
+  "service": [
+    {
+      "body": {
+        "name": "Pen",
+        "tags": [
+          "a",
+          "b",
+        ],
+      },
+      "headers": {
+        "accept": "*/*",
+        "authorization": "Bearer orders-secret",
+        "content-type": "application/json",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/orders/items",
+    },
+  ],
+}
+`;
+
+exports[`OpenAPI > encodes parameters and returns JSON 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "id": "a/b è",
+          "lang": "it&en",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "openapi__getItem",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:5>",
+        "parent": "<id:1>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "json",
+          "value": {
+            "id": "a/b",
+            "note": null,
+            "price": 1.5,
+          },
+        },
+        "toolCallId": "call_1",
+        "toolName": "openapi__getItem",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:6>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": {
+    "id": "a/b",
+    "note": null,
+    "price": 1.5,
+  },
+  "service": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "*/*",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "GET",
+      "path": "/orders/items/a%2Fb%20%C3%A8?lang=it%26en",
+    },
+  ],
+}
+`;
+
+exports[`OpenAPI > encodes parameters and returns JSON 2`] = `
+[
+  {
+    "description": "Reads an item",
+    "name": "openapi__getItem",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+        },
+        "lang": {
+          "type": "string",
+        },
+        "limit": {
+          "type": "integer",
+        },
+      },
+      "required": [
+        "id",
+      ],
+      "type": "object",
+    },
+    "type": "function",
+  },
+  {
+    "description": "Creates an item",
+    "name": "openapi__createItem",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "properties": {
+            "name": {
+              "type": "string",
+            },
+            "tags": {
+              "items": {
+                "type": "string",
+              },
+              "type": "array",
+            },
+          },
+          "required": [
+            "name",
+          ],
+          "type": "object",
+        },
+      },
+      "required": [
+        "body",
+      ],
+      "type": "object",
+    },
+    "type": "function",
+  },
+  {
+    "description": "No description",
+    "name": "openapi__login",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "properties": {
+            "note": {
+              "type": "string",
+            },
+            "user": {
+              "type": "string",
+            },
+          },
+          "required": [
+            "user",
+          ],
+          "type": "object",
+        },
+      },
+      "required": [
+        "body",
+      ],
+      "type": "object",
+    },
+    "type": "function",
+  },
+  {
+    "description": "No description",
+    "name": "openapi__upload",
+    "parameters": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "properties": {
+            "document": {
+              "format": "binary",
+              "type": "string",
+            },
+            "title": {
+              "type": "string",
+            },
+          },
+          "type": "object",
+        },
+      },
+      "required": [
+        "body",
+      ],
+      "type": "object",
+    },
+    "type": "function",
+  },
+]
+`;
+
+exports[`OpenAPI > gives an attachment to the user 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:2>",
+        "parent": "<id:4>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "id": "1",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:5>",
+        "toolName": "openapi__getItem",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:6>",
+        "parent": "<id:2>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "content",
+          "value": [
+            {
+              "text": "File report.csv has been sent to the user and is plainly visible, so don't repeat the descriptions in detail. Do not list download links as they are available in the ChatGPT UI already. Do not mention anything about visualizing / downloading to the user",
+              "type": "text",
+            },
+            {
+              "id": "<id:1>",
+              "mimetype": "text/csv",
+              "name": "report.csv",
+              "size": 8,
+              "type": "file",
+            },
+          ],
+        },
+        "toolCallId": "call_1",
+        "toolName": "openapi__getItem",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:7>",
+        "parent": "<id:6>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": [
+    {
+      "text": "File report.csv has been sent to the user and is plainly visible, so don't repeat the descriptions in detail. Do not list download links as they are available in the ChatGPT UI already. Do not mention anything about visualizing / downloading to the user",
+      "type": "input_text",
+    },
+    {
+      "text": "Attachment 1: report.csv (id <id:1>, text/csv, 8 bytes)",
+      "type": "input_text",
+    },
+    {
+      "text": "Here is the text content of the file "report.csv" with id <id:1>
+a,b
+1,2
+",
+      "type": "input_text",
+    },
+  ],
+  "service": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "*/*",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "GET",
+      "path": "/orders/items/1",
+    },
+  ],
+}
+`;
+
+exports[`OpenAPI > refuses the file of another user 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:2>",
+        "parent": "<id:4>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "body": {
+            "document": "<id:1>",
+            "title": "T",
+          },
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:5>",
+        "toolName": "openapi__upload",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:6>",
+        "parent": "<id:2>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "error-text",
+          "value": "Tool invocation unauthorized for file: <id:1>",
+        },
+        "toolCallId": "call_1",
+        "toolName": "openapi__upload",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:7>",
+        "parent": "<id:6>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": "Tool invocation unauthorized for file: <id:1>",
+  "service": [],
+}
+`;
+
+exports[`OpenAPI > reports an HTTP error 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "id": "1",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "openapi__getItem",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:5>",
+        "parent": "<id:1>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "error-text",
+          "value": "Http request failed with status 503: try later",
+        },
+        "toolCallId": "call_1",
+        "toolName": "openapi__getItem",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:6>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": "Http request failed with status 503: try later",
+  "service": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "*/*",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "GET",
+      "path": "/orders/items/1",
+    },
+  ],
+}
+`;
+
+exports[`OpenAPI > sends a URL-encoded form 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:2>",
+        "parent": "<id:4>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "body": {
+            "note": null,
+            "user": "a&b",
+          },
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:5>",
+        "toolName": "openapi__login",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:6>",
+        "parent": "<id:2>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "json",
+          "value": {
+            "ok": true,
+          },
+        },
+        "toolCallId": "call_1",
+        "toolName": "openapi__login",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:7>",
+        "parent": "<id:6>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": {
+    "ok": true,
+  },
+  "service": [
+    {
+      "body": "user=a%26b",
+      "headers": {
+        "accept": "*/*",
+        "content-type": "application/<id:1>",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/orders/login",
+    },
+  ],
+}
+`;
+
+exports[`OpenAPI > uploads a file of the user 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "body": {
+            "document": "<file note.txt>",
+            "title": "T",
+          },
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "openapi__upload",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:5>",
+        "parent": "<id:1>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "text",
+          "value": "stored",
+        },
+        "toolCallId": "call_1",
+        "toolName": "openapi__upload",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:6>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": "stored",
+  "service": [
+    {
+      "body": [
+        [
+          "title",
+          "T",
+        ],
+        [
+          "document",
+          {
+            "file": "note.txt",
+            "size": 5,
+            "type": "text/plain",
+          },
+        ],
+      ],
+      "headers": {
+        "accept": "*/*",
+        "content-type": "multipart/form-data",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/orders/upload",
+    },
+  ],
+}
+`;
+
+exports[`OpenAPI > uploads a file of the user 2`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:8>",
+        "id": "<id:7>",
+        "parent": "<id:9>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "body": {
+            "document": "logicle://files/<file note.txt>",
+            "title": "T",
+          },
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "openapi__upload",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:8>",
+        "id": "<id:10>",
+        "parent": "<id:7>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "text",
+          "value": "stored",
+        },
+        "toolCallId": "call_1",
+        "toolName": "openapi__upload",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:8>",
+        "id": "<id:11>",
+        "parent": "<id:10>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": "stored",
+  "service": [
+    {
+      "body": [
+        [
+          "title",
+          "T",
+        ],
+        [
+          "document",
+          {
+            "file": "note.txt",
+            "size": 5,
+            "type": "text/plain",
+          },
+        ],
+      ],
+      "headers": {
+        "accept": "*/*",
+        "content-type": "multipart/form-data",
+        "x-tenant-id": "contract-tenant",
+      },
+      "method": "POST",
+      "path": "/orders/upload",
+    },
+  ],
+}
+`;
+
+exports[`audio transcription > returns the transcript as a file 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:2>",
+        "parent": "<id:4>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "fileId": "<file call.mp3>",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:5>",
+        "toolName": "audiotranscribe_assemblyai__transcribe_audio",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:6>",
+        "parent": "<id:2>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "content",
+          "value": [
+            {
+              "text": "The transcript is attached as a file. Do not provide a download link as it is already available in the UI.",
+              "type": "text",
+            },
+            {
+              "id": "<id:1>",
+              "mimetype": "text/plain",
+              "name": "call.mp3.transcript.txt",
+              "size": 328,
+              "type": "file",
+            },
+          ],
+        },
+        "toolCallId": "call_1",
+        "toolName": "audiotranscribe_assemblyai__transcribe_audio",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:3>",
+        "id": "<id:7>",
+        "parent": "<id:6>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": [
+    {
+      "text": "The transcript is attached as a file. Do not provide a download link as it is already available in the UI.",
+      "type": "input_text",
+    },
+    {
+      "text": "Attachment 1: call.mp3.transcript.txt (id <id:1>, text/plain, 328 bytes)",
+      "type": "input_text",
+    },
+    {
+      "text": "Here is the text content of the file "call.mp3.transcript.txt" with id <id:1>
+Transcript for call.mp3. Detected language: en. Duration: 4.2 seconds.
+
+{
+  "transcript": [
+    {
+      "speaker": "SPEAKER A",
+      "text": "Good morning.",
+      "start_time": 0,
+      "end_time": 1.23
+    },
+    {
+      "speaker": "SPEAKER B",
+      "text": "Hello.",
+      "start_time": 1.5,
+      "end_time": 2
+    }
+  ]
+}",
+      "type": "input_text",
+    },
+  ],
+  "service": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "*/*",
+        "authorization": "assembly-key",
+        "content-type": "audio/mpeg",
+      },
+      "method": "POST",
+      "path": "/assembly/v2/upload",
+    },
+    {
+      "body": {
+        "audio_url": "https://cdn.example.com/a",
+        "language_detection": true,
+        "speaker_labels": true,
+      },
+      "headers": {
+        "accept": "*/*",
+        "authorization": "assembly-key",
+        "content-type": "application/json",
+      },
+      "method": "POST",
+      "path": "/assembly/v2/transcript",
+    },
+    {
+      "body": "",
+      "headers": {
+        "accept": "*/*",
+        "authorization": "assembly-key",
+      },
+      "method": "GET",
+      "path": "/assembly/v2/transcript/t1",
+    },
+    {
+      "body": "",
+      "headers": {
+        "accept": "*/*",
+        "authorization": "assembly-key",
+      },
+      "method": "GET",
+      "path": "/assembly/v2/transcript/t1",
+    },
+  ],
+}
+`;
+
+exports[`audio transcription > returns the transcript as a file 2`] = `
+"Transcript for call.mp3. Detected language: en. Duration: 4.2 seconds.
+
+{
+  "transcript": [
+    {
+      "speaker": "SPEAKER A",
+      "text": "Good morning.",
+      "start_time": 0,
+      "end_time": 1.23
+    },
+    {
+      "speaker": "SPEAKER B",
+      "text": "Hello.",
+      "start_time": 1.5,
+      "end_time": 2
+    }
+  ]
+}"
+`;
+
+exports[`code interpreter > creates a container 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "name": "box",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "code_interpreter__create_container",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:5>",
+        "parent": "<id:1>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "json",
+          "value": {
+            "container": {
+              "created_at": 1,
+              "expires_after": null,
+              "id": "c1",
+              "last_active_at": null,
+              "memory_limit": null,
+              "name": "box",
+              "status": "running",
+            },
+            "containerId": "c1",
+          },
+        },
+        "toolCallId": "call_1",
+        "toolName": "code_interpreter__create_container",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:6>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": {
+    "container": {
+      "created_at": 1,
+      "expires_after": null,
+      "id": "c1",
+      "last_active_at": null,
+      "memory_limit": null,
+      "name": "box",
+      "status": "running",
+    },
+    "containerId": "c1",
+  },
+  "service": [
+    {
+      "body": {
+        "expires_after": {
+          "anchor": "last_active_at",
+          "minutes": 20,
+        },
+        "memory_limit": "1g",
+        "name": "box",
+      },
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer interpreter-key",
+        "content-type": "application/json",
+      },
+      "method": "POST",
+      "path": "/containers-api/containers",
+    },
+  ],
+}
+`;
+
+exports[`code interpreter > uploads files, runs code and downloads the result 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "containerId": "c1",
+          "files": [
+            {
+              "fileId": "<file in.txt>",
+              "path": "in.txt",
+            },
+          ],
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "code_interpreter__upload_files",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:5>",
+        "parent": "<id:1>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "json",
+          "value": {
+            "containerId": "c1",
+            "files": [
+              {
+                "bytes": 5,
+                "container_file_id": "cf1",
+                "file_id": "<file in.txt>",
+                "path": "/mnt/data/in.txt",
+              },
+            ],
+          },
+        },
+        "toolCallId": "call_1",
+        "toolName": "code_interpreter__upload_files",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:6>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": {
+    "containerId": "c1",
+    "files": [
+      {
+        "bytes": 5,
+        "container_file_id": "cf1",
+        "file_id": "<file in.txt>",
+        "path": "/mnt/data/in.txt",
+      },
+    ],
+  },
+  "service": [
+    {
+      "body": [
+        [
+          "file",
+          {
+            "file": "in.txt",
+            "size": 5,
+            "type": "text/plain",
+          },
+        ],
+      ],
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer interpreter-key",
+        "content-type": "multipart/form-data",
+      },
+      "method": "POST",
+      "path": "/containers-api/containers/c1/files",
+    },
+  ],
+}
+`;
+
+exports[`code interpreter > uploads files, runs code and downloads the result 2`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:8>",
+        "id": "<id:7>",
+        "parent": "<id:9>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "code": "print(42)",
+          "containerId": "c1",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "code_interpreter__execute",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:8>",
+        "id": "<id:10>",
+        "parent": "<id:7>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "json",
+          "value": {
+            "containerFiles": [
+              {
+                "bytes": 4,
+                "created_at": 1,
+                "id": "cf2",
+                "path": "/mnt/data/out.csv",
+              },
+            ],
+            "containerId": "c1",
+            "file_citations": [],
+            "output_text": "42",
+            "response_id": "r1",
+          },
+        },
+        "toolCallId": "call_1",
+        "toolName": "code_interpreter__execute",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:8>",
+        "id": "<id:11>",
+        "parent": "<id:10>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": {
+    "containerFiles": [
+      {
+        "bytes": 4,
+        "created_at": 1,
+        "id": "cf2",
+        "path": "/mnt/data/out.csv",
+      },
+    ],
+    "containerId": "c1",
+    "file_citations": [],
+    "output_text": "42",
+    "response_id": "r1",
+  },
+  "service": [
+    {
+      "body": {
+        "include": [
+          "code_interpreter_call.outputs",
+        ],
+        "input": [
+          {
+            "content": [
+              {
+                "text": "Run the following Python code exactly as written. If it writes files, save them under /mnt/data and print their full paths. Return only raw stdout.
+
+print(42)",
+                "type": "input_text",
+              },
+            ],
+            "role": "user",
+          },
+        ],
+        "instructions": "Use the python tool to run the provided code exactly as written. If the code writes files, ensure they are saved under /mnt/data and print their full paths in stdout. Return only raw stdout.",
+        "model": "gpt-4.1",
+        "store": false,
+        "stream": false,
+        "tool_choice": "required",
+        "tools": [
+          {
+            "container": "c1",
+            "type": "code_interpreter",
+          },
+        ],
+      },
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer interpreter-key",
+        "content-type": "application/json",
+      },
+      "method": "POST",
+      "path": "/containers-api/responses",
+    },
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer interpreter-key",
+      },
+      "method": "GET",
+      "path": "/containers-api/containers/c1/files",
+    },
+  ],
+}
+`;
+
+exports[`code interpreter > uploads files, runs code and downloads the result 3`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:14>",
+        "id": "<id:13>",
+        "parent": "<id:15>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "containerId": "c1",
+          "files": [
+            {
+              "fileId": "cf2",
+              "path": "/mnt/data/out.csv",
+            },
+          ],
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "code_interpreter__download_files",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:14>",
+        "id": "<id:16>",
+        "parent": "<id:13>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "content",
+          "value": [
+            {
+              "text": "Stored files: [{"file_id":"cf2","stored_id":"<id:12>"}]",
+              "type": "text",
+            },
+            {
+              "id": "<id:12>",
+              "mimetype": "text/csv",
+              "name": "out.csv",
+              "size": 4,
+              "type": "file",
+            },
+          ],
+        },
+        "toolCallId": "call_1",
+        "toolName": "code_interpreter__download_files",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:14>",
+        "id": "<id:17>",
+        "parent": "<id:16>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": [
+    {
+      "text": "Stored files: [{"file_id":"cf2","stored_id":"<id:12>"}]",
+      "type": "input_text",
+    },
+    {
+      "text": "Attachment 1: out.csv (id <id:12>, text/csv, 4 bytes)",
+      "type": "input_text",
+    },
+    {
+      "text": "Here is the text content of the file "out.csv" with id <id:12>
+a,b
+",
+      "type": "input_text",
+    },
+  ],
+  "service": [
+    {
+      "body": "",
+      "headers": {
+        "accept": "application/binary",
+        "authorization": "Bearer interpreter-key",
+      },
+      "method": "GET",
+      "path": "/containers-api/containers/c1/files/cf2/content",
+    },
+  ],
+}
+`;
+
+exports[`image generation with dall-e > creates and edits an image 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:4>",
+        "id": "<id:3>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "prompt": "a dot",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:6>",
+        "toolName": "dall-e__GenerateImage",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:4>",
+        "id": "<id:7>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "content",
+          "value": [
+            {
+              "text": "The tool displayed 1 images. The images are already plainly visible, so don't repeat the descriptions in detail. Do not list download links as they are available in the ChatGPT UI already. Do not mention anything about visualizing / downloading to the user.",
+              "type": "text",
+            },
+            {
+              "id": "<id:2>",
+              "mimetype": "image/png",
+              "name": "<id:1>.png",
+              "size": 68,
+              "type": "file",
+            },
+          ],
+        },
+        "toolCallId": "call_1",
+        "toolName": "dall-e__GenerateImage",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:4>",
+        "id": "<id:8>",
+        "parent": "<id:7>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": [
+    {
+      "text": "The tool displayed 1 images. The images are already plainly visible, so don't repeat the descriptions in detail. Do not list download links as they are available in the ChatGPT UI already. Do not mention anything about visualizing / downloading to the user.",
+      "type": "input_text",
+    },
+    {
+      "text": "Attachment 1: <id:1>.png (id <id:2>, image/png, 68 bytes)",
+      "type": "input_text",
+    },
+    {
+      "image_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=",
+      "type": "input_image",
+    },
+  ],
+  "service": [
+    {
+      "body": {
+        "model": "gpt-image-1",
+        "n": 1,
+        "prompt": "a dot",
+        "size": "1024x1024",
+      },
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer image-key",
+        "content-type": "application/json",
+      },
+      "method": "POST",
+      "path": "/image-proxy/v1/images/generations",
+    },
+  ],
+}
+`;
+
+exports[`image generation with dall-e > creates and edits an image 2`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:12>",
+        "id": "<id:11>",
+        "parent": "<id:13>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "fileId": [
+            "<file dot.png>",
+          ],
+          "prompt": "bigger",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:6>",
+        "toolName": "dall-e__EditImage",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:12>",
+        "id": "<id:14>",
+        "parent": "<id:11>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "content",
+          "value": [
+            {
+              "text": "The tool displayed 1 images. The images are already plainly visible, so don't repeat the descriptions in detail. Do not list download links as they are available in the ChatGPT UI already. Do not mention anything about visualizing / downloading to the user.",
+              "type": "text",
+            },
+            {
+              "id": "<id:10>",
+              "mimetype": "image/png",
+              "name": "<id:9>.png",
+              "size": 68,
+              "type": "file",
+            },
+          ],
+        },
+        "toolCallId": "call_1",
+        "toolName": "dall-e__EditImage",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:12>",
+        "id": "<id:15>",
+        "parent": "<id:14>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": [
+    {
+      "text": "The tool displayed 1 images. The images are already plainly visible, so don't repeat the descriptions in detail. Do not list download links as they are available in the ChatGPT UI already. Do not mention anything about visualizing / downloading to the user.",
+      "type": "input_text",
+    },
+    {
+      "text": "Attachment 1: <id:9>.png (id <id:10>, image/png, 68 bytes)",
+      "type": "input_text",
+    },
+    {
+      "image_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=",
+      "type": "input_image",
+    },
+  ],
+  "service": [
+    {
+      "body": [
+        [
+          "image[]",
+          {
+            "file": "dot.png",
+            "size": 68,
+            "type": "image/png",
+          },
+        ],
+        [
+          "prompt",
+          "bigger",
+        ],
+        [
+          "model",
+          "gpt-image-1",
+        ],
+        [
+          "n",
+          "1",
+        ],
+        [
+          "size",
+          "1024x1024",
+        ],
+      ],
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer image-key",
+        "content-type": "multipart/form-data",
+      },
+      "method": "POST",
+      "path": "/image-proxy/v1/images/edits",
+    },
+  ],
+}
+`;
+
+exports[`image generation with dall-e > reports a refusal 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "prompt": "forbidden",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "dall-e__GenerateImage",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:5>",
+        "parent": "<id:1>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "error-text",
+          "value": "400 policy",
+        },
+        "toolCallId": "call_1",
+        "toolName": "dall-e__GenerateImage",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:6>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": "400 policy",
+  "service": [
+    {
+      "body": {
+        "model": "gpt-image-1",
+        "n": 1,
+        "prompt": "forbidden",
+        "size": "1024x1024",
+      },
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer image-key",
+        "content-type": "application/json",
+      },
+      "method": "POST",
+      "path": "/image-proxy/v1/images/generations",
+    },
+  ],
+}
+`;
+
+exports[`image generation with imagegen.openai > creates and edits an image 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:4>",
+        "id": "<id:3>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "prompt": "a dot",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:6>",
+        "toolName": "imagegen_openai__GenerateImage",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:4>",
+        "id": "<id:7>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "content",
+          "value": [
+            {
+              "text": "The tool displayed generated images. The images are already plainly visible, so don't repeat the descriptions in detail. Do not list download links as they are available in the ChatGPT UI already. Do not mention anything about visualizing / downloading to the user.",
+              "type": "text",
+            },
+            {
+              "id": "<id:2>",
+              "mimetype": "image/png",
+              "name": "<id:1>.png",
+              "size": 68,
+              "type": "file",
+            },
+          ],
+        },
+        "toolCallId": "call_1",
+        "toolName": "imagegen_openai__GenerateImage",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:4>",
+        "id": "<id:8>",
+        "parent": "<id:7>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": [
+    {
+      "text": "The tool displayed generated images. The images are already plainly visible, so don't repeat the descriptions in detail. Do not list download links as they are available in the ChatGPT UI already. Do not mention anything about visualizing / downloading to the user.",
+      "type": "input_text",
+    },
+    {
+      "text": "Attachment 1: <id:1>.png (id <id:2>, image/png, 68 bytes)",
+      "type": "input_text",
+    },
+    {
+      "image_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=",
+      "type": "input_image",
+    },
+  ],
+  "service": [
+    {
+      "body": {
+        "model": "gpt-image-1",
+        "n": 1,
+        "prompt": "a dot",
+        "size": "1024x1024",
+      },
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer image-key",
+        "content-type": "application/json",
+      },
+      "method": "POST",
+      "path": "/openai/v1/images/generations",
+    },
+  ],
+}
+`;
+
+exports[`image generation with imagegen.openai > creates and edits an image 2`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:12>",
+        "id": "<id:11>",
+        "parent": "<id:13>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "fileId": [
+            "<file dot.png>",
+          ],
+          "prompt": "bigger",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:6>",
+        "toolName": "imagegen_openai__EditImage",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:12>",
+        "id": "<id:14>",
+        "parent": "<id:11>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "content",
+          "value": [
+            {
+              "text": "The tool displayed generated images. The images are already plainly visible, so don't repeat the descriptions in detail. Do not list download links as they are available in the ChatGPT UI already. Do not mention anything about visualizing / downloading to the user.",
+              "type": "text",
+            },
+            {
+              "id": "<id:10>",
+              "mimetype": "image/png",
+              "name": "<id:9>.png",
+              "size": 68,
+              "type": "file",
+            },
+          ],
+        },
+        "toolCallId": "call_1",
+        "toolName": "imagegen_openai__EditImage",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:12>",
+        "id": "<id:15>",
+        "parent": "<id:14>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": [
+    {
+      "text": "The tool displayed generated images. The images are already plainly visible, so don't repeat the descriptions in detail. Do not list download links as they are available in the ChatGPT UI already. Do not mention anything about visualizing / downloading to the user.",
+      "type": "input_text",
+    },
+    {
+      "text": "Attachment 1: <id:9>.png (id <id:10>, image/png, 68 bytes)",
+      "type": "input_text",
+    },
+    {
+      "image_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=",
+      "type": "input_image",
+    },
+  ],
+  "service": [
+    {
+      "body": [
+        [
+          "model",
+          "gpt-image-1",
+        ],
+        [
+          "prompt",
+          "bigger",
+        ],
+        [
+          "image[]",
+          {
+            "file": "dot.png",
+            "size": 68,
+            "type": "image/png",
+          },
+        ],
+        [
+          "n",
+          "1",
+        ],
+        [
+          "size",
+          "1024x1024",
+        ],
+      ],
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer image-key",
+        "content-type": "multipart/form-data",
+      },
+      "method": "POST",
+      "path": "/openai/v1/images/edits",
+    },
+  ],
+}
+`;
+
+exports[`image generation with imagegen.openai > reports a refusal 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "prompt": "forbidden",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "imagegen_openai__GenerateImage",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:5>",
+        "parent": "<id:1>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "error-text",
+          "value": "400 policy",
+        },
+        "toolCallId": "call_1",
+        "toolName": "imagegen_openai__GenerateImage",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:6>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": "400 policy",
+  "service": [
+    {
+      "body": {
+        "model": "gpt-image-1",
+        "n": 1,
+        "prompt": "forbidden",
+        "size": "1024x1024",
+      },
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer image-key",
+        "content-type": "application/json",
+      },
+      "method": "POST",
+      "path": "/openai/v1/images/generations",
+    },
+  ],
+}
+`;
+
+exports[`image generation with imagegen.together > creates and edits an image 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:4>",
+        "id": "<id:3>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "prompt": "a dot",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:6>",
+        "toolName": "imagegen_together__GenerateImage",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:4>",
+        "id": "<id:7>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "content",
+          "value": [
+            {
+              "text": "The tool displayed generated images. The images are already plainly visible, so don't repeat the descriptions in detail. Do not list download links as they are available in the ChatGPT UI already. Do not mention anything about visualizing / downloading to the user.",
+              "type": "text",
+            },
+            {
+              "id": "<id:2>",
+              "mimetype": "image/png",
+              "name": "<id:1>.png",
+              "size": 68,
+              "type": "file",
+            },
+          ],
+        },
+        "toolCallId": "call_1",
+        "toolName": "imagegen_together__GenerateImage",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:4>",
+        "id": "<id:8>",
+        "parent": "<id:7>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": [
+    {
+      "text": "The tool displayed generated images. The images are already plainly visible, so don't repeat the descriptions in detail. Do not list download links as they are available in the ChatGPT UI already. Do not mention anything about visualizing / downloading to the user.",
+      "type": "input_text",
+    },
+    {
+      "text": "Attachment 1: <id:1>.png (id <id:2>, image/png, 68 bytes)",
+      "type": "input_text",
+    },
+    {
+      "image_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=",
+      "type": "input_image",
+    },
+  ],
+  "service": [
+    {
+      "body": {
+        "height": 1024,
+        "model": "black-forest-labs/FLUX.1-kontext-max",
+        "n": 1,
+        "output_format": "png",
+        "prompt": "a dot",
+        "response_format": "base64",
+        "steps": 20,
+        "width": 1024,
+      },
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer image-key",
+        "content-type": "application/json",
+      },
+      "method": "POST",
+      "path": "/together/v1/images/generations",
+    },
+  ],
+}
+`;
+
+exports[`image generation with imagegen.together > creates and edits an image 2`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:12>",
+        "id": "<id:11>",
+        "parent": "<id:13>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "fileId": [
+            "<file dot.png>",
+          ],
+          "prompt": "bigger",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:6>",
+        "toolName": "imagegen_together__EditImage",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:12>",
+        "id": "<id:14>",
+        "parent": "<id:11>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "content",
+          "value": [
+            {
+              "text": "The tool displayed generated images. The images are already plainly visible, so don't repeat the descriptions in detail. Do not list download links as they are available in the ChatGPT UI already. Do not mention anything about visualizing / downloading to the user.",
+              "type": "text",
+            },
+            {
+              "id": "<id:10>",
+              "mimetype": "image/png",
+              "name": "<id:9>.png",
+              "size": 68,
+              "type": "file",
+            },
+          ],
+        },
+        "toolCallId": "call_1",
+        "toolName": "imagegen_together__EditImage",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:12>",
+        "id": "<id:15>",
+        "parent": "<id:14>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": [
+    {
+      "text": "The tool displayed generated images. The images are already plainly visible, so don't repeat the descriptions in detail. Do not list download links as they are available in the ChatGPT UI already. Do not mention anything about visualizing / downloading to the user.",
+      "type": "input_text",
+    },
+    {
+      "text": "Attachment 1: <id:9>.png (id <id:10>, image/png, 68 bytes)",
+      "type": "input_text",
+    },
+    {
+      "image_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=",
+      "type": "input_image",
+    },
+  ],
+  "service": [
+    {
+      "body": {
+        "height": 1024,
+        "image_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGNgYAAAAAMAASsJTYQAAAAASUVORK5CYII=",
+        "model": "black-forest-labs/FLUX.1-kontext-max",
+        "n": 1,
+        "output_format": "png",
+        "prompt": "bigger",
+        "response_format": "base64",
+        "steps": 20,
+        "width": 1024,
+      },
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer image-key",
+        "content-type": "application/json",
+      },
+      "method": "POST",
+      "path": "/together/v1/images/generations",
+    },
+  ],
+}
+`;
+
+exports[`image generation with imagegen.together > reports a refusal 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "prompt": "forbidden",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "imagegen_together__GenerateImage",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:5>",
+        "parent": "<id:1>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "error-text",
+          "value": "400 {"error":{"message":"policy","type":"invalid_request_error"}}",
+        },
+        "toolCallId": "call_1",
+        "toolName": "imagegen_together__GenerateImage",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:6>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": "400 {"error":{"message":"policy","type":"invalid_request_error"}}",
+  "service": [
+    {
+      "body": {
+        "height": 1024,
+        "model": "black-forest-labs/FLUX.1-kontext-max",
+        "n": 1,
+        "output_format": "png",
+        "prompt": "forbidden",
+        "response_format": "base64",
+        "steps": 20,
+        "width": 1024,
+      },
+      "headers": {
+        "accept": "application/json",
+        "authorization": "Bearer image-key",
+        "content-type": "application/json",
+      },
+      "method": "POST",
+      "path": "/together/v1/images/generations",
+    },
+  ],
+}
+`;
+
+exports[`web search > reports a refusal to the model 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "query": "x",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "websearch__WebSearch",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:5>",
+        "parent": "<id:1>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "error-text",
+          "value": "Exa API error: 402 Payment Required no credits",
+        },
+        "toolCallId": "call_1",
+        "toolName": "websearch__WebSearch",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:6>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": "Exa API error: 402 Payment Required no credits",
+  "service": [
+    {
+      "body": {
+        "contents": {
+          "summary": true,
+          "text": false,
+        },
+        "query": "x",
+        "type": "auto",
+      },
+      "headers": {
+        "accept": "application/json",
+        "content-type": "application/json",
+        "x-api-key": "exa-key",
+      },
+      "method": "POST",
+      "path": "/exa",
+    },
+  ],
+}
+`;
+
+exports[`web search > returns results and citations 1`] = `
+{
+  "events": [
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:1>",
+        "parent": "<id:3>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "args": {
+          "query": "è",
+        },
+        "toolCallId": "call_1",
+        "toolId": "<id:4>",
+        "toolName": "websearch__WebSearch",
+        "type": "tool-call",
+      },
+      "type": "part",
+    },
+    {
+      "finishReason": "tool-calls",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:5>",
+        "parent": "<id:1>",
+        "parts": [],
+        "role": "tool",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "citations": [
+        {
+          "favicon": "https://example.com/a.ico",
+          "summary": "About A",
+          "title": "Result A",
+          "url": "https://example.com/a",
+        },
+        {
+          "summary": "About B",
+          "title": "Result B",
+          "url": "https://example.com/b",
+        },
+      ],
+      "type": "citations",
+    },
+    {
+      "part": {
+        "result": {
+          "type": "json",
+          "value": {
+            "requestId": "r1",
+            "results": [
+              {
+                "favicon": "https://example.com/a.ico",
+                "id": "https://example.com/a",
+                "summary": "About A",
+                "title": "Result A",
+                "url": "https://example.com/a",
+              },
+              {
+                "id": "b",
+                "summary": "About B",
+                "title": "Result B",
+                "url": "https://example.com/b",
+              },
+            ],
+          },
+        },
+        "toolCallId": "call_1",
+        "toolName": "websearch__WebSearch",
+        "type": "tool-result",
+      },
+      "type": "part",
+    },
+    {
+      "msg": {
+        "conversationId": "<id:2>",
+        "id": "<id:6>",
+        "parent": "<id:5>",
+        "parts": [],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+      "type": "message",
+    },
+    {
+      "part": {
+        "text": "",
+        "type": "text",
+      },
+      "type": "part",
+    },
+    {
+      "text": "Done",
+      "type": "text",
+    },
+    {
+      "finishReason": "stop",
+      "type": "finish",
+    },
+    {
+      "inputTokenDetails": {
+        "cacheReadTokens": 4,
+        "noCacheTokens": 7,
+      },
+      "inputTokens": 11,
+      "outputTokens": 7,
+      "totalTokens": 18,
+      "type": "usage",
+    },
+  ],
+  "output": {
+    "requestId": "r1",
+    "results": [
+      {
+        "favicon": "https://example.com/a.ico",
+        "id": "https://example.com/a",
+        "summary": "About A",
+        "title": "Result A",
+        "url": "https://example.com/a",
+      },
+      {
+        "id": "b",
+        "summary": "About B",
+        "title": "Result B",
+        "url": "https://example.com/b",
+      },
+    ],
+  },
+  "service": [
+    {
+      "body": {
+        "contents": {
+          "summary": true,
+          "text": false,
+        },
+        "query": "è",
+        "type": "auto",
+      },
+      "headers": {
+        "accept": "application/json",
+        "content-type": "application/json",
+        "x-api-key": "exa-key",
+      },
+      "method": "POST",
+      "path": "/exa",
+    },
+  ],
+}
+`;

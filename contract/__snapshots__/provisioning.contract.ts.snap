@@ -1,0 +1,426 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`a provisioned server > accepts the declared API key 1`] = `
+{
+  "body": {
+    "assistants": [
+      {
+        "backendId": "mock-backend",
+        "cloneable": false,
+        "createdAt": "<date>",
+        "description": "Provisioned",
+        "hidden": false,
+        "iconUri": null,
+        "id": "helper",
+        "lastUsed": null,
+        "model": "mock-echo",
+        "name": "Helper",
+        "owner": "<admin>",
+        "ownerName": "Root",
+        "pendingChanges": false,
+        "pinned": false,
+        "prompts": [
+          "Hi",
+        ],
+        "sharing": [
+          {
+            "type": "all",
+          },
+        ],
+        "tags": [
+          "a",
+        ],
+        "tokenLimit": 4096,
+        "tools": [
+          {
+            "availability": "ok",
+            "id": "clock",
+            "name": "Clock",
+            "type": "timeofday",
+          },
+        ],
+        "updatedAt": "<date>",
+        "usability": {
+          "state": "usable",
+        },
+        "versionId": "helper",
+      },
+    ],
+    "createdAt": "<date>",
+    "email": "admin@example.com",
+    "id": "<admin>",
+    "image": null,
+    "lastUsedAssistant": {
+      "backendId": "mock-backend",
+      "cloneable": false,
+      "createdAt": "<date>",
+      "description": "Provisioned",
+      "hidden": false,
+      "iconUri": null,
+      "id": "helper",
+      "lastUsed": null,
+      "model": "mock-echo",
+      "name": "Helper",
+      "owner": "<admin>",
+      "ownerName": "Root",
+      "pendingChanges": false,
+      "pinned": false,
+      "prompts": [
+        "Hi",
+      ],
+      "sharing": [
+        {
+          "type": "all",
+        },
+      ],
+      "tags": [
+        "a",
+      ],
+      "tokenLimit": 4096,
+      "tools": [
+        {
+          "availability": "ok",
+          "id": "clock",
+          "name": "Clock",
+          "type": "timeofday",
+        },
+      ],
+      "updatedAt": "<date>",
+      "usability": {
+        "state": "usable",
+      },
+      "versionId": "helper",
+    },
+    "name": "Root",
+    "pinnedAssistants": [],
+    "preferences": {},
+    "properties": {},
+    "provisioned": true,
+    "role": "ADMIN",
+    "ssoUser": false,
+    "updatedAt": "<date>",
+    "workspaces": [],
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/profile",
+  "status": 200,
+}
+`;
+
+exports[`a provisioned server > accepts the declared API key 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid Api Key",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/profile",
+  "status": 401,
+}
+`;
+
+exports[`a provisioned server > has the declared entities 1`] = `
+{
+  "body": {
+    "id": "mock-backend",
+    "name": "Mock",
+    "providerType": "mock",
+    "provisioned": true,
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/backends/mock-backend",
+  "status": 200,
+}
+`;
+
+exports[`a provisioned server > has the declared entities 2`] = `
+{
+  "body": {
+    "createdAt": "<date>",
+    "email": "admin@example.com",
+    "enabled": true,
+    "id": "<admin>",
+    "image": null,
+    "name": "Root",
+    "preferences": "{}",
+    "properties": {},
+    "provisioned": true,
+    "role": "ADMIN",
+    "ssoUser": false,
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/users/<admin>",
+  "status": 200,
+}
+`;
+
+exports[`a provisioned server > has the declared entities 3`] = `
+{
+  "body": {
+    "capability": true,
+    "configuration": {},
+    "createdAt": "<date>",
+    "description": "",
+    "icon": null,
+    "id": "clock",
+    "name": "Clock",
+    "promptFragment": "",
+    "provisioned": true,
+    "sharing": {
+      "type": "public",
+    },
+    "tags": [],
+    "type": "timeofday",
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/tools/clock",
+  "status": 200,
+}
+`;
+
+exports[`a provisioned server > has the declared entities 4`] = `
+{
+  "body": {
+    "capability": false,
+    "configuration": {
+      "apiKey": "\${SEARCH_KEY}",
+      "apiUrl": null,
+    },
+    "createdAt": "<date>",
+    "description": "",
+    "icon": null,
+    "id": "search",
+    "name": "Search",
+    "promptFragment": "",
+    "provisioned": true,
+    "sharing": {
+      "type": "public",
+    },
+    "tags": [],
+    "type": "websearch",
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/tools/search",
+  "status": 200,
+}
+`;
+
+exports[`a provisioned server > has the declared entities 5`] = `
+{
+  "body": {
+    "assistantId": "helper",
+    "backendId": "mock-backend",
+    "contextCompression": null,
+    "createdAt": "<date>",
+    "description": "Provisioned",
+    "files": [],
+    "hidden": false,
+    "iconUri": null,
+    "id": "helper",
+    "model": "mock-echo",
+    "name": "Helper",
+    "owner": "<admin>",
+    "pendingChanges": false,
+    "prompts": [
+      "Hi",
+    ],
+    "provisioned": true,
+    "reasoning_effort": null,
+    "satellites": [],
+    "sharing": [
+      {
+        "type": "all",
+      },
+    ],
+    "subAssistants": [],
+    "systemPrompt": "Be kind.",
+    "tags": [
+      "a",
+    ],
+    "temperature": 0,
+    "tokenLimit": 4096,
+    "tools": [
+      "clock",
+    ],
+    "updatedAt": "<date>",
+    "versionName": null,
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/assistants/helper",
+  "status": 200,
+}
+`;
+
+exports[`a provisioned server > has the declared entities 6`] = `
+[
+  {
+    "defaultValue": "eu",
+    "description": "Region",
+    "id": "region",
+    "name": "region",
+    "provisioned": 1,
+  },
+]
+`;
+
+exports[`a provisioned server > protects them from changes 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Can't modify a provisioned backend",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/backends/mock-backend",
+  "status": 403,
+}
+`;
+
+exports[`a provisioned server > protects them from changes 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "Can't delete a provisioned backend",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/backends/mock-backend",
+  "status": 403,
+}
+`;
+
+exports[`a provisioned server > protects them from changes 3`] = `
+{
+  "body": {
+    "error": {
+      "message": "Can't modify a provisioned user",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/users/<admin>",
+  "status": 403,
+}
+`;
+
+exports[`a provisioned server > protects them from changes 4`] = `
+{
+  "body": {
+    "error": {
+      "message": "You cannot delete your own account",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/users/<admin>",
+  "status": 403,
+}
+`;
+
+exports[`a provisioned server > protects them from changes 5`] = `
+{
+  "body": {
+    "error": {
+      "message": "Can't modify a provisioned tool",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/tools/clock",
+  "status": 403,
+}
+`;
+
+exports[`a provisioned server > protects them from changes 6`] = `
+{
+  "body": {
+    "error": {
+      "message": "Can't delete a provisioned tool",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/tools/clock",
+  "status": 403,
+}
+`;
+
+exports[`a provisioned server > protects them from changes 7`] = `
+{
+  "body": {
+    "error": {
+      "message": "Can't modify a provisioned assistant",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/assistants/helper",
+  "status": 403,
+}
+`;
+
+exports[`a provisioned server > protects them from changes 8`] = `
+{
+  "body": {
+    "error": {
+      "message": "Can't delete a provisioned assistant",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/assistants/helper",
+  "status": 403,
+}
+`;
