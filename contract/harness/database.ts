@@ -50,11 +50,14 @@ const createSqliteDatabase = (dataDir: string): TestDatabase => {
   }
 }
 
-// Text for everything pg would turn into an object, numbers as SQLite returns them.
+// Text for everything pg would turn into an object, numbers and dates as SQLite has them.
 const NUMBERS = [20, 21, 23, 700, 701]
+const TIMESTAMP = 1114
 const types = {
-  getTypeParser: (oid: number) => (value: string) =>
-    NUMBERS.includes(oid) ? Number(value) : value,
+  getTypeParser: (oid: number) => (value: string) => {
+    if (oid === TIMESTAMP) return new Date(`${value.replace(' ', 'T')}Z`).toISOString()
+    return NUMBERS.includes(oid) ? Number(value) : value
+  },
 } as pg.CustomTypesConfig
 
 const POSTGRES_SCHEMA = `

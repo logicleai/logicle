@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { type Client, parseSse } from './client'
 import { createConversation, userMessage } from './fixtures'
-import { eventStream, type UpstreamReply, type UpstreamRequest } from './upstream'
+import { eventStream, json, type UpstreamReply, type UpstreamRequest } from './upstream'
 
 const RESPONSE = {
   id: 'resp_1',
@@ -84,20 +84,40 @@ const textsOf = (content: any): string[] =>
 
 /**
  * Plays a model that does what the user says: a message such as
- * `{"call":"WebSearch","args":{"query":"x"}}` becomes that tool call, and the
- * result of the call, like any other message, gets the answer "Done".
+ * `{"call":"WebSearch","args":{"query":"x"}}` becomes that tool call, and
+ * `{"calls":[...]}` one call after the other. Then, as to any other message, the
+ * answer is "Done".
  */
 export const obedientModel = ({ body }: UpstreamRequest): UpstreamReply => {
-  const last = body.input.at(-1)
-  if (last?.role !== 'user') return openAiAnswer('Done')
+  const lastUser = body.input.findLastIndex(({ role }: any) => role === 'user')
   // Attachments add their own parts next to what the user wrote.
-  const request = textsOf(last.content).find((text) => text.startsWith('{"call":'))
+  const request = textsOf(body.input[lastUser].content).find((text) => text.startsWith('{"call'))
   if (!request) return openAiAnswer('Done')
-  const { call, args } = JSON.parse(request)
+  const order = JSON.parse(request)
+  const done = body.input.slice(lastUser).filter(({ type }: any) => type === 'function_call').length
+  const next = (order.calls ?? [order])[done]
+  if (!next) return openAiAnswer('Done')
+  const { call, args } = next
   // Function names are exposed with the name of the tool in front.
   const tool = (body.tools ?? []).find(({ name }: any) => name === call || name?.endsWith(call))
   return tool ? openAiToolCall(tool.name, args) : openAiAnswer(`No tool called ${call}`)
 }
+
+/** The answer to a request that did not ask for a stream. */
+export const openAiText = (text: string): UpstreamReply =>
+  json({
+    ...RESPONSE,
+    output: [
+      {
+        type: 'message',
+        id: 'msg_1',
+        role: 'assistant',
+        status: 'completed',
+        content: [{ type: 'output_text', text, annotations: [] }],
+      },
+    ],
+    usage: USAGE,
+  })
 
 export const isModelRequest = ({ path }: UpstreamRequest) => path === '/openai/v1/responses'
 
@@ -120,9 +140,9 @@ export const callTool = async (
   )
   if (reply.status !== 200) throw new Error(reply.text)
   const modelRequests = requests.filter(isModelRequest)
-  const output = modelRequests
-    .at(-1)
-    ?.body.input.find((item: any) => item.type === 'function_call_output')?.output
+  const outputs = (modelRequests.at(-1)?.body.input ?? [])
+    .filter((item: any) => item.type === 'function_call_output')
+    .map((item: any) => parseJson(item.output))
   return {
     conversationId,
     reply,
@@ -131,8 +151,29 @@ export const callTool = async (
     serviceRequests: requests.filter((request) => !isModelRequest(request)),
     modelRequests,
     /** The result as the model reads it. */
-    output: parseJson(output),
+    output: outputs[0],
   }
+}
+
+/** Has the obedient model make several calls in one turn, and returns what it reads back. */
+export const callTools = async (
+  user: Client,
+  requests: UpstreamRequest[],
+  assistantId: string,
+  calls: { call: string; args: unknown }[]
+) => {
+  requests.length = 0
+  const conversationId = await createConversation(user, assistantId, 'calls')
+  const content = JSON.stringify({ calls })
+  const reply = await user.post('/api/chat', userMessage(conversationId, randomUUID(), content))
+  if (reply.status !== 200) throw new Error(reply.text)
+  const outputs: unknown[] = requests
+    .filter(isModelRequest)
+    .at(-1)
+    ?.body.input.filter((item: any) => item.type === 'function_call_output')
+    .map((item: any) => parseJson(item.output))
+  if (outputs?.length !== calls.length) throw new Error(`Calls not made: ${reply.text}`)
+  return outputs
 }
 
 const parseJson = (value: unknown) => {
