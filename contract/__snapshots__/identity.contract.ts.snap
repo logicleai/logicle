@@ -1,0 +1,376 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`MCP OAuth > connects a user to a protected tool 1`] = `
+{
+  "client_id": "mcp-client",
+  "code_challenge_method": "S256",
+  "redirect_uri": "<origin>/api/mcp/oauth/callback",
+  "resource": "<authorization-server>/mcp",
+  "response_type": "code",
+  "scope": "tools offline_access",
+}
+`;
+
+exports[`MCP OAuth > connects a user to a protected tool 2`] = `
+{
+  "body": "<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>MCP OAuth</title>
+    <style>
+      body { font-family: system-ui, -apple-system, sans-serif; padding: 32px; color: #111827; }
+      .card { max-width: 520px; margin: 0 auto; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; }
+      .title { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+      .message { color: #6b7280; font-size: 14px; }
+      .error { color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 12px; margin-top: 12px; white-space: pre-wrap; }
+      .actions { margin-top: 16px; display: flex; gap: 8px; }
+      button { background: #111827; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+      button.secondary { background: #f3f4f6; color: #111827; }
+    </style>
+  </head>
+  <body>
+    <script>
+      (function () {
+        try {
+          const data = {"type":"mcp-oauth-complete","toolId":"<id:1>","toolName":"Protected","returnUrl":"<origin>/chat"};
+          if (window.opener) {
+            window.opener.postMessage(data, "<origin>");
+          }
+          if (data?.type === 'mcp-oauth-complete') {
+            if (!window.opener && data?.returnUrl) {
+              window.location.replace(data.returnUrl);
+              return;
+            }
+            window.close();
+            return;
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <div class="card">
+      <div class="title">MCP OAuth</div>
+      <div class="message">You can close this window when you are done.</div>
+      <div id="error" class="error" style="display:none;"></div>
+      <div class="actions">
+        <button id="close-btn" onclick="window.close()">Close</button>
+        <button id="back-btn" class="secondary" onclick="window.history.back()" style="display:none;">Go back</button>
+      </div>
+    </div>
+    <script>
+      (function () {
+        try {
+          const data = {"type":"mcp-oauth-complete","toolId":"<id:1>","toolName":"Protected","returnUrl":"<origin>/chat"};
+          if (data?.type === 'mcp-oauth-error' && data?.error) {
+            const errorEl = document.getElementById('error');
+            if (errorEl) {
+              errorEl.textContent = String(data.error);
+              errorEl.style.display = 'block';
+            }
+          }
+          const canClose = !!window.opener || window.history.length === 1;
+          const closeBtn = document.getElementById('close-btn');
+          const backBtn = document.getElementById('back-btn');
+          if (!window.opener && window.history.length > 1) {
+            if (closeBtn) closeBtn.style.display = 'none';
+            if (backBtn) backBtn.style.display = 'inline-block';
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </body>
+</html>",
+  "headers": {
+    "content-type": "text/html",
+    "set-cookie": [
+      "mcp_oauth_session=; Path=/; Max-Age=0; HttpOnly; SameSite=lax",
+    ],
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/mcp/oauth/callback?code=c&state=<state>",
+  "status": 200,
+}
+`;
+
+exports[`MCP OAuth > connects a user to a protected tool 3`] = `
+{
+  "client_id": "mcp-client",
+  "client_secret": "mcp-secret",
+  "code": "c",
+  "grant_type": "authorization_code",
+  "redirect_uri": "<origin>/api/mcp/oauth/callback",
+  "resource": "<authorization-server>/mcp",
+}
+`;
+
+exports[`MCP OAuth > connects a user to a protected tool 4`] = `
+{
+  "body": [
+    {
+      "context": "<id:1>",
+      "id": "<id:2>",
+      "label": "MCP OAuth (Protected)",
+      "readable": true,
+      "type": "mcp-oauth",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/secrets",
+  "status": 200,
+}
+`;
+
+exports[`OIDC login > creates the user on first login 1`] = `
+{
+  "body": null,
+  "headers": {
+    "location": "<origin>/chat",
+    "set-cookie": [
+      "sso_flow_session=; Path=/; Max-Age=0; HttpOnly; SameSite=none",
+      "session=<value>; Path=/; Expires=<date>; Max-Age=~10080min; HttpOnly; SameSite=lax",
+    ],
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/oauth/oidc?code=code-1&state=<state>",
+  "status": 303,
+}
+`;
+
+exports[`OIDC login > creates the user on first login 2`] = `
+{
+  "client_id": "contract-client",
+  "code": "code-1",
+  "grant_type": "authorization_code",
+}
+`;
+
+exports[`OIDC login > creates the user on first login 3`] = `
+{
+  "body": {
+    "assistants": [],
+    "createdAt": "<date>",
+    "email": "heidi@example.com",
+    "id": "<id:1>",
+    "image": null,
+    "lastUsedAssistant": null,
+    "name": "Heidi",
+    "pinnedAssistants": [],
+    "preferences": {},
+    "properties": {},
+    "provisioned": false,
+    "role": "USER",
+    "ssoUser": true,
+    "updatedAt": "<date>",
+    "workspaces": [],
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/profile",
+  "status": 200,
+}
+`;
+
+exports[`OIDC login > creates the user on first login 4`] = `
+[
+  {
+    "authMethod": "idp",
+  },
+]
+`;
+
+exports[`OIDC login > redirects to the provider with PKCE 1`] = `
+{
+  "client_id": "contract-client",
+  "code_challenge_method": "S256",
+  "response_type": "code",
+  "scope": "openid email",
+}
+`;
+
+exports[`OIDC login > rejects a forged state 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "OIDC token exchange failed",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/oauth/oidc?code=code-1&state=forged",
+  "status": 400,
+}
+`;
+
+exports[`OIDC login > rejects a forged state 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "Unknown OIDC connection",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/oauth/oidc?code=c&state=s",
+  "status": 400,
+}
+`;
+
+exports[`SAML login > accepts a signed assertion 1`] = `
+{
+  "body": null,
+  "headers": {
+    "location": "<origin>/chat",
+    "set-cookie": [
+      "sso_flow_session=; Path=/; Max-Age=0; HttpOnly; SameSite=none",
+      "session=<value>; Path=/; Expires=<date>; Max-Age=~10080min; HttpOnly; SameSite=lax",
+    ],
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/oauth/saml",
+  "status": 303,
+}
+`;
+
+exports[`SAML login > accepts a signed assertion 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid RelayState",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/oauth/saml",
+  "status": 400,
+}
+`;
+
+exports[`SAML login > redirects to the provider 1`] = `
+{
+  "body": {},
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/sso/saml",
+  "status": 200,
+}
+`;
+
+exports[`SAML login > rejects tampered, misdirected and unsolicited assertions 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "SAML callback failed",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "set-cookie": [
+      "sso_flow_session=; Path=/; Max-Age=0; HttpOnly; SameSite=none",
+    ],
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/oauth/saml",
+  "status": 500,
+}
+`;
+
+exports[`SAML login > rejects tampered, misdirected and unsolicited assertions 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "SAML callback failed",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "set-cookie": [
+      "sso_flow_session=; Path=/; Max-Age=0; HttpOnly; SameSite=none",
+    ],
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/oauth/saml",
+  "status": 500,
+}
+`;
+
+exports[`SAML login > rejects tampered, misdirected and unsolicited assertions 3`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid RelayState",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/oauth/saml",
+  "status": 400,
+}
+`;
+
+exports[`branding > serves files from the brand directory only 1`] = `
+{
+  "body": ":root { --brand: red; }",
+  "headers": {
+    "content-type": "text/css; charset=utf-8",
+    "x-content-type-options": "nosniff",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/brands/theme.css",
+  "status": 200,
+}
+`;
+
+exports[`branding > serves files from the brand directory only 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "Not found",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/brands/%2e%2e%2fsecret",
+  "status": 404,
+}
+`;
+
+exports[`branding > serves files from the brand directory only 3`] = `
+{
+  "body": {
+    "error": {
+      "message": "Read error",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/brands/missing.css",
+  "status": 500,
+}
+`;
