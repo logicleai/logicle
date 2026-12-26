@@ -1,6 +1,7 @@
+import type { Kysely } from 'kysely'
 import { nanoid } from 'nanoid'
 import { db } from '@/db/database'
-import type { KnowledgeBoxDocument, KnowledgeIngestStatus } from '@/db/schema'
+import type { DB, KnowledgeBoxDocument, KnowledgeIngestStatus } from '@/db/schema'
 import type { KnowledgeBoxQuestion } from '@/lib/tools/schemas'
 import type { TextChunk } from './chunking'
 import type { ProjectionUsage } from './projections'
@@ -53,17 +54,20 @@ export const computeConfigHash = (questions: KnowledgeBoxQuestion[]): string => 
   return `${questions.length}-${(hash >>> 0).toString(36)}`
 }
 
-export const listBoxDocuments = async (boxId: string): Promise<KnowledgeBoxDocument[]> =>
-  db.selectFrom('KnowledgeBoxDocument').selectAll().where('boxId', '=', boxId).execute()
+export const listBoxDocuments = async (
+  boxId: string,
+  executor: Kysely<DB> = db
+): Promise<KnowledgeBoxDocument[]> =>
+  executor.selectFrom('KnowledgeBoxDocument').selectAll().where('boxId', '=', boxId).execute()
 
-const deleteDocumentData = async (boxId: string, fileIds: string[]) => {
+const deleteDocumentData = async (boxId: string, fileIds: string[], executor: Kysely<DB> = db) => {
   if (fileIds.length === 0) return
-  await db
+  await executor
     .deleteFrom('KnowledgeChunk')
     .where('boxId', '=', boxId)
     .where('fileId', 'in', fileIds)
     .execute()
-  await db
+  await executor
     .deleteFrom('KnowledgeProjection')
     .where('boxId', '=', boxId)
     .where('fileId', 'in', fileIds)
@@ -78,17 +82,18 @@ const deleteDocumentData = async (boxId: string, fileIds: string[]) => {
 export const syncBoxDocuments = async (
   boxId: string,
   fileIds: string[],
-  configHash: string
+  configHash: string,
+  executor: Kysely<DB> = db
 ): Promise<void> => {
-  const existing = await listBoxDocuments(boxId)
+  const existing = await listBoxDocuments(boxId, executor)
   const wanted = new Set(fileIds)
   const now = new Date().toISOString()
 
   const removed = existing.filter((document) => !wanted.has(document.fileId))
   if (removed.length > 0) {
     const removedIds = removed.map((document) => document.fileId)
-    await deleteDocumentData(boxId, removedIds)
-    await db
+    await deleteDocumentData(boxId, removedIds, executor)
+    await executor
       .deleteFrom('KnowledgeBoxDocument')
       .where('boxId', '=', boxId)
       .where('fileId', 'in', removedIds)
@@ -99,7 +104,7 @@ export const syncBoxDocuments = async (
   for (const fileId of wanted) {
     const document = known.get(fileId)
     if (!document) {
-      await db
+      await executor
         .insertInto('KnowledgeBoxDocument')
         .values({
           boxId,
@@ -119,7 +124,7 @@ export const syncBoxDocuments = async (
     const stale =
       document.configHash !== configHash || document.ingestVersion !== knowledgeIngestVersion
     if (!stale) continue
-    await db
+    await executor
       .updateTable('KnowledgeBoxDocument')
       .set({
         status: 'pending',

@@ -279,3 +279,52 @@ describe('an assistant update', () => {
     expect((await world.alice.get(url)).json().contextCompression).toBeNull()
   })
 })
+
+describe('a creation that fails', () => {
+  const count = async (table: string) => {
+    const [row] = await world.backend.database.query(`select count(*) as total from "${table}"`)
+    return Number(row.total)
+  }
+  const countAll = async () => {
+    const tables = ['Assistant', 'AssistantVersion', 'Tool', 'PermissionTarget', 'File']
+    return Promise.all(tables.map(count))
+  }
+  const box = (name: string, files: unknown[], type = 'public') => ({
+    type: 'knowledge_box',
+    name,
+    description: '',
+    configuration: { files },
+    tags: [],
+    icon: null,
+    sharing: { type },
+    promptFragment: '',
+  })
+
+  it('leaves no tool behind', async () => {
+    const before = await countAll()
+    const missing = { id: 'missing', name: 'a.txt', type: 'text/plain', size: 1 }
+    const reply = await world.admin.post('/api/tools', box('Half', [missing]))
+    expect(reply.status).toBe(500)
+    expect(await countAll()).toEqual(before)
+  })
+
+  it('leaves no assistant behind', async () => {
+    const before = await countAll()
+    const draft = assistantDraft(backendId, { name: 'Half', tools: ['missing'] })
+    expect((await world.alice.post('/api/assistants', draft)).status).toBe(500)
+    expect(await countAll()).toEqual(before)
+  })
+
+  it('leaves no copy of an assistant or of its files behind', async () => {
+    const tool = (await world.admin.post('/api/tools', box('Shown', []))).json()
+    const file = await uploadFile(world.alice, 'k.txt', 'text/plain', 'knowledge')
+    const files = [{ id: file, name: 'k.txt', type: 'text/plain', size: 9 }]
+    const original = { name: 'With tool', tools: [tool.id], files }
+    const assistantId = await publishAssistant(world.alice, backendId, original)
+    const hidden = await world.admin.patch(`/api/tools/${tool.id}`, { sharing: { type: 'private' } })
+    expect(hidden.status, hidden.text).toBeLessThan(300)
+    const before = await countAll()
+    expect((await world.bob.post(`/api/assistants/${assistantId}/clone`)).status).toBe(500)
+    expect(await countAll()).toEqual(before)
+  })
+})

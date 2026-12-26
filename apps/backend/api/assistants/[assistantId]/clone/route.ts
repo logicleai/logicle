@@ -13,7 +13,7 @@ import {
 import { getImageAsDataUri } from '@/models/images'
 import { getUserWorkspaceMemberships } from '@/models/user'
 import { isSharedWithAllOrAnyWorkspace } from '@/types/dto'
-import { cloneFilesForOwner } from '@/models/file'
+import { cloneFilesForOwner, deleteFilesOfOwner } from '@/models/file'
 import { nanoid } from 'nanoid'
 
 export const dynamic = 'force-dynamic'
@@ -73,7 +73,17 @@ export const POST = operation({
       satellites: await assistantVersionSatellites(assistantVersion.id),
       contextCompression: parseContextCompression(assistantVersion.contextCompression),
     }
-    const created = await createAssistantWithId(newAssistantId, assistantDraft, session.userId, false)
-    return ok(created, 201)
+    try {
+      const created = await createAssistantWithId(
+        newAssistantId,
+        assistantDraft,
+        session.userId,
+        false
+      )
+      return ok(created, 201)
+    } catch (e) {
+      await deleteFilesOfOwner({ ownerType: 'ASSISTANT', ownerId: newAssistantId })
+      throw e
+    }
   },
 })

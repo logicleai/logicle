@@ -4,7 +4,7 @@ import * as schema from '@/db/schema'
 import { nanoid } from 'nanoid'
 import { BuildableTool, dbToolToBuildableTool, filterVisibleToolIds } from './tool'
 import { filterVisibleSatelliteIds } from './satellite'
-import { Expression, SqlBool, SqliteAdapter, sql } from 'kysely'
+import { Expression, type Kysely, SqlBool, SqliteAdapter, sql } from 'kysely'
 import { getOrCreateImageFromDataUri } from './images'
 import { getBackendsWithModels } from './backend'
 import { listUsableMcpOAuthContexts, listUserSecretStatuses } from './userSecrets'
@@ -131,10 +131,11 @@ const assertSatellitesAttachableToAssistant = async (
 const transferFilesToAssistantOwner = async (
   assistantId: string,
   fileIds: string[],
-  userId: string
+  userId: string,
+  executor: Kysely<schema.DB> = db
 ): Promise<void> => {
   if (fileIds.length === 0) return
-  await db
+  await executor
     .updateTable('File')
     .set({ ownerType: 'ASSISTANT', ownerId: assistantId })
     .where('id', 'in', fileIds)
@@ -537,46 +538,49 @@ export const createAssistantWithId = async (
     contextCompression: serializeContextCompression(assistant.contextCompression),
   }
 
-  await db
-    .insertInto('Assistant')
-    .values({
-      id,
-      draftVersionId: null,
-      publishedVersionId: null,
-      provisioned: provisioned ? 1 : 0,
-      deleted: 0,
-      owner: owner,
-      hidden: 0,
-    })
-    .execute()
-
-  await db.insertInto('AssistantVersion').values(withoutTools).executeTakeFirstOrThrow()
-
-  await db
-    .updateTable('Assistant')
-    .set({
-      draftVersionId: id,
-      publishedVersionId: id,
-    })
-    .where('id', '=', id)
-    .execute()
+  // Everything is checked before the transaction, and written in it: an
+  // assistant that cannot be created leaves nothing behind.
   const tools = toAssistantToolAssociation(id, dtoTools)
-  if (tools.length !== 0) {
-    await assertToolsAttachableToAssistant(dtoTools, owner)
-    await db.insertInto('AssistantVersionToolAssociation').values(tools).execute()
-  }
+  await assertToolsAttachableToAssistant(dtoTools, owner)
   const satellites = toAssistantSatelliteAssociation(id, dtoSatellites ?? [])
-  if (satellites.length !== 0) {
-    await assertSatellitesAttachableToAssistant(dtoSatellites ?? [], owner)
-    await db.insertInto('AssistantVersionSatelliteAssociation').values(satellites).execute()
-  }
+  await assertSatellitesAttachableToAssistant(dtoSatellites ?? [], owner)
   const files = toAssistantFileAssociation(id, dtoFiles)
-  if (files.length !== 0) {
-    const fileIds = files.map((f) => f.fileId)
-    await assertFilesAttachableToAssistant(id, fileIds, owner)
-    await db.insertInto('AssistantVersionFile').values(files).execute()
-    await transferFilesToAssistantOwner(id, fileIds, owner)
-  }
+  const fileIds = files.map((f) => f.fileId)
+  await assertFilesAttachableToAssistant(id, fileIds, owner)
+
+  await db.transaction().execute(async (trx) => {
+    await trx
+      .insertInto('Assistant')
+      .values({
+        id,
+        draftVersionId: null,
+        publishedVersionId: null,
+        provisioned: provisioned ? 1 : 0,
+        deleted: 0,
+        owner: owner,
+        hidden: 0,
+      })
+      .execute()
+    await trx.insertInto('AssistantVersion').values(withoutTools).executeTakeFirstOrThrow()
+    await trx
+      .updateTable('Assistant')
+      .set({
+        draftVersionId: id,
+        publishedVersionId: id,
+      })
+      .where('id', '=', id)
+      .execute()
+    if (tools.length !== 0) {
+      await trx.insertInto('AssistantVersionToolAssociation').values(tools).execute()
+    }
+    if (satellites.length !== 0) {
+      await trx.insertInto('AssistantVersionSatelliteAssociation').values(satellites).execute()
+    }
+    if (files.length !== 0) {
+      await trx.insertInto('AssistantVersionFile').values(files).execute()
+      await transferFilesToAssistantOwner(id, fileIds, owner, trx)
+    }
+  })
 
   const created = await getAssistantVersion(id)
   if (!created) {
