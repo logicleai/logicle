@@ -169,6 +169,8 @@ describe('text of documents', () => {
 
   it('Excel with formulas, dates, merged cells, hidden and empty sheets', async () => {
     const book = new ExcelJS.Workbook()
+    // The current time would change the size of the compressed file.
+    book.created = book.modified = new Date('2026-01-01T00:00:00Z')
     const sheet = book.addWorksheet('Prezzi')
     sheet.addRow(['Name', 'Price', 'Date', 'Ok', 'Note'])
     sheet.addRow(['Pump', 12.5, new Date('2026-03-04T00:00:00Z'), true, 'a | b\nc'])
