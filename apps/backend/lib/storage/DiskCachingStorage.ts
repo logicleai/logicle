@@ -148,7 +148,7 @@ export class DiskCachingStorage extends BaseStorage {
 
   async rm(filePath: string): Promise<void> {
     await this.innerStorage.rm(filePath)
-    await this.invalidate(filePath)
+    await this.invalidateCached(this.cachePath(filePath))
   }
 
   private async readCached(
@@ -353,13 +353,9 @@ export class DiskCachingStorage extends BaseStorage {
     await this.directoryReady
   }
 
-  private async invalidate(filePath: string): Promise<undefined> {
-    await rm(filePath, { force: true }).catch(() => undefined)
+  private async invalidateCached(cachePath: string): Promise<undefined> {
+    await rm(cachePath, { force: true }).catch(() => undefined)
     return undefined
-  }
-
-  private async invalidateCached(filePath: string): Promise<undefined> {
-    return this.invalidate(filePath)
   }
 
   private async prune(): Promise<void> {
