@@ -3,6 +3,7 @@ import * as dto from '@/types/dto'
 import { nanoid } from 'nanoid'
 import { sql } from 'kysely'
 import { dtoMessageFromDbMessage } from './utils'
+import { oldestFirst } from './message'
 import { parseContextCompression } from './assistant'
 
 type ConversationCursor = {
@@ -176,7 +177,7 @@ export const getConversationMessages = async (conversationId: dto.Conversation['
     .selectAll()
     .where('conversationId', '=', conversationId)
     .execute()
-  return msgs.map(dtoMessageFromDbMessage)
+  return oldestFirst(msgs).map(dtoMessageFromDbMessage)
 }
 
 export const getConversationsMessages = async (conversationIds: dto.Conversation['id'][]) => {
@@ -186,7 +187,7 @@ export const getConversationsMessages = async (conversationIds: dto.Conversation
     .selectAll()
     .where('conversationId', 'in', conversationIds)
     .execute()
-  return msgs.map(dtoMessageFromDbMessage)
+  return oldestFirst(msgs).map(dtoMessageFromDbMessage)
 }
 
 export const getConversations = async (ownerId: string) => {
