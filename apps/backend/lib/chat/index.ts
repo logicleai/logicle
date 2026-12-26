@@ -61,6 +61,7 @@ import type { Usage } from './usage'
 import { SatelliteTool } from '../tools/satellite/implementation'
 import type { PromptSegment } from './preamble'
 import { prefixToolFunctionNames } from './toolFunctionNames'
+import { moveSignatureToReasoningEnd } from './reasoning-signature'
 import {
   planMessageCompression,
   resolveCompressionRetrievalMode,
@@ -730,7 +731,10 @@ export class ChatAssistant {
           ? undefined
           : this.assistantParams.temperature,
       providerOptions,
-      experimental_transform: ai.smoothStream({ delayInMs: 20, chunking: 'word' }),
+      experimental_transform: [
+        moveSignatureToReasoningEnd,
+        ai.smoothStream({ delayInMs: 20, chunking: 'word' }),
+      ],
       abortSignal: this.options.abortSignal,
     })
   }
@@ -1084,7 +1088,8 @@ export class ChatAssistant {
           chatState.applyStreamPart({ type: 'part', part })
           clientSink.enqueue({ type: 'part', part })
         } else if (chunk.type === 'reasoning-end') {
-          // do nothing
+          const signature = chunk.providerMetadata?.anthropic?.signature
+          if (typeof signature === 'string' && signature) chatState.signReasoning(signature)
         } else if (chunk.type === 'reasoning-delta') {
           const delta = chunk.text
           const streamingMsg = chatState.chatHistory[chatState.chatHistory.length - 1]
@@ -1100,16 +1105,6 @@ export class ChatAssistant {
             continue
           }
           chatState.applyStreamPart({ type: 'reasoning', reasoning: delta })
-          if (chunk.providerMetadata?.anthropic) {
-            const anthropicProviderMetadata = chunk.providerMetadata.anthropic
-            const signature = anthropicProviderMetadata.signature
-            if (signature && typeof signature === 'string') {
-              const updatedPart = streamingMsg.parts[streamingMsg.parts.length - 1]
-              if (updatedPart.type === 'reasoning') {
-                updatedPart.reasoning_signature = signature
-              }
-            }
-          }
           clientSink.enqueue({ type: 'reasoning', reasoning: delta })
         } else if (chunk.type === 'finish') {
           const totalUsageWithDetails = chunk.totalUsage

@@ -60,6 +60,18 @@ export class ChatState {
     this.chatHistory = applyStreamPartToMessages(this.chatHistory, streamPart)
   }
 
+  /** Without its signature, reasoning cannot be sent back to the model. */
+  signReasoning(signature: string) {
+    const message = this.getLastMessageAssert<dto.AssistantMessage>('assistant')
+    const index = message.parts.map(({ type }) => type).lastIndexOf('reasoning')
+    const parts = message.parts.map((part, position) =>
+      position === index && part.type === 'reasoning'
+        ? { ...part, reasoning_signature: signature }
+        : part
+    )
+    this.chatHistory = [...this.chatHistory.slice(0, -1), { ...message, parts }]
+  }
+
   appendMessage<T extends dto.Message>(message: T): T {
     this.applyStreamPart({ type: 'message', msg: message })
     return this.getLastMessage() as T
