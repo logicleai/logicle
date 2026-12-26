@@ -3175,6 +3175,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Tool"
+        "400":
+          $ref: "#/components/responses/Error"
         "500":
           $ref: "#/components/responses/Error"
       security:
@@ -3484,6 +3486,8 @@ paths:
       responses:
         "204":
           description: Response
+        "404":
+          $ref: "#/components/responses/Error"
       parameters:
         - name: workspaceId
           in: path
@@ -3530,6 +3534,8 @@ paths:
       responses:
         "204":
           description: Response
+        "404":
+          $ref: "#/components/responses/Error"
         "409":
           $ref: "#/components/responses/Error"
       parameters:
@@ -3554,6 +3560,8 @@ paths:
       responses:
         "204":
           description: Response
+        "404":
+          $ref: "#/components/responses/Error"
       parameters:
         - name: workspaceId
           in: path
@@ -3573,6 +3581,8 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Workspace"
+        "404":
+          $ref: "#/components/responses/Error"
       parameters:
         - name: workspaceId
           in: path

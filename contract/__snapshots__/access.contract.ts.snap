@@ -3158,7 +3158,7 @@ exports[`missing entities > are reported by 'DELETE' '/api/workspaces/[workspace
 {
   "body": {
     "error": {
-      "message": "Internal server error",
+      "message": "Requested data is not available",
       "values": {},
     },
   },
@@ -3167,7 +3167,7 @@ exports[`missing entities > are reported by 'DELETE' '/api/workspaces/[workspace
     "x-robots-tag": "noindex, nofollow, noarchive",
   },
   "request": "DELETE /api/workspaces/missing/members",
-  "status": 500,
+  "status": 404,
 }
 `;
 
@@ -3713,7 +3713,7 @@ exports[`missing entities > are reported by 'GET' '/api/workspaces/[workspaceId]
 {
   "body": {
     "error": {
-      "message": "Internal server error",
+      "message": "Requested data is not available",
       "values": {},
     },
   },
@@ -3722,7 +3722,7 @@ exports[`missing entities > are reported by 'GET' '/api/workspaces/[workspaceId]
     "x-robots-tag": "noindex, nofollow, noarchive",
   },
   "request": "GET /api/workspaces/missing",
-  "status": 500,
+  "status": 404,
 }
 `;
 

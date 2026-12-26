@@ -17,7 +17,11 @@ export const createWorkspace = async (param: { userId: string; name: string; slu
     })
     .executeTakeFirstOrThrow()
   await addWorkspaceMember(workspaceId, userId, WorkspaceRole.OWNER)
-  return getWorkspace({ workspaceId: workspaceId })
+  const created = await getWorkspace({ workspaceId })
+  if (!created) {
+    throw new Error('Creation failed')
+  }
+  return created
 }
 
 export const getWorkspace = async (key: { workspaceId: string }) => {
@@ -25,7 +29,7 @@ export const getWorkspace = async (key: { workspaceId: string }) => {
     .selectFrom('Workspace')
     .selectAll()
     .where('id', '=', key.workspaceId)
-    .executeTakeFirstOrThrow()
+    .executeTakeFirst()
 }
 
 export const deleteWorkspace = async (workspaceId: string) => {
