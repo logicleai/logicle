@@ -140,6 +140,15 @@ describe('OIDC login', () => {
     expect((await nameAfter({ ...third, name: 'Same Name' })).name).toBe(name)
   })
 
+  it('accepts a user without an email address', async () => {
+    const { id, name, email } = await nameAfter({ sub: 'Only-Subject' })
+    expect({ name, email }).toEqual({ name: 'only-subject', email: 'only-subject' })
+    // Neither the administrator nor the other users are affected.
+    const users = (await world.admin.get('/api/users')).json()
+    expect(users.map((user: { email: string }) => user.email)).toContain('only-subject')
+    expect((await world.admin.get(`/api/users/${id}`)).json().email).toBe('only-subject')
+  })
+
   it('rejects a forged state', async () => {
     const { client } = await begin()
     expectReply(world, await client.get('/api/oauth/oidc?code=code-1&state=forged'), 400)

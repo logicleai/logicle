@@ -9,10 +9,13 @@ export enum UserRole {
   ADMIN = 'ADMIN',
 }
 
+// Not always an address: an identity provider that sends no email gives its own user id instead.
+const storedEmailSchema = z.string()
+
 export const userSchema = z.object({
   id: z.string(),
   createdAt: iso8601UtcDateTimeSchema,
-  email: z.string().email(),
+  email: storedEmailSchema,
   name: z.string(),
   role: z.nativeEnum(UserRole),
   provisioned: z.boolean(),
@@ -72,7 +75,7 @@ export const workspaceMembershipSchema = z.object({
 export const userProfileSchema = z.object({
   id: z.string(),
   createdAt: iso8601UtcDateTimeSchema,
-  email: z.string().email(),
+  email: storedEmailSchema,
   name: z.string(),
   role: z.nativeEnum(UserRole),
   provisioned: z.boolean(),
