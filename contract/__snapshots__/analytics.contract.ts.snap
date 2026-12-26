@@ -1,0 +1,1196 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`activity > is counted by user and by assistant 1`] = `
+{
+  "conversations": 2,
+  "messages": 3,
+  "users": 2,
+}
+`;
+
+exports[`activity > is counted by user and by assistant 2`] = `
+{
+  "conversations": 1,
+  "messages": 1,
+  "users": 1,
+}
+`;
+
+exports[`activity > is counted by user and by assistant 3`] = `
+{
+  "conversations": 1,
+  "messages": 1,
+  "users": 1,
+}
+`;
+
+exports[`activity > is counted by user and by assistant 4`] = `
+{
+  "conversations": 1,
+  "messages": 1,
+  "users": 1,
+}
+`;
+
+exports[`activity > is counted by user and by assistant 5`] = `
+[
+  {
+    "messages": 2,
+    "name": "Alice",
+    "tokens": 3000,
+    "userId": "<alice>",
+  },
+  {
+    "messages": 1,
+    "name": "Bob",
+    "tokens": 4000,
+    "userId": "<bob>",
+  },
+]
+`;
+
+exports[`activity > is counted by user and by assistant 6`] = `
+[
+  {
+    "messages": 1,
+    "name": "Bob",
+    "tokens": 4000,
+    "userId": "<bob>",
+  },
+]
+`;
+
+exports[`activity > is counted by user and by assistant 7`] = `
+[
+  {
+    "messages": 1,
+    "name": "Bob",
+    "tokens": 4000,
+    "userId": "<bob>",
+  },
+]
+`;
+
+exports[`activity > is counted by user and by assistant 8`] = `
+[
+  {
+    "messages": 1,
+    "name": "Alice",
+    "tokens": 1000,
+    "userId": "<alice>",
+  },
+]
+`;
+
+exports[`activity > is counted by user and by assistant 9`] = `
+[
+  {
+    "assistantId": "first",
+    "messages": 1,
+    "name": null,
+    "tokens": 1000,
+  },
+  {
+    "assistantId": "second",
+    "messages": 2,
+    "name": null,
+    "tokens": 6000,
+  },
+]
+`;
+
+exports[`activity > is counted by user and by assistant 10`] = `
+[
+  {
+    "assistantId": "second",
+    "messages": 1,
+    "name": null,
+    "tokens": 4000,
+  },
+]
+`;
+
+exports[`activity > is counted by user and by assistant 11`] = `
+[
+  {
+    "assistantId": "second",
+    "messages": 1,
+    "name": null,
+    "tokens": 4000,
+  },
+]
+`;
+
+exports[`activity > is counted by user and by assistant 12`] = `
+[
+  {
+    "assistantId": "first",
+    "messages": 1,
+    "name": null,
+    "tokens": 1000,
+  },
+]
+`;
+
+exports[`periods > that make no sense are refused 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid analytics range",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/analytics/usage?from=2026-03-10",
+  "status": 400,
+}
+`;
+
+exports[`usage > is counted by day 1`] = `
+{
+  "buckets": [
+    {
+      "end": "2026-03-06 00:00:00",
+      "messages": 0,
+      "start": "2026-03-05 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-07 00:00:00",
+      "messages": 0,
+      "start": "2026-03-06 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-08 00:00:00",
+      "messages": 0,
+      "start": "2026-03-07 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-09 00:00:00",
+      "messages": 0,
+      "start": "2026-03-08 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-10 00:00:00",
+      "messages": 1,
+      "start": "2026-03-09 00:00:00",
+      "tokens": 100,
+    },
+    {
+      "end": "2026-03-11 00:00:00",
+      "messages": 3,
+      "start": "2026-03-10 00:00:00",
+      "tokens": 7000,
+    },
+    {
+      "end": "2026-03-12 00:00:00",
+      "messages": 1,
+      "start": "2026-03-11 00:00:00",
+      "tokens": 10000,
+    },
+  ],
+  "from": "2026-03-05 00:00:00",
+  "granularity": "day",
+  "period": "custom",
+  "to": "2026-03-12 00:00:00",
+}
+`;
+
+exports[`usage > is counted by day 2`] = `
+{
+  "from": "2026-03-05 00:00:00",
+  "granularity": "day",
+  "period": "custom",
+  "rows": [
+    {
+      "end": "2026-03-06 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-03-05 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-07 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-03-06 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-08 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-03-07 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-09 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-03-08 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-10 00:00:00",
+      "id": "<bob>",
+      "messages": 1,
+      "name": "Bob",
+      "start": "2026-03-09 00:00:00",
+      "tokens": 100,
+    },
+    {
+      "end": "2026-03-11 00:00:00",
+      "id": "<alice>",
+      "messages": 2,
+      "name": "Alice",
+      "start": "2026-03-10 00:00:00",
+      "tokens": 3000,
+    },
+    {
+      "end": "2026-03-11 00:00:00",
+      "id": "<bob>",
+      "messages": 1,
+      "name": "Bob",
+      "start": "2026-03-10 00:00:00",
+      "tokens": 4000,
+    },
+    {
+      "end": "2026-03-12 00:00:00",
+      "id": "<bob>",
+      "messages": 1,
+      "name": "Bob",
+      "start": "2026-03-11 00:00:00",
+      "tokens": 10000,
+    },
+  ],
+  "to": "2026-03-12 00:00:00",
+}
+`;
+
+exports[`usage > is counted by day 3`] = `
+{
+  "from": "2026-03-05 00:00:00",
+  "granularity": "day",
+  "period": "custom",
+  "rows": [
+    {
+      "end": "2026-03-06 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-03-05 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-07 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-03-06 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-08 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-03-07 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-09 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-03-08 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-10 00:00:00",
+      "id": "second",
+      "messages": 1,
+      "name": null,
+      "start": "2026-03-09 00:00:00",
+      "tokens": 100,
+    },
+    {
+      "end": "2026-03-11 00:00:00",
+      "id": "first",
+      "messages": 1,
+      "name": null,
+      "start": "2026-03-10 00:00:00",
+      "tokens": 1000,
+    },
+    {
+      "end": "2026-03-11 00:00:00",
+      "id": "second",
+      "messages": 2,
+      "name": null,
+      "start": "2026-03-10 00:00:00",
+      "tokens": 6000,
+    },
+    {
+      "end": "2026-03-12 00:00:00",
+      "id": "first",
+      "messages": 1,
+      "name": null,
+      "start": "2026-03-11 00:00:00",
+      "tokens": 10000,
+    },
+  ],
+  "to": "2026-03-12 00:00:00",
+}
+`;
+
+exports[`usage > is counted by hour 1`] = `
+{
+  "buckets": [
+    {
+      "end": "2026-03-10 08:00:00",
+      "messages": 0,
+      "start": "2026-03-10 07:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-10 09:00:00",
+      "messages": 1,
+      "start": "2026-03-10 08:00:00",
+      "tokens": 1000,
+    },
+    {
+      "end": "2026-03-10 10:00:00",
+      "messages": 0,
+      "start": "2026-03-10 09:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-10 11:00:00",
+      "messages": 2,
+      "start": "2026-03-10 10:00:00",
+      "tokens": 6000,
+    },
+    {
+      "end": "2026-03-10 12:00:00",
+      "messages": 0,
+      "start": "2026-03-10 11:00:00",
+      "tokens": 0,
+    },
+  ],
+  "from": "2026-03-10 07:00:00",
+  "granularity": "hour",
+  "period": "custom",
+  "to": "2026-03-10 12:00:00",
+}
+`;
+
+exports[`usage > is counted by hour 2`] = `
+{
+  "from": "2026-03-10 07:00:00",
+  "granularity": "hour",
+  "period": "custom",
+  "rows": [
+    {
+      "end": "2026-03-10 08:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-03-10 07:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-10 09:00:00",
+      "id": "<alice>",
+      "messages": 1,
+      "name": "Alice",
+      "start": "2026-03-10 08:00:00",
+      "tokens": 1000,
+    },
+    {
+      "end": "2026-03-10 10:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-03-10 09:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-10 11:00:00",
+      "id": "<alice>",
+      "messages": 1,
+      "name": "Alice",
+      "start": "2026-03-10 10:00:00",
+      "tokens": 2000,
+    },
+    {
+      "end": "2026-03-10 11:00:00",
+      "id": "<bob>",
+      "messages": 1,
+      "name": "Bob",
+      "start": "2026-03-10 10:00:00",
+      "tokens": 4000,
+    },
+    {
+      "end": "2026-03-10 12:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-03-10 11:00:00",
+      "tokens": 0,
+    },
+  ],
+  "to": "2026-03-10 12:00:00",
+}
+`;
+
+exports[`usage > is counted by hour 3`] = `
+{
+  "from": "2026-03-10 07:00:00",
+  "granularity": "hour",
+  "period": "custom",
+  "rows": [
+    {
+      "end": "2026-03-10 08:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-03-10 07:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-10 09:00:00",
+      "id": "first",
+      "messages": 1,
+      "name": null,
+      "start": "2026-03-10 08:00:00",
+      "tokens": 1000,
+    },
+    {
+      "end": "2026-03-10 10:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-03-10 09:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-10 11:00:00",
+      "id": "second",
+      "messages": 2,
+      "name": null,
+      "start": "2026-03-10 10:00:00",
+      "tokens": 6000,
+    },
+    {
+      "end": "2026-03-10 12:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-03-10 11:00:00",
+      "tokens": 0,
+    },
+  ],
+  "to": "2026-03-10 12:00:00",
+}
+`;
+
+exports[`usage > is counted by month 1`] = `
+{
+  "buckets": [
+    {
+      "end": "2025-07-01 00:00:00",
+      "messages": 1,
+      "start": "2025-06-01 00:00:00",
+      "tokens": 1,
+    },
+    {
+      "end": "2025-08-01 00:00:00",
+      "messages": 0,
+      "start": "2025-07-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2025-09-01 00:00:00",
+      "messages": 0,
+      "start": "2025-08-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2025-10-01 00:00:00",
+      "messages": 0,
+      "start": "2025-09-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2025-11-01 00:00:00",
+      "messages": 0,
+      "start": "2025-10-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2025-12-01 00:00:00",
+      "messages": 0,
+      "start": "2025-11-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-01-01 00:00:00",
+      "messages": 0,
+      "start": "2025-12-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-02-01 00:00:00",
+      "messages": 1,
+      "start": "2026-01-01 00:00:00",
+      "tokens": 10,
+    },
+    {
+      "end": "2026-03-01 00:00:00",
+      "messages": 0,
+      "start": "2026-02-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-04-01 00:00:00",
+      "messages": 5,
+      "start": "2026-03-01 00:00:00",
+      "tokens": 17100,
+    },
+    {
+      "end": "2026-05-01 00:00:00",
+      "messages": 0,
+      "start": "2026-04-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-06-01 00:00:00",
+      "messages": 0,
+      "start": "2026-05-01 00:00:00",
+      "tokens": 0,
+    },
+  ],
+  "from": "2025-06-01 00:00:00",
+  "granularity": "month",
+  "period": "custom",
+  "to": "2026-06-01 00:00:00",
+}
+`;
+
+exports[`usage > is counted by month 2`] = `
+{
+  "from": "2025-06-01 00:00:00",
+  "granularity": "month",
+  "period": "custom",
+  "rows": [
+    {
+      "end": "2025-07-01 00:00:00",
+      "id": "<alice>",
+      "messages": 1,
+      "name": "Alice",
+      "start": "2025-06-01 00:00:00",
+      "tokens": 1,
+    },
+    {
+      "end": "2025-08-01 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2025-07-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2025-09-01 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2025-08-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2025-10-01 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2025-09-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2025-11-01 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2025-10-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2025-12-01 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2025-11-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-01-01 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2025-12-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-02-01 00:00:00",
+      "id": "<alice>",
+      "messages": 1,
+      "name": "Alice",
+      "start": "2026-01-01 00:00:00",
+      "tokens": 10,
+    },
+    {
+      "end": "2026-03-01 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-02-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-04-01 00:00:00",
+      "id": "<alice>",
+      "messages": 2,
+      "name": "Alice",
+      "start": "2026-03-01 00:00:00",
+      "tokens": 3000,
+    },
+    {
+      "end": "2026-04-01 00:00:00",
+      "id": "<bob>",
+      "messages": 3,
+      "name": "Bob",
+      "start": "2026-03-01 00:00:00",
+      "tokens": 14100,
+    },
+    {
+      "end": "2026-05-01 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-04-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-06-01 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-05-01 00:00:00",
+      "tokens": 0,
+    },
+  ],
+  "to": "2026-06-01 00:00:00",
+}
+`;
+
+exports[`usage > is counted by month 3`] = `
+{
+  "from": "2025-06-01 00:00:00",
+  "granularity": "month",
+  "period": "custom",
+  "rows": [
+    {
+      "end": "2025-07-01 00:00:00",
+      "id": "first",
+      "messages": 1,
+      "name": null,
+      "start": "2025-06-01 00:00:00",
+      "tokens": 1,
+    },
+    {
+      "end": "2025-08-01 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2025-07-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2025-09-01 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2025-08-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2025-10-01 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2025-09-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2025-11-01 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2025-10-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2025-12-01 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2025-11-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-01-01 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2025-12-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-02-01 00:00:00",
+      "id": "first",
+      "messages": 1,
+      "name": null,
+      "start": "2026-01-01 00:00:00",
+      "tokens": 10,
+    },
+    {
+      "end": "2026-03-01 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-02-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-04-01 00:00:00",
+      "id": "first",
+      "messages": 2,
+      "name": null,
+      "start": "2026-03-01 00:00:00",
+      "tokens": 11000,
+    },
+    {
+      "end": "2026-04-01 00:00:00",
+      "id": "second",
+      "messages": 3,
+      "name": null,
+      "start": "2026-03-01 00:00:00",
+      "tokens": 6100,
+    },
+    {
+      "end": "2026-05-01 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-04-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-06-01 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-05-01 00:00:00",
+      "tokens": 0,
+    },
+  ],
+  "to": "2026-06-01 00:00:00",
+}
+`;
+
+exports[`usage > is counted by week 1`] = `
+{
+  "buckets": [
+    {
+      "end": "2026-01-08 00:00:00",
+      "messages": 0,
+      "start": "2026-01-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-01-15 00:00:00",
+      "messages": 0,
+      "start": "2026-01-08 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-01-22 00:00:00",
+      "messages": 1,
+      "start": "2026-01-15 00:00:00",
+      "tokens": 10,
+    },
+    {
+      "end": "2026-01-29 00:00:00",
+      "messages": 0,
+      "start": "2026-01-22 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-02-05 00:00:00",
+      "messages": 0,
+      "start": "2026-01-29 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-02-12 00:00:00",
+      "messages": 0,
+      "start": "2026-02-05 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-02-19 00:00:00",
+      "messages": 0,
+      "start": "2026-02-12 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-02-26 00:00:00",
+      "messages": 0,
+      "start": "2026-02-19 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-05 00:00:00",
+      "messages": 0,
+      "start": "2026-02-26 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-12 00:00:00",
+      "messages": 5,
+      "start": "2026-03-05 00:00:00",
+      "tokens": 17100,
+    },
+    {
+      "end": "2026-03-19 00:00:00",
+      "messages": 0,
+      "start": "2026-03-12 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-26 00:00:00",
+      "messages": 0,
+      "start": "2026-03-19 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-04-02 00:00:00",
+      "messages": 0,
+      "start": "2026-03-26 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-04-09 00:00:00",
+      "messages": 0,
+      "start": "2026-04-02 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-04-16 00:00:00",
+      "messages": 0,
+      "start": "2026-04-09 00:00:00",
+      "tokens": 0,
+    },
+  ],
+  "from": "2026-01-01 00:00:00",
+  "granularity": "week",
+  "period": "custom",
+  "to": "2026-04-16 00:00:00",
+}
+`;
+
+exports[`usage > is counted by week 2`] = `
+{
+  "from": "2026-01-01 00:00:00",
+  "granularity": "week",
+  "period": "custom",
+  "rows": [
+    {
+      "end": "2026-01-08 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-01-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-01-15 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-01-08 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-01-22 00:00:00",
+      "id": "<alice>",
+      "messages": 1,
+      "name": "Alice",
+      "start": "2026-01-15 00:00:00",
+      "tokens": 10,
+    },
+    {
+      "end": "2026-01-29 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-01-22 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-02-05 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-01-29 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-02-12 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-02-05 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-02-19 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-02-12 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-02-26 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-02-19 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-05 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-02-26 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-12 00:00:00",
+      "id": "<alice>",
+      "messages": 2,
+      "name": "Alice",
+      "start": "2026-03-05 00:00:00",
+      "tokens": 3000,
+    },
+    {
+      "end": "2026-03-12 00:00:00",
+      "id": "<bob>",
+      "messages": 3,
+      "name": "Bob",
+      "start": "2026-03-05 00:00:00",
+      "tokens": 14100,
+    },
+    {
+      "end": "2026-03-19 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-03-12 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-26 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-03-19 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-04-02 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-03-26 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-04-09 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-04-02 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-04-16 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-04-09 00:00:00",
+      "tokens": 0,
+    },
+  ],
+  "to": "2026-04-16 00:00:00",
+}
+`;
+
+exports[`usage > is counted by week 3`] = `
+{
+  "from": "2026-01-01 00:00:00",
+  "granularity": "week",
+  "period": "custom",
+  "rows": [
+    {
+      "end": "2026-01-08 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-01-01 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-01-15 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-01-08 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-01-22 00:00:00",
+      "id": "first",
+      "messages": 1,
+      "name": null,
+      "start": "2026-01-15 00:00:00",
+      "tokens": 10,
+    },
+    {
+      "end": "2026-01-29 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-01-22 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-02-05 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-01-29 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-02-12 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-02-05 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-02-19 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-02-12 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-02-26 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-02-19 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-05 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-02-26 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-12 00:00:00",
+      "id": "first",
+      "messages": 2,
+      "name": null,
+      "start": "2026-03-05 00:00:00",
+      "tokens": 11000,
+    },
+    {
+      "end": "2026-03-12 00:00:00",
+      "id": "second",
+      "messages": 3,
+      "name": null,
+      "start": "2026-03-05 00:00:00",
+      "tokens": 6100,
+    },
+    {
+      "end": "2026-03-19 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-03-12 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-03-26 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-03-19 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-04-02 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-03-26 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-04-09 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-04-02 00:00:00",
+      "tokens": 0,
+    },
+    {
+      "end": "2026-04-16 00:00:00",
+      "id": null,
+      "messages": 0,
+      "name": null,
+      "start": "2026-04-09 00:00:00",
+      "tokens": 0,
+    },
+  ],
+  "to": "2026-04-16 00:00:00",
+}
+`;

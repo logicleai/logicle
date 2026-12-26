@@ -1,7 +1,6 @@
 import { db } from '@/db/database'
 import { error, errorSpec, ok, operation, responseSpec } from '@/lib/routes'
 import {
-  formatDateTime,
   getAnalyticsRangeFromQuery,
   parseUserIdsParam,
 } from '@/app/api/analytics/utils'
@@ -48,8 +47,8 @@ export const GET = operation({
       .select((eb) => eb.fn.count('userId').distinct().as('users'))
       .select((eb) => eb.fn.count('messageId').distinct().as('messages'))
       .select((eb) => eb.fn.count('conversationId').distinct().as('conversations'))
-      .where((eb) => eb('MessageAudit.sentAt', '>=', formatDateTime(range.start)))
-      .where((eb) => eb('MessageAudit.sentAt', '<', formatDateTime(range.end)))
+      .where((eb) => eb('MessageAudit.sentAt', '>=', range.start.toISOString()))
+      .where((eb) => eb('MessageAudit.sentAt', '<', range.end.toISOString()))
       .where((eb) => eb('MessageAudit.type', '=', 'user'))
 
     if (workspaceId) {
