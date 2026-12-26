@@ -40,6 +40,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:coverage": "vitest run --coverage",
+    "test:contract": "tsup && pnpm run test:contract:run",
+    "test:contract:run": "CONTRACT_REQUIRE_ALL_ENDPOINTS=1 vitest run -c vitest.contract.config.ts",
     "test:integration": "tsx apps/backend/scripts/integration-baseline.ts",
     "test:providers:live": "tsx apps/backend/scripts/providers-live.ts",
     "test:providers:mock": "vitest run __tests__/providersMock.test.ts",

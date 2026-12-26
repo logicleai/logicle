@@ -1,0 +1,855 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`assistant catalogues > list what each user may use 1`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/me/assistants/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`assistant catalogues > list what each user may use 2`] = `
+[
+  "Copy of Original",
+  "Handover",
+]
+`;
+
+exports[`assistant catalogues > list what each user may use 3`] = `
+[
+  "Catalogue",
+  "Copy of Original",
+  "Handover",
+  "Original",
+  "Team helper",
+]
+`;
+
+exports[`assistant catalogues > list what each user may use 4`] = `
+[
+  "Fork",
+  "Handover",
+]
+`;
+
+exports[`assistant catalogues > list what each user may use 5`] = `
+{
+  "body": [
+    "alpha",
+    "beta",
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/assistants/tags",
+  "status": 200,
+}
+`;
+
+exports[`assistant catalogues > list what each user may use 6`] = `
+[
+  "Catalogue",
+  "Copy of Original",
+  "Handover",
+  "Original",
+  "Shared",
+  "Team helper",
+  "Versioned",
+]
+`;
+
+exports[`assistant knowledge > refuses files the author cannot read 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Internal server error",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/assistants",
+  "status": 500,
+}
+`;
+
+exports[`assistant knowledge > takes ownership of uploaded files 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 403,
+}
+`;
+
+exports[`assistant lifecycle > exposes individual versions 1`] = `
+{
+  "body": {
+    "assistantId": "<id:1>",
+    "backendId": "<id:2>",
+    "contextCompression": null,
+    "createdAt": "<date>",
+    "description": "A helpful assistant",
+    "files": [],
+    "hidden": false,
+    "iconUri": null,
+    "id": "<id:1>",
+    "model": "mock-echo",
+    "name": "Versioned",
+    "owner": "<alice>",
+    "pendingChanges": true,
+    "prompts": [
+      "Say hello",
+    ],
+    "provisioned": false,
+    "reasoning_effort": null,
+    "satellites": [],
+    "sharing": [],
+    "subAssistants": [],
+    "systemPrompt": "You are helpful.",
+    "tags": [
+      "alpha",
+      "beta",
+    ],
+    "temperature": 0.2,
+    "tokenLimit": 4096,
+    "tools": [],
+    "updatedAt": "<date>",
+    "versionName": null,
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/assistants/drafts/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`assistant lifecycle > exposes individual versions 2`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/assistants/drafts/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`assistant lifecycle > exposes individual versions 3`] = `
+{
+  "body": {
+    "error": {
+      "message": "You're not authorized to see assistant <id:1>",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/assistants/drafts/<id:1>",
+  "status": 403,
+}
+`;
+
+exports[`assistant lifecycle > exposes individual versions 4`] = `
+[
+  {
+    "assistantId": "<id:1>",
+    "id": "<id:1>",
+    "model": "mock-echo",
+    "name": "Versioned",
+    "prompts": {
+      "json": [
+        "Say hello",
+      ],
+    },
+    "tags": {
+      "json": [
+        "alpha",
+        "beta",
+      ],
+    },
+    "versionName": "Renamed",
+  },
+  {
+    "assistantId": "<id:1>",
+    "id": "<id:3>",
+    "model": "mock-echo",
+    "name": "Versioned 2",
+    "prompts": {
+      "json": [
+        "Say hello",
+      ],
+    },
+    "tags": {
+      "json": [
+        "alpha",
+        "beta",
+      ],
+    },
+    "versionName": null,
+  },
+]
+`;
+
+exports[`assistant lifecycle > goes from draft to published to deleted 1`] = `
+{
+  "body": {
+    "assistantId": "<id:1>",
+    "backendId": "<id:3>",
+    "contextCompression": null,
+    "createdAt": "<date>",
+    "description": "A helpful assistant",
+    "id": "<id:1>",
+    "imageId": "<id:2>",
+    "model": "mock-echo",
+    "name": "Helper",
+    "prompts": "["Say hello"]",
+    "reasoning_effort": null,
+    "satellites": [],
+    "subAssistants": null,
+    "systemPrompt": "You are helpful.",
+    "tags": "["alpha","beta"]",
+    "temperature": 0.2,
+    "tokenLimit": 4096,
+    "tools": [],
+    "updatedAt": "<date>",
+    "versionName": null,
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/assistants",
+  "status": 201,
+}
+`;
+
+exports[`assistant lifecycle > goes from draft to published to deleted 2`] = `
+{
+  "body": {
+    "assistantId": "<id:1>",
+    "backendId": "<id:3>",
+    "contextCompression": null,
+    "createdAt": "<date>",
+    "description": "A helpful assistant",
+    "files": [],
+    "hidden": false,
+    "iconUri": "/api/images/<id:2>",
+    "id": "<id:1>",
+    "model": "mock-echo",
+    "name": "Helper",
+    "owner": "<alice>",
+    "pendingChanges": false,
+    "prompts": [
+      "Say hello",
+    ],
+    "provisioned": false,
+    "reasoning_effort": null,
+    "satellites": [],
+    "sharing": [],
+    "subAssistants": [],
+    "systemPrompt": "You are helpful.",
+    "tags": [
+      "alpha",
+      "beta",
+    ],
+    "temperature": 0.2,
+    "tokenLimit": 4096,
+    "tools": [],
+    "updatedAt": "<date>",
+    "versionName": null,
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/assistants/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`assistant lifecycle > goes from draft to published to deleted 3`] = `
+{
+  "body": {
+    "error": {
+      "message": "You're not authorized to see assistant <id:1>",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/assistants/<id:1>",
+  "status": 403,
+}
+`;
+
+exports[`assistant lifecycle > goes from draft to published to deleted 4`] = `
+{
+  "body": {},
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/assistants/<id:1>/publish",
+  "status": 200,
+}
+`;
+
+exports[`assistant lifecycle > goes from draft to published to deleted 5`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/assistants/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`assistant lifecycle > goes from draft to published to deleted 6`] = `
+{
+  "body": [
+    {
+      "assistantId": "<id:1>",
+      "backendId": "<id:3>",
+      "contextCompression": null,
+      "createdAt": "<date>",
+      "current": false,
+      "description": "A helpful assistant",
+      "id": "<id:1>",
+      "imageId": "<id:2>",
+      "model": "mock-echo",
+      "name": "Helper",
+      "prompts": "["Say hello"]",
+      "published": true,
+      "reasoning_effort": null,
+      "systemPrompt": "You are helpful.",
+      "tags": "["alpha","beta"]",
+      "temperature": 0.2,
+      "tokenLimit": 4096,
+      "updatedAt": "<date>",
+      "versionName": "v1",
+    },
+    {
+      "assistantId": "<id:1>",
+      "backendId": "<id:3>",
+      "contextCompression": null,
+      "createdAt": "<date>",
+      "current": true,
+      "description": "A helpful assistant",
+      "id": "<id:4>",
+      "imageId": "<id:2>",
+      "model": "mock-echo",
+      "name": "Helper 2",
+      "prompts": "["Say hello"]",
+      "published": false,
+      "reasoning_effort": null,
+      "systemPrompt": "Be brief.",
+      "tags": "["alpha","beta"]",
+      "temperature": 0.2,
+      "tokenLimit": 4096,
+      "updatedAt": "<date>",
+      "versionName": "v1",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/assistants/<id:1>/history",
+  "status": 200,
+}
+`;
+
+exports[`assistant lifecycle > goes from draft to published to deleted 7`] = `
+{
+  "body": {
+    "assistantId": "<id:1>",
+    "backendId": "<id:3>",
+    "contextCompression": null,
+    "createdAt": "<date>",
+    "description": "A helpful assistant",
+    "files": [],
+    "hidden": false,
+    "iconUri": "/api/images/<id:2>",
+    "id": "<id:1>",
+    "model": "mock-echo",
+    "name": "Helper",
+    "owner": "<alice>",
+    "pendingChanges": false,
+    "prompts": [
+      "Say hello",
+    ],
+    "provisioned": false,
+    "reasoning_effort": null,
+    "satellites": [],
+    "sharing": [],
+    "subAssistants": [],
+    "systemPrompt": "You are helpful.",
+    "tags": [
+      "alpha",
+      "beta",
+    ],
+    "temperature": 0.2,
+    "tokenLimit": 4096,
+    "tools": [],
+    "updatedAt": "<date>",
+    "versionName": "v1",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/assistants/<id:1>/reset-draft",
+  "status": 200,
+}
+`;
+
+exports[`assistant lifecycle > goes from draft to published to deleted 8`] = `
+{
+  "body": [],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/assistants/<id:1>/usage",
+  "status": 200,
+}
+`;
+
+exports[`assistant lifecycle > goes from draft to published to deleted 9`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/assistants/<id:1>/visibility",
+  "status": 204,
+}
+`;
+
+exports[`assistant lifecycle > goes from draft to published to deleted 10`] = `
+{
+  "body": {
+    "error": {
+      "message": "You're not authorized to delete assistant <id:1>",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/assistants/<id:1>",
+  "status": 403,
+}
+`;
+
+exports[`assistant lifecycle > goes from draft to published to deleted 11`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/assistants/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`assistant lifecycle > goes from draft to published to deleted 12`] = `
+{
+  "body": {
+    "assistantId": "<id:1>",
+    "backendId": "<id:3>",
+    "contextCompression": null,
+    "createdAt": "<date>",
+    "description": "A helpful assistant",
+    "files": [],
+    "hidden": true,
+    "iconUri": "/api/images/<id:2>",
+    "id": "<id:1>",
+    "model": "mock-echo",
+    "name": "Helper",
+    "owner": "<alice>",
+    "pendingChanges": false,
+    "prompts": [
+      "Say hello",
+    ],
+    "provisioned": false,
+    "reasoning_effort": null,
+    "satellites": [],
+    "sharing": [],
+    "subAssistants": [],
+    "systemPrompt": "You are helpful.",
+    "tags": [
+      "alpha",
+      "beta",
+    ],
+    "temperature": 0.2,
+    "tokenLimit": 4096,
+    "tools": [],
+    "updatedAt": "<date>",
+    "versionName": "v1",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/assistants/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`assistant sharing > allows cloning without touching the original 1`] = `
+{
+  "body": {
+    "assistantId": "<id:1>",
+    "backendId": "<id:2>",
+    "contextCompression": null,
+    "createdAt": "<date>",
+    "description": "A helpful assistant",
+    "id": "<id:1>",
+    "imageId": null,
+    "model": "mock-echo",
+    "name": "Copy of Original",
+    "prompts": "["Say hello"]",
+    "reasoning_effort": null,
+    "satellites": [],
+    "subAssistants": null,
+    "systemPrompt": "You are helpful.",
+    "tags": "["alpha","beta"]",
+    "temperature": 0.2,
+    "tokenLimit": 4096,
+    "tools": [],
+    "updatedAt": "<date>",
+    "versionName": null,
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/assistants/<id:3>/clone",
+  "status": 201,
+}
+`;
+
+exports[`assistant sharing > can be limited to one workspace 1`] = `
+{
+  "body": [
+    {
+      "type": "workspace",
+      "workspaceId": "<id:1>",
+      "workspaceName": "Team",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/assistants/<id:2>/sharing",
+  "status": 200,
+}
+`;
+
+exports[`assistant sharing > makes an assistant usable by others 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/assistants/<id:1>",
+  "status": 404,
+}
+`;
+
+exports[`assistant sharing > makes an assistant usable by others 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "You're not authorized to modify assistant <id:1>",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/assistants/<id:1>/sharing",
+  "status": 403,
+}
+`;
+
+exports[`assistant sharing > makes an assistant usable by others 3`] = `
+{
+  "body": [
+    {
+      "type": "all",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/assistants/<id:1>/sharing",
+  "status": 200,
+}
+`;
+
+exports[`assistant sharing > makes an assistant usable by others 4`] = `
+{
+  "body": {
+    "backendId": "<id:2>",
+    "cloneable": true,
+    "createdAt": "<date>",
+    "description": "A helpful assistant",
+    "files": [],
+    "hidden": false,
+    "iconUri": null,
+    "id": "<id:1>",
+    "lastUsed": null,
+    "model": "mock-echo",
+    "name": "Shared",
+    "owner": "<alice>",
+    "ownerName": "Alice",
+    "pendingChanges": false,
+    "pinned": false,
+    "prompts": [
+      "Say hello",
+    ],
+    "sharing": [
+      {
+        "type": "all",
+      },
+    ],
+    "supportedMedia": [
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "application/vnd.ms-excel",
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "application/pdf",
+      "application/json",
+      "application/jsonl",
+      "application/x-ndjson",
+      "application/jsonc",
+      "text/*",
+    ],
+    "systemPrompt": "You are helpful.",
+    "tags": [
+      "alpha",
+      "beta",
+    ],
+    "tokenLimit": 4096,
+    "tools": [],
+    "updatedAt": "<date>",
+    "usability": {
+      "state": "usable",
+    },
+    "versionId": "<id:1>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/assistants/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`assistant sharing > makes an assistant usable by others 5`] = `
+{
+  "body": {
+    "systemPrompt": "You are helpful.",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/assistants/<id:1>/systemPrompt",
+  "status": 200,
+}
+`;
+
+exports[`assistant sharing > makes an assistant usable by others 6`] = `
+{
+  "body": [],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/assistants/<id:1>/sharing",
+  "status": 200,
+}
+`;
+
+exports[`assistant sharing > makes an assistant usable by others 7`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/assistants/<id:1>",
+  "status": 404,
+}
+`;
+
+exports[`assistant sharing > transfers ownership 1`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/assistants/<id:1>/owner",
+  "status": 204,
+}
+`;
+
+exports[`evaluation > runs a draft and estimates its size without saving anything 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "evaluation",
+          "id": "<id:1>",
+          "parent": "evaluation-1",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+    },
+    {
+      "data": {
+        "text": "Echo: ",
+        "type": "text",
+      },
+    },
+    {
+      "data": {
+        "text": "Ping",
+        "type": "text",
+      },
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "noCacheTokens": 1,
+        },
+        "inputTokens": 1,
+        "outputTokens": 1,
+        "totalTokens": 2,
+        "type": "usage",
+      },
+    },
+  ],
+  "headers": {
+    "content-encoding": "none",
+    "content-type": "text/event-stream",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/assistants/evaluate",
+  "status": 200,
+}
+`;
+
+exports[`evaluation > runs a draft and estimates its size without saving anything 2`] = `
+{
+  "body": {
+    "assistantId": "<id:2>",
+    "detail": {
+      "history": [
+        {
+          "messageId": "evaluation-1",
+          "parts": [
+            {
+              "algorithm": "cl100k_base",
+              "params": {
+                "source": "content",
+              },
+              "tokens": 1,
+              "type": "text",
+            },
+          ],
+          "role": "user",
+        },
+      ],
+      "preamble": [
+        {
+          "algorithm": "cl100k_base",
+          "tokens": 58,
+          "type": "system_prompt",
+        },
+      ],
+    },
+    "estimate": {
+      "assistant": 58,
+      "messages": 1,
+      "total": 59,
+    },
+    "model": "mock-echo",
+    "tokenizer": "cl100k_base",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/assistants/tokens/estimate?detail=true",
+  "status": 200,
+}
+`;
+
+exports[`evaluation > runs a draft and estimates its size without saving anything 3`] = `
+[
+  {
+    "saved": 0,
+  },
+]
+`;

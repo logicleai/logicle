@@ -1,0 +1,1668 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`analytics > aggregate the traffic above 1`] = `
+{
+  "fields": [
+    "buckets",
+    "from",
+    "granularity",
+    "period",
+    "to",
+  ],
+  "itemFields": [
+    "end",
+    "messages",
+    "start",
+    "tokens",
+  ],
+  "name": "usage",
+  "totals": {
+    "messages": 14,
+    "tokens": 14,
+  },
+}
+`;
+
+exports[`analytics > aggregate the traffic above 2`] = `
+{
+  "fields": [
+    "from",
+    "granularity",
+    "period",
+    "rows",
+    "to",
+  ],
+  "itemFields": [
+    "end",
+    "id",
+    "messages",
+    "name",
+    "start",
+    "tokens",
+  ],
+  "name": "usage/byuser",
+  "totals": {
+    "messages": 14,
+    "tokens": 14,
+  },
+}
+`;
+
+exports[`analytics > aggregate the traffic above 3`] = `
+{
+  "fields": [
+    "from",
+    "granularity",
+    "period",
+    "rows",
+    "to",
+  ],
+  "itemFields": [
+    "end",
+    "id",
+    "messages",
+    "name",
+    "start",
+    "tokens",
+  ],
+  "name": "usage/byassistant",
+  "totals": {
+    "messages": 14,
+    "tokens": 14,
+  },
+}
+`;
+
+exports[`analytics > aggregate the traffic above 4`] = `
+{
+  "fields": null,
+  "itemFields": [
+    "messages",
+    "name",
+    "tokens",
+    "userId",
+  ],
+  "name": "activity/byuser",
+  "totals": {
+    "messages": 14,
+    "tokens": 14,
+  },
+}
+`;
+
+exports[`analytics > aggregate the traffic above 5`] = `
+{
+  "fields": null,
+  "itemFields": [
+    "assistantId",
+    "messages",
+    "name",
+    "tokens",
+  ],
+  "name": "activity/byassistant",
+  "totals": {
+    "messages": 14,
+    "tokens": 14,
+  },
+}
+`;
+
+exports[`analytics > aggregate the traffic above 6`] = `
+{
+  "body": {
+    "conversations": 11,
+    "messages": 14,
+    "users": 1,
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/analytics/activity?period=last_week",
+  "status": 200,
+}
+`;
+
+exports[`analytics > aggregate the traffic above 7`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid analytics range",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/analytics/usage?period=custom",
+  "status": 400,
+}
+`;
+
+exports[`chat > attaches files and moves them to the conversation 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "file-1",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Echo: ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "Read ",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "text": "this",
+        "type": "text",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "6",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "noCacheTokens": 1,
+        },
+        "inputTokens": 1,
+        "outputTokens": 1,
+        "totalTokens": 2,
+        "type": "usage",
+      },
+      "id": "7",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`chat > attaches files and moves them to the conversation 2`] = `
+{
+  "body": {
+    "blob": null,
+    "createdAt": "<date>",
+    "id": "<id:3>",
+    "name": "note.txt",
+    "owner": {
+      "ownerId": "<id:2>",
+      "ownerName": "Chat",
+      "ownerType": "CHAT",
+    },
+    "path": "<id:4>-note-txt",
+    "type": "text/plain",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:3>",
+  "status": 200,
+}
+`;
+
+exports[`chat > calls tools 1`] = `
+[
+  [
+    "message",
+    null,
+  ],
+  [
+    "part",
+    "tool-call",
+  ],
+  [
+    "finish",
+    null,
+  ],
+  [
+    "usage",
+    null,
+  ],
+  [
+    "message",
+    null,
+  ],
+  [
+    "part",
+    "tool-result",
+  ],
+  [
+    "message",
+    null,
+  ],
+  [
+    "part",
+    "text",
+  ],
+  [
+    "finish",
+    null,
+  ],
+  [
+    "usage",
+    null,
+  ],
+]
+`;
+
+exports[`chat > continues a branch 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "branch-2",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Echo: ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "Second",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "noCacheTokens": 1,
+        },
+        "inputTokens": 1,
+        "outputTokens": 1,
+        "totalTokens": 2,
+        "type": "usage",
+      },
+      "id": "6",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`chat > continues a branch 2`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:3>",
+          "parent": "branch-3",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Echo: ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "Alternative",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "noCacheTokens": 1,
+        },
+        "inputTokens": 1,
+        "outputTokens": 1,
+        "totalTokens": 2,
+        "type": "usage",
+      },
+      "id": "6",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`chat > refuses attachments of other users 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Message references files that are not accessible to the current user",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 403,
+}
+`;
+
+exports[`chat > refuses conversations of other users 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Trying to add a message to a non owned conversation",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 403,
+}
+`;
+
+exports[`chat > refuses conversations of other users 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "Not authorized to look at conversation with id <id:1>",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/<id:1>",
+  "status": 403,
+}
+`;
+
+exports[`chat > refuses conversations of other users 3`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/<id:1>/messages",
+  "status": 403,
+}
+`;
+
+exports[`chat > refuses conversations of other users 4`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/conversations/<id:1>",
+  "status": 403,
+}
+`;
+
+exports[`chat > refuses conversations of other users 5`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/conversations/<id:1>",
+  "status": 403,
+}
+`;
+
+exports[`chat > streams an answer and persists both sides 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "chat-1",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Echo: ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "Hello",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "noCacheTokens": 1,
+        },
+        "inputTokens": 1,
+        "outputTokens": 1,
+        "totalTokens": 2,
+        "type": "usage",
+      },
+      "id": "6",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
+`;
+
+exports[`chat > streams an answer and persists both sides 2`] = `
+{
+  "body": [
+    {
+      "attachments": [],
+      "content": "Hello",
+      "conversationId": "<id:2>",
+      "id": "chat-1",
+      "parent": null,
+      "role": "user",
+      "sentAt": "<date>",
+    },
+    {
+      "conversationId": "<id:2>",
+      "finishReason": "stop",
+      "id": "<id:1>",
+      "parent": "chat-1",
+      "parts": [
+        {
+          "text": "Echo: Hello",
+          "type": "text",
+        },
+      ],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/<id:2>/messages",
+  "status": 200,
+}
+`;
+
+exports[`chat > streams an answer and persists both sides 3`] = `
+[
+  {
+    "content": {
+      "json": {
+        "attachments": [],
+        "content": "Hello",
+      },
+    },
+    "conversationId": "<id:2>",
+    "id": "chat-1",
+    "parent": null,
+    "role": "user",
+    "version": 4,
+  },
+  {
+    "content": {
+      "json": {
+        "finishReason": "stop",
+        "parts": [
+          {
+            "text": "Echo: Hello",
+            "type": "text",
+          },
+        ],
+      },
+    },
+    "conversationId": "<id:2>",
+    "id": "<id:1>",
+    "parent": "chat-1",
+    "role": "assistant",
+    "version": 4,
+  },
+]
+`;
+
+exports[`chat > streams an answer and persists both sides 4`] = `
+[
+  {
+    "assistantId": "<id:3>",
+    "conversationId": "<id:2>",
+    "errors": null,
+    "model": "mock-echo",
+    "tokens": 1,
+    "type": "user",
+    "userId": "<alice>",
+  },
+  {
+    "assistantId": "<id:3>",
+    "conversationId": "<id:2>",
+    "errors": null,
+    "model": "mock-echo",
+    "tokens": 1,
+    "type": "assistant",
+    "userId": "<alice>",
+  },
+]
+`;
+
+exports[`chat runs > run in the background and can be replayed 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "run-1",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "text": "",
+          "type": "text",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+    {
+      "data": {
+        "text": "Echo: ",
+        "type": "text",
+      },
+      "id": "3",
+    },
+    {
+      "data": {
+        "text": "Hello",
+        "type": "text",
+      },
+      "id": "4",
+    },
+    {
+      "data": {
+        "finishReason": "stop",
+        "type": "finish",
+      },
+      "id": "5",
+    },
+    {
+      "data": {
+        "inputTokenDetails": {
+          "noCacheTokens": 1,
+        },
+        "inputTokens": 1,
+        "outputTokens": 1,
+        "totalTokens": 2,
+        "type": "usage",
+      },
+      "id": "6",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/chat/runs/<id:3>/events",
+  "status": 200,
+}
+`;
+
+exports[`chat runs > run in the background and can be replayed 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/chat/runs/<id:3>/events",
+  "status": 403,
+}
+`;
+
+exports[`chat runs > run in the background and can be replayed 3`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat/runs/<id:3>/stop",
+  "status": 403,
+}
+`;
+
+exports[`chat runs > run in the background and can be replayed 4`] = `
+{
+  "body": {
+    "completedAt": "<date>",
+    "conversationId": "<id:2>",
+    "createdAt": "<date>",
+    "error": null,
+    "id": "<id:3>",
+    "lastEventSequence": 6,
+    "ownerId": "<alice>",
+    "requestMessageId": "run-1",
+    "status": "completed",
+    "stopRequestedAt": null,
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat/runs/<id:3>/stop",
+  "status": 200,
+}
+`;
+
+exports[`chat runs > run in the background and can be replayed 5`] = `
+{
+  "body": {
+    "run": null,
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/<id:2>/active-run",
+  "status": 200,
+}
+`;
+
+exports[`conversations > allow editing and deleting single messages 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/conversations/<id:1>/messages/edit-1",
+  "status": 403,
+}
+`;
+
+exports[`conversations > allow editing and deleting single messages 2`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/conversations/<id:1>/messages/edit-1",
+  "status": 204,
+}
+`;
+
+exports[`conversations > allow editing and deleting single messages 3`] = `
+{
+  "body": [
+    {
+      "attachments": [],
+      "content": "After",
+      "conversationId": "<id:1>",
+      "id": "edit-1",
+      "parent": null,
+      "role": "user",
+      "sentAt": "<date>",
+    },
+    {
+      "conversationId": "<id:1>",
+      "finishReason": "stop",
+      "id": "<id:2>",
+      "parent": "edit-1",
+      "parts": [
+        {
+          "text": "Echo: Before",
+          "type": "text",
+        },
+      ],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/<id:1>/messages",
+  "status": 200,
+}
+`;
+
+exports[`conversations > allow editing and deleting single messages 4`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/conversations/<id:1>/messages/<id:2>",
+  "status": 204,
+}
+`;
+
+exports[`conversations > allow editing and deleting single messages 5`] = `
+{
+  "body": {
+    "error": {
+      "message": "Missing ids parameter",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/conversations/<id:1>/messages",
+  "status": 403,
+}
+`;
+
+exports[`conversations > allow editing and deleting single messages 6`] = `
+{
+  "body": {
+    "error": {
+      "message": "At least one message is not part of the specified conversation",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/conversations/<id:1>/messages?ids=edit-1,foreign",
+  "status": 403,
+}
+`;
+
+exports[`conversations > allow editing and deleting single messages 7`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/conversations/<id:1>/messages?ids=edit-1",
+  "status": 204,
+}
+`;
+
+exports[`conversations > are paginated by a cursor 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid conversation cursor",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations?cursor=garbage",
+  "status": 400,
+}
+`;
+
+exports[`conversations > are renamed, filed, searched and deleted 1`] = `
+{
+  "body": {
+    "assistantId": "<id:1>",
+    "createdAt": "<date>",
+    "id": "<id:2>",
+    "lastMsgSentAt": "<date>",
+    "name": "Quarterly report",
+    "ownerId": "<alice>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/<id:2>",
+  "status": 200,
+}
+`;
+
+exports[`conversations > are renamed, filed, searched and deleted 2`] = `
+{
+  "body": {
+    "id": "<id:2>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/conversations/<id:2>",
+  "status": 200,
+}
+`;
+
+exports[`conversations > are renamed, filed, searched and deleted 3`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/me/folders/<id:3>",
+  "status": 204,
+}
+`;
+
+exports[`conversations > are renamed, filed, searched and deleted 4`] = `
+{
+  "body": [
+    {
+      "assistant": {
+        "iconUri": null,
+        "id": "<id:1>",
+        "name": "Helper",
+      },
+      "assistantId": "<id:1>",
+      "createdAt": "<date>",
+      "folderId": "<id:3>",
+      "id": "<id:2>",
+      "lastMsgSentAt": "<date>",
+      "name": "Annual report",
+      "ownerId": "<alice>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/folders/<id:3>/conversations",
+  "status": 200,
+}
+`;
+
+exports[`conversations > are renamed, filed, searched and deleted 5`] = `
+{
+  "body": [
+    {
+      "conversation": {
+        "assistantId": "<id:1>",
+        "createdAt": "<date>",
+        "folderId": "<id:3>",
+        "id": "<id:2>",
+        "lastMsgSentAt": "<date>",
+        "name": "Annual report",
+        "ownerId": "<alice>",
+      },
+      "messages": [
+        {
+          "attachments": [],
+          "content": "Needle in a haystack",
+          "conversationId": "<id:2>",
+          "id": "crud-1",
+          "parent": null,
+          "role": "user",
+          "sentAt": "<date>",
+        },
+        {
+          "conversationId": "<id:2>",
+          "finishReason": "stop",
+          "id": "<id:4>",
+          "parent": "crud-1",
+          "parts": [
+            {
+              "text": "Echo: Needle in a haystack",
+              "type": "text",
+            },
+          ],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+      ],
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/conversations/search?query=NEEDLE",
+  "status": 200,
+}
+`;
+
+exports[`conversations > are renamed, filed, searched and deleted 6`] = `
+{
+  "body": [],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/conversations/search?query=absent",
+  "status": 200,
+}
+`;
+
+exports[`conversations > are renamed, filed, searched and deleted 7`] = `
+{
+  "body": {
+    "error": {
+      "message": "Missing query parameter",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/conversations/search?query=",
+  "status": 400,
+}
+`;
+
+exports[`conversations > are renamed, filed, searched and deleted 8`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/conversations/<id:2>",
+  "status": 204,
+}
+`;
+
+exports[`conversations > are renamed, filed, searched and deleted 9`] = `
+{
+  "body": {
+    "error": {
+      "message": "There is not a conversation with this ID",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/<id:2>",
+  "status": 404,
+}
+`;
+
+exports[`conversations > are shared as a snapshot 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/conversations/<id:1>/share",
+  "status": 403,
+}
+`;
+
+exports[`conversations > are shared as a snapshot 2`] = `
+{
+  "body": {
+    "id": "<id:2>",
+    "lastMessageId": "<id:3>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/conversations/<id:1>/share",
+  "status": 200,
+}
+`;
+
+exports[`conversations > are shared as a snapshot 3`] = `
+{
+  "body": [
+    {
+      "id": "<id:2>",
+      "lastMessageId": "<id:3>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/<id:1>/share",
+  "status": 200,
+}
+`;
+
+exports[`conversations > are shared as a snapshot 4`] = `
+{
+  "body": {
+    "assistant": {
+      "iconUri": null,
+      "id": "<id:4>",
+      "name": "Helper",
+    },
+    "assistantUsability": {
+      "state": "usable",
+    },
+    "messages": [
+      {
+        "attachments": [],
+        "content": "Shared content",
+        "conversationId": "<id:1>",
+        "id": "share-1",
+        "parent": null,
+        "role": "user",
+        "sentAt": "<date>",
+      },
+      {
+        "conversationId": "<id:1>",
+        "finishReason": "stop",
+        "id": "<id:3>",
+        "parent": "share-1",
+        "parts": [
+          {
+            "text": "Echo: Shared content",
+            "type": "text",
+          },
+        ],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+    ],
+    "title": "Public",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/share/<id:2>",
+  "status": 200,
+}
+`;
+
+exports[`conversations > are shared as a snapshot 5`] = `
+{
+  "body": [
+    {
+      "attachments": [],
+      "content": "Shared content",
+      "conversationId": "<id:1>",
+      "id": "share-1",
+      "parent": null,
+      "role": "user",
+      "sentAt": "<date>",
+    },
+    {
+      "conversationId": "<id:1>",
+      "finishReason": "stop",
+      "id": "<id:3>",
+      "parent": "share-1",
+      "parts": [
+        {
+          "text": "Echo: Shared content",
+          "type": "text",
+        },
+      ],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/share/<id:2>/messages",
+  "status": 200,
+}
+`;
+
+exports[`conversations > are shared as a snapshot 6`] = `
+{
+  "body": {
+    "conversation": {
+      "assistantId": "<id:4>",
+      "createdAt": "<date>",
+      "folderId": null,
+      "id": "<id:5>",
+      "lastMsgSentAt": null,
+      "name": "Public",
+      "ownerId": "<bob>",
+    },
+    "messages": [
+      {
+        "attachments": [],
+        "content": "Shared content",
+        "conversationId": "<id:5>",
+        "id": "<id:6>",
+        "parent": null,
+        "role": "user",
+        "sentAt": "<date>",
+      },
+      {
+        "conversationId": "<id:5>",
+        "finishReason": "stop",
+        "id": "<id:7>",
+        "parent": "<id:6>",
+        "parts": [
+          {
+            "text": "Echo: Shared content",
+            "type": "text",
+          },
+        ],
+        "role": "assistant",
+        "sentAt": "<date>",
+      },
+    ],
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/share/<id:2>/clone",
+  "status": 200,
+}
+`;
+
+exports[`conversations > are shared as a snapshot 7`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/conversations/<id:1>/share",
+  "status": 204,
+}
+`;
+
+exports[`conversations > are shared as a snapshot 8`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/conversations/<id:1>/share",
+  "status": 204,
+}
+`;
+
+exports[`conversations > are shared as a snapshot 9`] = `
+{
+  "body": {
+    "error": {
+      "message": "No shared conversation with id <id:2>",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/share/<id:2>",
+  "status": 404,
+}
+`;
+
+exports[`conversations > collect feedback 1`] = `
+{
+  "body": null,
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/<id:1>/messages/<id:2>/feedback",
+  "status": 200,
+}
+`;
+
+exports[`conversations > collect feedback 2`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/conversations/<id:1>/messages/<id:2>/feedback",
+  "status": 204,
+}
+`;
+
+exports[`conversations > collect feedback 3`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/conversations/<id:1>/messages/<id:2>/feedback",
+  "status": 204,
+}
+`;
+
+exports[`conversations > collect feedback 4`] = `
+{
+  "body": {
+    "comment": null,
+    "feedback": "dislike",
+    "messageId": "<id:2>",
+    "userId": "<alice>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/<id:1>/messages/<id:2>/feedback",
+  "status": 200,
+}
+`;
+
+exports[`conversations > collect feedback 5`] = `
+{
+  "body": [
+    {
+      "comment": null,
+      "feedback": "dislike",
+      "messageId": "<id:2>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/<id:1>/feedbacks",
+  "status": 200,
+}
+`;
+
+exports[`conversations > collect feedback 6`] = `
+{
+  "body": {
+    "items": [
+      {
+        "assistantId": "<id:3>",
+        "assistantName": "Helper",
+        "comment": null,
+        "conversationId": "<id:1>",
+        "createdAt": "<date>",
+        "feedback": "dislike",
+        "messageContent": "{"parts":[{"type":"text","text":"Echo: Rate me"}],"finishReason":"stop"}",
+        "messageId": "<id:2>",
+        "messageRole": "assistant",
+        "messageSentAt": "<date>",
+        "updatedAt": "<date>",
+        "userId": "<alice>",
+      },
+    ],
+    "limit": 100,
+    "nextOffset": null,
+    "offset": 0,
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/feedbacks?feedback=dislike",
+  "status": 200,
+}
+`;
+
+exports[`conversations > collect feedback 7`] = `
+{
+  "body": {
+    "items": [],
+    "limit": 100,
+    "nextOffset": null,
+    "offset": 0,
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/feedbacks?feedback=like",
+  "status": 200,
+}
+`;
+
+exports[`conversations > collect feedback 8`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/conversations/<id:1>/messages/<id:2>/feedback",
+  "status": 204,
+}
+`;
+
+exports[`conversations > collect feedback 9`] = `
+{
+  "body": null,
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/<id:1>/messages/<id:2>/feedback",
+  "status": 200,
+}
+`;
+
+exports[`conversations > estimate the next request 1`] = `
+{
+  "body": {
+    "assistantId": "<id:1>",
+    "detail": {
+      "draft": [
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "content",
+          },
+          "tokens": 8,
+          "type": "text",
+        },
+      ],
+      "history": [
+        {
+          "messageId": "estimate-1",
+          "parts": [
+            {
+              "algorithm": "cl100k_base",
+              "params": {
+                "source": "content",
+              },
+              "tokens": 3,
+              "type": "text",
+            },
+          ],
+          "role": "user",
+        },
+        {
+          "messageId": "<id:2>",
+          "parts": [
+            {
+              "algorithm": "cl100k_base",
+              "params": {
+                "source": "assistant_text",
+              },
+              "tokens": 5,
+              "type": "text",
+            },
+          ],
+          "role": "assistant",
+        },
+      ],
+      "preamble": [
+        {
+          "algorithm": "cl100k_base",
+          "tokens": 58,
+          "type": "system_prompt",
+        },
+      ],
+    },
+    "estimate": {
+      "assistant": 58,
+      "draft": 8,
+      "history": 8,
+      "total": 74,
+    },
+    "model": "mock-echo",
+    "tokenizer": "cl100k_base",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/me/assistants/<id:1>/tokens/estimate?detail=true",
+  "status": 200,
+}
+`;
+
+exports[`conversations > export to Word 1`] = `"application/vnd.openxmlformats-officedocument.wordprocessingml.document"`;
+
+exports[`conversations > export to Word 2`] = `"attachment; filename="message.docx""`;
+
+exports[`responses API > requires exactly one starting point 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [],
+        "assistant": {
+          "_errors": [
+            "Provide exactly one of \`assistant\` or \`previous_response\`.",
+          ],
+        },
+        "previous_response": {
+          "_errors": [
+            "Provide exactly one of \`assistant\` or \`previous_response\`.",
+          ],
+        },
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/v1/responses",
+  "status": 400,
+}
+`;
+
+exports[`responses API > starts and continues a conversation 1`] = `
+{
+  "body": {
+    "id": "<id:1>",
+    "parts": [
+      {
+        "text": "Echo: Hello",
+        "type": "text",
+      },
+    ],
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/v1/responses",
+  "status": 200,
+}
+`;
+
+exports[`responses API > starts and continues a conversation 2`] = `
+{
+  "body": {
+    "id": "<id:2>",
+    "parts": [
+      {
+        "text": "Echo: Again",
+        "type": "text",
+      },
+    ],
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/v1/responses",
+  "status": 200,
+}
+`;

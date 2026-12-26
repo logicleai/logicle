@@ -1,0 +1,308 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`satellite management > covers the whole lifecycle 1`] = `
+{
+  "body": {
+    "createdAt": "<date>",
+    "id": "<id:1>",
+    "name": "Laptop",
+    "secret": "<secret>",
+    "sharing": {
+      "type": "private",
+    },
+    "updatedAt": "<date>",
+    "userId": "<alice>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/me/satellites",
+  "status": 201,
+}
+`;
+
+exports[`satellite management > covers the whole lifecycle 2`] = `
+{
+  "body": [
+    {
+      "connected": false,
+      "createdAt": "<date>",
+      "id": "<id:1>",
+      "kind": "registered",
+      "name": "Laptop",
+      "ownerName": "Alice",
+      "updatedAt": "<date>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/satellites",
+  "status": 200,
+}
+`;
+
+exports[`satellite management > covers the whole lifecycle 3`] = `
+{
+  "body": {
+    "createdAt": "<date>",
+    "id": "<id:1>",
+    "name": "Laptop",
+    "secret": "<hidden>",
+    "sharing": {
+      "type": "private",
+    },
+    "updatedAt": "<date>",
+    "userId": "<alice>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/satellites/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`satellite management > covers the whole lifecycle 4`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/satellites/<id:1>",
+  "status": 404,
+}
+`;
+
+exports[`satellite management > covers the whole lifecycle 5`] = `
+{
+  "body": {
+    "createdAt": "<date>",
+    "id": "<id:1>",
+    "name": "Desktop",
+    "secret": "<hidden>",
+    "sharing": {
+      "type": "private",
+    },
+    "updatedAt": "<date>",
+    "userId": "<alice>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/me/satellites/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`satellite management > covers the whole lifecycle 6`] = `
+{
+  "body": {
+    "createdAt": "<date>",
+    "id": "<id:1>",
+    "name": "Desktop",
+    "secret": "<new-secret>",
+    "sharing": {
+      "type": "private",
+    },
+    "updatedAt": "<date>",
+    "userId": "<alice>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/me/satellites/<id:1>/regenerate-secret",
+  "status": 200,
+}
+`;
+
+exports[`satellite management > covers the whole lifecycle 7`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/me/satellites/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`satellite management > covers the whole lifecycle 8`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/satellites/<id:1>",
+  "status": 404,
+}
+`;
+
+exports[`satellite management > is available to administrators 1`] = `
+{
+  "body": [
+    {
+      "connected": false,
+      "createdAt": "<date>",
+      "id": "<id:1>",
+      "kind": "registered",
+      "name": "Managed",
+      "ownerName": "Alice",
+      "updatedAt": "<date>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/satellites",
+  "status": 200,
+}
+`;
+
+exports[`satellite management > is available to administrators 2`] = `
+{
+  "body": {
+    "createdAt": "<date>",
+    "id": "<id:1>",
+    "name": "Managed",
+    "secret": "<hidden>",
+    "sharing": {
+      "type": "private",
+    },
+    "updatedAt": "<date>",
+    "userId": "<alice>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/satellites/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`satellite management > is available to administrators 3`] = `
+{
+  "body": {
+    "createdAt": "<date>",
+    "id": "<id:1>",
+    "name": "Renamed",
+    "secret": "<hidden>",
+    "sharing": {
+      "type": "private",
+    },
+    "updatedAt": "<date>",
+    "userId": "<alice>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/satellites/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`satellite management > is available to administrators 4`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/satellites/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`satellite protocol > closes connections with an unknown credential 1`] = `1008`;
+
+exports[`satellite protocol > closes connections with no credentials 1`] = `1008`;
+
+exports[`satellite protocol > refuses other subprotocols 1`] = `"Unexpected server response: 400"`;
+
+exports[`satellite protocol > registers, announces itself and serves tool calls 1`] = `
+{
+  "name": "Worker",
+  "satelliteId": "<id:1>",
+  "type": "registered",
+}
+`;
+
+exports[`satellite protocol > registers, announces itself and serves tool calls 2`] = `
+{
+  "satelliteId": "<id:1>",
+  "satelliteName": "Worker",
+  "timestamp": "<date>",
+  "tools": [
+    {
+      "description": "Echo input back",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "input": {
+            "type": "string",
+          },
+        },
+        "required": [
+          "input",
+        ],
+        "type": "object",
+      },
+      "name": "echo",
+    },
+  ],
+  "type": "satellite_connected",
+  "userId": "<alice>",
+}
+`;
+
+exports[`satellite protocol > registers, announces itself and serves tool calls 3`] = `
+{
+  "body": [
+    {
+      "satelliteId": "<id:1>",
+      "satelliteName": "Worker",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/satellites/connected",
+  "status": 200,
+}
+`;
+
+exports[`satellite protocol > registers, announces itself and serves tool calls 4`] = `
+{
+  "_meta": {
+    "logicle/conversationId": "<id:2>",
+    "logicle/messageId": "satellite-1",
+    "logicle/userId": "<alice>",
+  },
+  "id": "1",
+  "method": "echo",
+  "params": {
+    "input": "mock",
+  },
+  "type": "tool-call",
+}
+`;

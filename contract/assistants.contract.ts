@@ -1,0 +1,189 @@
+import { beforeAll, describe, expect, it } from 'vitest'
+import {
+  assistantDraft,
+  createAssistant,
+  createMockBackend,
+  PNG_DATA_URI,
+  publishAssistant,
+  uploadFile,
+} from './harness/fixtures'
+import { expectReply, expectRows, useWorld } from './harness/world'
+
+const world = useWorld()
+let backendId: string
+
+beforeAll(async () => {
+  backendId = await createMockBackend(world.admin)
+})
+
+describe('assistant lifecycle', () => {
+  it('goes from draft to published to deleted', async () => {
+    const draft = assistantDraft(backendId, { iconUri: PNG_DATA_URI })
+    const created = expectReply(world, await world.alice.post('/api/assistants', draft), 201).json()
+    const url = `/api/assistants/${created.assistantId}`
+
+    expectReply(world, await world.alice.get(url), 200)
+    expectReply(world, await world.bob.get(url), 403)
+    expectReply(world, await world.alice.post(`${url}/publish`, { versionName: 'v1' }), 200)
+
+    const updated = await world.alice.patch(url, { name: 'Helper 2', systemPrompt: 'Be brief.' })
+    expectReply(world, updated, updated.status)
+    expect(updated.status).toBeLessThan(300)
+    expect((await world.alice.get(url)).json()).toMatchObject({
+      name: 'Helper 2',
+      pendingChanges: true,
+    })
+    expectReply(world, await world.alice.get(`${url}/history`), 200)
+
+    const reset = await world.alice.post(`${url}/reset-draft`)
+    expectReply(world, reset, reset.status)
+    expect((await world.alice.get(url)).json()).toMatchObject({ name: 'Helper' })
+
+    expectReply(world, await world.alice.get(`${url}/usage`), 200)
+    expectReply(world, await world.alice.patch(`${url}/visibility`, { hidden: true }), 204)
+    expect((await world.alice.get(url)).json().hidden).toBe(true)
+    expectReply(world, await world.bob.delete(url), 403)
+    expectReply(world, await world.alice.delete(url), 204)
+    const gone = await world.alice.get(url)
+    expectReply(world, gone, gone.status)
+  })
+
+  it('exposes individual versions', async () => {
+    const { assistantId } = await createAssistant(world.alice, backendId, { name: 'Versioned' })
+    await world.alice.post(`/api/assistants/${assistantId}/publish`, {})
+    await world.alice.patch(`/api/assistants/${assistantId}`, { name: 'Versioned 2' })
+    const history = (await world.alice.get(`/api/assistants/${assistantId}/history`)).json()
+    expect(history.length).toBeGreaterThan(1)
+    // The draft copies the creation time of the version it derives from, so the
+    // two are told apart by name.
+    const published = history.find(({ name }: { name: string }) => name === 'Versioned')
+    const url = `/api/assistants/drafts/${published.id}`
+    expectReply(world, await world.alice.get(url), 200)
+    expectReply(world, await world.alice.patch(url, { versionName: 'Renamed' }), 204)
+    expectReply(world, await world.bob.get(url), 403)
+    expectRows(
+      world,
+      `select id, assistantId, name, versionName, model, tags, prompts from AssistantVersion
+       where assistantId = ? order by name`,
+      assistantId
+    )
+  })
+})
+
+describe('assistant sharing', () => {
+  it('makes an assistant usable by others', async () => {
+    const { assistantId } = await createAssistant(world.alice, backendId, { name: 'Shared' })
+    const url = `/api/assistants/${assistantId}`
+    await world.alice.post(`${url}/publish`, {})
+    expectReply(world, await world.bob.get(`/api/me/assistants/${assistantId}`), 404)
+    expectReply(world, await world.bob.post(`${url}/sharing`, [{ type: 'all' }]), 403)
+    expectReply(world, await world.alice.post(`${url}/sharing`, [{ type: 'all' }]), 200)
+    expectReply(world, await world.bob.get(`/api/me/assistants/${assistantId}`), 200)
+    expectReply(world, await world.bob.get(`/api/me/assistants/${assistantId}/systemPrompt`), 200)
+    expectReply(world, await world.alice.post(`${url}/sharing`, []), 200)
+    expectReply(world, await world.bob.get(`/api/me/assistants/${assistantId}`), 404)
+  })
+
+  it('can be limited to one workspace', async () => {
+    const workspace = (await world.admin.post('/api/workspaces', { name: 'Team' })).json()
+    await world.admin.post(`/api/workspaces/${workspace.id}/members`, [
+      { userId: world.aliceId, role: 'EDITOR' },
+      { userId: world.bobId, role: 'MEMBER' },
+    ])
+    const { assistantId } = await createAssistant(world.alice, backendId, { name: 'Team helper' })
+    const target = { type: 'workspace', workspaceId: workspace.id, workspaceName: workspace.name }
+    await world.alice.post(`/api/assistants/${assistantId}/publish`, {})
+    const shared = await world.alice.post(`/api/assistants/${assistantId}/sharing`, [target])
+    expectReply(world, shared, 200)
+    expect((await world.bob.get(`/api/me/assistants/${assistantId}`)).status).toBe(200)
+  })
+
+  it('allows cloning without touching the original', async () => {
+    const assistantId = await publishAssistant(world.alice, backendId, { name: 'Original' })
+    const cloned = await world.bob.post(`/api/assistants/${assistantId}/clone`)
+    const clone = expectReply(world, cloned, 201).json()
+    expect(clone.assistantId).not.toBe(assistantId)
+    const copy = `/api/assistants/${clone.assistantId}`
+    expect((await world.bob.get(copy)).json().owner).toBe(world.bobId)
+    expect((await world.alice.get(copy)).status).toBe(403)
+    await world.bob.patch(copy, { name: 'Fork' })
+    expect((await world.alice.get(`/api/assistants/${assistantId}`)).json().name).toBe('Original')
+  })
+
+  it('transfers ownership', async () => {
+    const { assistantId } = await createAssistant(world.alice, backendId, { name: 'Handover' })
+    const url = `/api/assistants/${assistantId}`
+    expectReply(world, await world.admin.put(`${url}/owner`, world.bobId), 204)
+    expect((await world.bob.get(url)).status).toBe(200)
+    expect((await world.alice.get(url)).status).toBe(403)
+  })
+})
+
+describe('assistant catalogues', () => {
+  it('list what each user may use', async () => {
+    const assistantId = await publishAssistant(world.alice, backendId, { name: 'Catalogue' })
+    const pin = await world.bob.patch(`/api/me/assistants/${assistantId}`, { pinned: true })
+    expectReply(world, pin, 204)
+    const read = async (path: string) => {
+      const reply = await world.bob.get(path)
+      expect(reply.status).toBe(200)
+      return reply.json()
+    }
+    const byName = (items: { name: string }[]) =>
+      items.map(({ name }) => name).sort((a, b) => a.localeCompare(b))
+    expect(byName(await read('/api/me/assistants'))).toMatchSnapshot()
+    expect(byName(await read('/api/me/assistants/explore'))).toMatchSnapshot()
+    expect(byName(await read('/api/me/assistants/mine'))).toMatchSnapshot()
+    expect((await read('/api/me/profile')).pinnedAssistants).toHaveLength(1)
+    expectReply(world, await world.bob.get('/api/assistants/tags'), 200)
+    const stats = await world.alice.get('/api/me/assistants/mine/stats')
+    expect(stats.status).toBe(200)
+    const all = await world.admin.get('/api/assistants')
+    expect(byName(all.json())).toMatchSnapshot()
+  })
+})
+
+describe('assistant knowledge', () => {
+  it('takes ownership of uploaded files', async () => {
+    const fileId = await uploadFile(world.alice, 'facts.txt', 'text/plain', 'The sky is blue.')
+    const files = [{ id: fileId, name: 'facts.txt', type: 'text/plain', size: 16 }]
+    const { assistantId } = await createAssistant(world.alice, backendId, { name: 'Wise', files })
+    expect((await world.alice.get(`/api/files/${fileId}`)).json().owner).toMatchObject({
+      ownerType: 'ASSISTANT',
+      ownerId: assistantId,
+    })
+    expectReply(world, await world.bob.get(`/api/files/${fileId}/content`), 403)
+  })
+
+  it('refuses files the author cannot read', async () => {
+    const fileId = await uploadFile(world.bob, 'private.txt', 'text/plain', 'Private to Bob')
+    const files = [{ id: fileId, name: 'private.txt', type: 'text/plain', size: 14 }]
+    const draft = assistantDraft(backendId, { name: 'Thief', files })
+    const reply = await world.alice.post('/api/assistants', draft)
+    expectReply(world, reply, reply.status)
+    expect((await world.alice.get(`/api/files/${fileId}/content`)).status).not.toBe(200)
+  })
+})
+
+describe('evaluation', () => {
+  it('runs a draft and estimates its size without saving anything', async () => {
+    const { assistantId } = await createAssistant(world.alice, backendId, { name: 'Draft' })
+    const assistant = (await world.alice.get(`/api/assistants/${assistantId}`)).json()
+    const messages = [
+      {
+        id: 'evaluation-1',
+        conversationId: 'evaluation',
+        parent: null,
+        role: 'user',
+        content: 'Ping',
+        attachments: [],
+        sentAt: '2026-01-01T00:00:00.000Z',
+      },
+    ]
+    const request = { assistant, messages }
+    const estimate = '/api/assistants/tokens/estimate'
+    expectReply(world, await world.alice.post('/api/assistants/evaluate', request), 200)
+    expectReply(world, await world.alice.post(`${estimate}?detail=true`, request), 200)
+    expectRows(world, `select count(*) as saved from Message where id like 'evaluation%'`)
+  })
+})

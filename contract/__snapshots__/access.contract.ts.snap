@@ -1,0 +1,3831 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`anonymous callers > are rejected by 'DELETE' '/api/assistants/[assistantId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'DELETE' '/api/auth/sessions/[sessionId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'DELETE' '/api/backends/[backendId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'DELETE' '/api/conversations/[conversationId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'DELETE' '/api/conversations/[conversationId]/m…' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'DELETE' '/api/conversations/[conversationId]/m…' 2`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'DELETE' '/api/conversations/[conversationId]/m…' 3`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'DELETE' '/api/conversations/[conversationId]/s…' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'DELETE' '/api/me/apikeys/[id]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'DELETE' '/api/me/folders/[folderId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'DELETE' '/api/me/prompts/[promptId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'DELETE' '/api/me/satellites/[id]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'DELETE' '/api/me/secrets/[id]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'DELETE' '/api/satellites/[id]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'DELETE' '/api/sso/[id]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'DELETE' '/api/tools/[toolId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'DELETE' '/api/users/[userId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'DELETE' '/api/users/[userId]/apiKeys/[apiKey]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'DELETE' '/api/users/[userId]/password' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'DELETE' '/api/workspaces/[workspaceId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'DELETE' '/api/workspaces/[workspaceId]/members' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/analytics/activity' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/analytics/activity/byassistant' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/analytics/activity/byuser' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/analytics/usage' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/analytics/usage/byassistant' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/analytics/usage/byuser' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/assistants' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/assistants/[assistantId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/assistants/[assistantId]/history' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/assistants/[assistantId]/usage' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/assistants/drafts/[assistantVers…' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/assistants/tags' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/auth/sessions' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/backends' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/backends/[backendId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/backends/[backendId]/models' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/backends/models' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/chat/runs/[runId]/events' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/conversations' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/conversations/[conversationId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/conversations/[conversationId]/a…' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/conversations/[conversationId]/f…' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/conversations/[conversationId]/m…' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/conversations/[conversationId]/m…' 2`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/conversations/[conversationId]/s…' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/feedbacks' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/files/[fileId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/files/[fileId]/analysis' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/files/[fileId]/content' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/files/images' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/images/[imageId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/mcp/oauth/start' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/me/apikeys' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/me/assistants' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/me/assistants/[assistantId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/me/assistants/[assistantId]/syst…' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/me/assistants/explore' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/me/assistants/mine' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/me/assistants/mine/stats' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/me/folders' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/me/folders/[folderId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/me/folders/[folderId]/conversati…' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/me/profile' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/me/prompts' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/me/prompts/[promptId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/me/satellites' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/me/satellites/[id]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/me/satellites/connected' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/me/satellites/events' 1`] = `
+{
+  "error": "Not authenticated",
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/me/secrets' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/me/token-rate-limit' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/me/tools' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/satellites' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/satellites/[id]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/settings' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/share/[shareId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/share/[shareId]/messages' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/sso' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/sso/[id]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/tools' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/tools/[toolId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/tools/[toolId]/knowledge-box' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/tools/tags' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/users' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/users/[userId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/users/[userId]/apiKeys' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/workspaces' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/workspaces/[workspaceId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'GET' '/api/workspaces/[workspaceId]/members' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PATCH' '/api/assistants/[assistantId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PATCH' '/api/assistants/[assistantId]/visibil…' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PATCH' '/api/assistants/drafts/[assistantVers…' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PATCH' '/api/backends/[backendId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PATCH' '/api/conversations/[conversationId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PATCH' '/api/conversations/[conversationId]/s…' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PATCH' '/api/me/assistants/[assistantId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PATCH' '/api/me/folders/[folderId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PATCH' '/api/me/profile' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PATCH' '/api/me/satellites/[id]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PATCH' '/api/satellites/[id]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PATCH' '/api/settings' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PATCH' '/api/sso/[id]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PATCH' '/api/tools/[toolId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PATCH' '/api/users/[userId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PATCH' '/api/workspaces/[workspaceId]/members…' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/assistants' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/assistants/[assistantId]/clone' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/assistants/[assistantId]/publish' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/assistants/[assistantId]/reset-d…' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/assistants/[assistantId]/sharing' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/assistants/evaluate' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/assistants/tokens/estimate' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/auth/refresh' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/backends' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/chat' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/chat/runs' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/chat/runs/[runId]/stop' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/conversations' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/conversations/[conversationId]/e…' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/conversations/[conversationId]/s…' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/conversations/search' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/files' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/me/apikeys' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/me/assistants/[assistantId]/toke…' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/me/folders' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/me/folders/[folderId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/me/prompts' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/me/satellites' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/me/satellites/[id]/regenerate-se…' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/me/secrets' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/share/[shareId]/clone' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/share/[shareId]/export/docx' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/sso/oidc' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/sso/saml' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/tools' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/tools/[toolId]/knowledge-box' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/users' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/users/[userId]/apiKeys' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/v1/responses' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/workspaces' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'POST' '/api/workspaces/[workspaceId]/members' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PUT' '/api/assistants/[assistantId]/owner' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PUT' '/api/conversations/[conversationId]/m…' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PUT' '/api/conversations/[conversationId]/m…' 2`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PUT' '/api/files/[fileId]/content' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PUT' '/api/me/password' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PUT' '/api/me/preferences' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PUT' '/api/me/prompts/[promptId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PUT' '/api/users/[userId]/password' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`anonymous callers > are rejected by 'PUT' '/api/workspaces/[workspaceId]' 1`] = `
+{
+  "error": {
+    "message": "Not authenticated",
+    "values": {},
+  },
+}
+`;
+
+exports[`endpoint inventory > declares exactly these endpoints 1`] = `
+[
+  "GET /api/analytics/activity/byassistant (admin)",
+  "GET /api/analytics/activity/byuser (admin)",
+  "GET /api/analytics/activity (admin)",
+  "GET /api/analytics/usage/byassistant (admin)",
+  "GET /api/analytics/usage/byuser (admin)",
+  "GET /api/analytics/usage (admin)",
+  "POST /api/assistants/[assistantId]/clone (user)",
+  "GET /api/assistants/[assistantId]/history (user)",
+  "PUT /api/assistants/[assistantId]/owner (admin)",
+  "POST /api/assistants/[assistantId]/publish (user)",
+  "POST /api/assistants/[assistantId]/reset-draft (user)",
+  "GET /api/assistants/[assistantId] (user)",
+  "PATCH /api/assistants/[assistantId] (user)",
+  "DELETE /api/assistants/[assistantId] (user)",
+  "POST /api/assistants/[assistantId]/sharing (user)",
+  "GET /api/assistants/[assistantId]/usage (user)",
+  "PATCH /api/assistants/[assistantId]/visibility (user)",
+  "GET /api/assistants/drafts/[assistantVersionId] (user)",
+  "PATCH /api/assistants/drafts/[assistantVersionId] (user)",
+  "POST /api/assistants/evaluate (user)",
+  "GET /api/assistants (admin)",
+  "POST /api/assistants (user)",
+  "GET /api/assistants/tags (user)",
+  "POST /api/assistants/tokens/estimate (user)",
+  "POST /api/auth/join (public)",
+  "GET /api/auth/login (public)",
+  "POST /api/auth/login (public)",
+  "POST /api/auth/logout (public)",
+  "POST /api/auth/refresh (user)",
+  "GET /api/auth/saml/login (public)",
+  "DELETE /api/auth/sessions/[sessionId] (user)",
+  "GET /api/auth/sessions (user)",
+  "GET /api/backends/[backendId]/models (user)",
+  "GET /api/backends/[backendId] (admin)",
+  "PATCH /api/backends/[backendId] (admin)",
+  "DELETE /api/backends/[backendId] (admin)",
+  "GET /api/backends/models (user)",
+  "GET /api/backends (user)",
+  "POST /api/backends (admin)",
+  "GET /api/brands/[...path] (public)",
+  "POST /api/chat (user)",
+  "GET /api/chat/runs/[runId]/events (user)",
+  "POST /api/chat/runs/[runId]/stop (user)",
+  "POST /api/chat/runs (user)",
+  "GET /api/conversations/[conversationId]/active-run (user)",
+  "POST /api/conversations/[conversationId]/export/docx (user)",
+  "GET /api/conversations/[conversationId]/feedbacks (user)",
+  "GET /api/conversations/[conversationId]/messages/[messageId]/feedback (user)",
+  "PUT /api/conversations/[conversationId]/messages/[messageId]/feedback (user)",
+  "DELETE /api/conversations/[conversationId]/messages/[messageId]/feedback (user)",
+  "DELETE /api/conversations/[conversationId]/messages/[messageId] (user)",
+  "PUT /api/conversations/[conversationId]/messages/[messageId] (user)",
+  "GET /api/conversations/[conversationId]/messages (user)",
+  "DELETE /api/conversations/[conversationId]/messages (user)",
+  "GET /api/conversations/[conversationId] (user)",
+  "PATCH /api/conversations/[conversationId] (user)",
+  "DELETE /api/conversations/[conversationId] (user)",
+  "GET /api/conversations/[conversationId]/share (user)",
+  "POST /api/conversations/[conversationId]/share (user)",
+  "PATCH /api/conversations/[conversationId]/share (user)",
+  "DELETE /api/conversations/[conversationId]/share (user)",
+  "GET /api/conversations (user)",
+  "POST /api/conversations (user)",
+  "POST /api/conversations/search (user)",
+  "GET /api/environment (public)",
+  "GET /api/feedbacks (admin)",
+  "GET /api/files/[fileId]/analysis (user)",
+  "PUT /api/files/[fileId]/content (user)",
+  "GET /api/files/[fileId]/content (user)",
+  "GET /api/files/[fileId] (user)",
+  "GET /api/files/images (user)",
+  "POST /api/files (user)",
+  "GET /api/health (public)",
+  "GET /api/images/[imageId] (user)",
+  "GET /api/mcp/oauth/callback (public)",
+  "GET /api/mcp/oauth/start (user)",
+  "DELETE /api/me/apikeys/[id] (user)",
+  "GET /api/me/apikeys (user)",
+  "POST /api/me/apikeys (user)",
+  "GET /api/me/assistants/[assistantId] (user)",
+  "PATCH /api/me/assistants/[assistantId] (user)",
+  "GET /api/me/assistants/[assistantId]/systemPrompt (user)",
+  "POST /api/me/assistants/[assistantId]/tokens/estimate (user)",
+  "GET /api/me/assistants/explore (user)",
+  "GET /api/me/assistants/mine (user)",
+  "GET /api/me/assistants/mine/stats (user)",
+  "GET /api/me/assistants (user)",
+  "GET /api/me/folders/[folderId]/conversations (user)",
+  "GET /api/me/folders/[folderId] (user)",
+  "PATCH /api/me/folders/[folderId] (user)",
+  "DELETE /api/me/folders/[folderId] (user)",
+  "POST /api/me/folders/[folderId] (user)",
+  "GET /api/me/folders (user)",
+  "POST /api/me/folders (user)",
+  "PUT /api/me/password (user)",
+  "PUT /api/me/preferences (user)",
+  "GET /api/me/profile (user)",
+  "PATCH /api/me/profile (user)",
+  "GET /api/me/prompts/[promptId] (user)",
+  "PUT /api/me/prompts/[promptId] (user)",
+  "DELETE /api/me/prompts/[promptId] (user)",
+  "GET /api/me/prompts (user)",
+  "POST /api/me/prompts (user)",
+  "POST /api/me/satellites/[id]/regenerate-secret (user)",
+  "GET /api/me/satellites/[id] (user)",
+  "DELETE /api/me/satellites/[id] (user)",
+  "PATCH /api/me/satellites/[id] (user)",
+  "GET /api/me/satellites/connected (user)",
+  "GET /api/me/satellites/events (user)",
+  "GET /api/me/satellites (user)",
+  "POST /api/me/satellites (user)",
+  "DELETE /api/me/secrets/[id] (user)",
+  "GET /api/me/secrets (user)",
+  "POST /api/me/secrets (user)",
+  "GET /api/me/token-rate-limit (user)",
+  "GET /api/me/tools (user)",
+  "GET /api/oauth/oidc (public)",
+  "POST /api/oauth/saml (public)",
+  "GET /api/satellites/[id] (admin)",
+  "PATCH /api/satellites/[id] (admin)",
+  "DELETE /api/satellites/[id] (admin)",
+  "GET /api/satellites (admin)",
+  "GET /api/settings (admin)",
+  "PATCH /api/settings (admin)",
+  "POST /api/share/[shareId]/clone (user)",
+  "POST /api/share/[shareId]/export/docx (user)",
+  "GET /api/share/[shareId]/messages (user)",
+  "GET /api/share/[shareId] (user)",
+  "GET /api/sso/[id] (admin)",
+  "DELETE /api/sso/[id] (admin)",
+  "PATCH /api/sso/[id] (admin)",
+  "POST /api/sso/oidc (admin)",
+  "GET /api/sso (admin)",
+  "POST /api/sso/saml (admin)",
+  "GET /api/tools/[toolId]/knowledge-box (admin)",
+  "POST /api/tools/[toolId]/knowledge-box (admin)",
+  "GET /api/tools/[toolId] (admin)",
+  "PATCH /api/tools/[toolId] (admin)",
+  "DELETE /api/tools/[toolId] (admin)",
+  "GET /api/tools (admin)",
+  "POST /api/tools (admin)",
+  "GET /api/tools/tags (admin)",
+  "DELETE /api/users/[userId]/apiKeys/[apiKey] (admin)",
+  "GET /api/users/[userId]/apiKeys (admin)",
+  "POST /api/users/[userId]/apiKeys (admin)",
+  "PUT /api/users/[userId]/password (admin)",
+  "DELETE /api/users/[userId]/password (admin)",
+  "GET /api/users/[userId] (admin)",
+  "PATCH /api/users/[userId] (admin)",
+  "DELETE /api/users/[userId] (admin)",
+  "GET /api/users (admin)",
+  "POST /api/users (admin)",
+  "POST /api/v1/responses (user)",
+  "GET /api/v1 (public)",
+  "PATCH /api/workspaces/[workspaceId]/members/[userId] (admin)",
+  "GET /api/workspaces/[workspaceId]/members (admin)",
+  "DELETE /api/workspaces/[workspaceId]/members (admin)",
+  "POST /api/workspaces/[workspaceId]/members (admin)",
+  "GET /api/workspaces/[workspaceId] (admin)",
+  "PUT /api/workspaces/[workspaceId] (admin)",
+  "DELETE /api/workspaces/[workspaceId] (admin)",
+  "GET /api/workspaces (admin)",
+  "POST /api/workspaces (admin)",
+]
+`;
+
+exports[`invalid input > is reported by 'PATCH' '/api/assistants/[assistantId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/assistants/missing",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'PATCH' '/api/assistants/[assistantId]/visibil…' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/assistants/missing/visibility",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'PATCH' '/api/assistants/drafts/[assistantVers…' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/assistants/drafts/missing",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'PATCH' '/api/backends/[backendId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/backends/missing",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'PATCH' '/api/conversations/[conversationId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/conversations/missing",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'PATCH' '/api/conversations/[conversationId]/s…' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No conversation with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/conversations/missing/share",
+  "status": 404,
+}
+`;
+
+exports[`invalid input > is reported by 'PATCH' '/api/me/assistants/[assistantId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/me/assistants/missing",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'PATCH' '/api/me/folders/[folderId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/me/folders/missing",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'PATCH' '/api/me/profile' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/me/profile",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'PATCH' '/api/me/satellites/[id]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/me/satellites/missing",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'PATCH' '/api/satellites/[id]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/satellites/missing",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'PATCH' '/api/settings' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected record, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/settings",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'PATCH' '/api/sso/[id]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/sso/missing",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'PATCH' '/api/tools/[toolId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/tools/missing",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'PATCH' '/api/users/[userId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/users/missing",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'PATCH' '/api/workspaces/[workspaceId]/members…' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/workspaces/missing/members/missing",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/assistants' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/assistants",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/assistants/[assistantId]/clone' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "There is no assistant with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/assistants/missing/clone",
+  "status": 404,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/assistants/[assistantId]/publish' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/assistants/missing/publish",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/assistants/[assistantId]/reset-d…' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "There is no assistant with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/assistants/missing/reset-draft",
+  "status": 404,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/assistants/[assistantId]/sharing' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected array, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/assistants/missing/sharing",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/assistants/evaluate' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/assistants/evaluate",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/assistants/tokens/estimate' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/assistants/tokens/estimate",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/auth/join' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/auth/join",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/auth/login' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/auth/login",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/auth/refresh' 1`] = `
+{
+  "body": {
+    "expiresAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "set-cookie": [
+      "session=<value>; Path=/; Expires=<date>; Max-Age=~10080min; HttpOnly; SameSite=lax",
+    ],
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/auth/refresh",
+  "status": 200,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/backends' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/backends",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/chat' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected record, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/chat/runs' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected record, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat/runs",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/chat/runs/[runId]/stop' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No such chat run",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat/runs/missing/stop",
+  "status": 404,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/conversations' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/conversations",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/conversations/[conversationId]/e…' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/conversations/missing/export/docx",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/conversations/[conversationId]/s…' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No conversation with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/conversations/missing/share",
+  "status": 404,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/conversations/search' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Missing query parameter",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/conversations/search",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/files' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/files",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/me/apikeys' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/me/apikeys",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/me/assistants/[assistantId]/toke…' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/me/assistants/missing/tokens/estimate",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/me/folders' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/me/folders",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/me/folders/[folderId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/me/folders/missing",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/me/prompts' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/me/prompts",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/me/satellites' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/me/satellites",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/me/satellites/[id]/regenerate-se…' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/me/satellites/missing/regenerate-secret",
+  "status": 404,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/me/secrets' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/me/secrets",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/oauth/saml' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Internal server error",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/oauth/saml",
+  "status": 500,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/share/[shareId]/clone' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No shared conversation with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/share/missing/clone",
+  "status": 404,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/share/[shareId]/export/docx' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/share/missing/export/docx",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/sso/oidc' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/sso/oidc",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/sso/saml' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/sso/saml",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/tools' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/tools",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/tools/[toolId]/knowledge-box' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No such knowledge box",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/tools/missing/knowledge-box",
+  "status": 404,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/users' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/users",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/users/[userId]/apiKeys' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/users/missing/apiKeys",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/v1/responses' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/v1/responses",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/workspaces' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/workspaces",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'POST' '/api/workspaces/[workspaceId]/members' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected array, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/workspaces/missing/members",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'PUT' '/api/assistants/[assistantId]/owner' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected string, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/assistants/missing/owner",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'PUT' '/api/conversations/[conversationId]/m…' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/conversations/missing/messages/missing/feedback",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'PUT' '/api/conversations/[conversationId]/m…' 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected record, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/conversations/missing/messages/missing",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'PUT' '/api/files/[fileId]/content' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/files/missing/content",
+  "status": 404,
+}
+`;
+
+exports[`invalid input > is reported by 'PUT' '/api/me/password' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/me/password",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'PUT' '/api/me/preferences' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/me/preferences",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'PUT' '/api/me/prompts/[promptId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/me/prompts/missing",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'PUT' '/api/users/[userId]/password' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/users/missing/password",
+  "status": 400,
+}
+`;
+
+exports[`invalid input > is reported by 'PUT' '/api/workspaces/[workspaceId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [
+          "Invalid input: expected object, received number",
+        ],
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/workspaces/missing",
+  "status": 400,
+}
+`;
+
+exports[`missing entities > are reported by 'DELETE' '/api/assistants/[assistantId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "There is no assistant with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/assistants/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'DELETE' '/api/auth/sessions/[sessionId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No such session",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/auth/sessions/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'DELETE' '/api/backends/[backendId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No such backend",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/backends/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'DELETE' '/api/conversations/[conversationId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/conversations/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'DELETE' '/api/conversations/[conversationId]/m…' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No conversation with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/conversations/missing/messages/missing/feedback",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'DELETE' '/api/conversations/[conversationId]/m…' 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "No conversation with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/conversations/missing/messages/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'DELETE' '/api/conversations/[conversationId]/m…' 3`] = `
+{
+  "body": {
+    "error": {
+      "message": "No conversation with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/conversations/missing/messages",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'DELETE' '/api/conversations/[conversationId]/s…' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No conversation with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/conversations/missing/share",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'DELETE' '/api/me/apikeys/[id]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No such API key",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/me/apikeys/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'DELETE' '/api/me/folders/[folderId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "There is no folder with id missing for the session user",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/me/folders/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'DELETE' '/api/me/prompts/[promptId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/me/prompts/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'DELETE' '/api/me/satellites/[id]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/me/satellites/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'DELETE' '/api/me/secrets/[id]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Secret not found",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/me/secrets/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'DELETE' '/api/satellites/[id]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/satellites/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'DELETE' '/api/sso/[id]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/sso/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'DELETE' '/api/tools/[toolId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No such backend",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/tools/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'DELETE' '/api/users/[userId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "There is no user with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/users/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'DELETE' '/api/users/[userId]/apiKeys/[apiKey]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "There is no api key with id missing for user missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/users/missing/apiKeys/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'DELETE' '/api/users/[userId]/password' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No such user",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/users/missing/password",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'DELETE' '/api/workspaces/[workspaceId]' 1`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/workspaces/missing",
+  "status": 204,
+}
+`;
+
+exports[`missing entities > are reported by 'DELETE' '/api/workspaces/[workspaceId]/members' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Internal server error",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/workspaces/missing/members",
+  "status": 500,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/assistants/[assistantId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "There is no assistant with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/assistants/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/assistants/[assistantId]/history' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "There is no assistant with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/assistants/missing/history",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/assistants/[assistantId]/usage' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "There is no assistant with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/assistants/missing/usage",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/assistants/drafts/[assistantVers…' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No such assistant version",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/assistants/drafts/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/backends/[backendId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Backend not found",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/backends/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/backends/[backendId]/models' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/backends/missing/models",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/brands/[...path]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Brand directory not configured",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/brands/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/chat/runs/[runId]/events' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No such chat run",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/chat/runs/missing/events",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/conversations/[conversationId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "There is not a conversation with this ID",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/conversations/[conversationId]/a…' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No conversation with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/missing/active-run",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/conversations/[conversationId]/f…' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No conversation with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/missing/feedbacks",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/conversations/[conversationId]/m…' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No conversation with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/missing/messages/missing/feedback",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/conversations/[conversationId]/m…' 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "No conversation with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/missing/messages",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/conversations/[conversationId]/s…' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No conversation with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/conversations/missing/share",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/files/[fileId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/missing",
+  "status": 403,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/files/[fileId]/analysis' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/missing/analysis",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/files/[fileId]/content' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/missing/content",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/images/[imageId]' 1`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/images/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/me/assistants/[assistantId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/assistants/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/me/assistants/[assistantId]/syst…' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/assistants/missing/systemPrompt",
+  "status": 403,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/me/folders/[folderId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "There is no folder with id missing for the session user",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/folders/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/me/folders/[folderId]/conversati…' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/folders/missing/conversations",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/me/prompts/[promptId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "blabla",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/prompts/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/me/satellites/[id]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/satellites/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/satellites/[id]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/satellites/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/share/[shareId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No shared conversation with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/share/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/share/[shareId]/messages' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No shared conversation with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/share/missing/messages",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/sso/[id]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/sso/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/tools/[toolId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/tools/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/tools/[toolId]/knowledge-box' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "No such knowledge box",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/tools/missing/knowledge-box",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/users/[userId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "There is no user with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/users/missing",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/users/[userId]/apiKeys' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "There is no user with id missing",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/users/missing/apiKeys",
+  "status": 404,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/workspaces/[workspaceId]' 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Internal server error",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/workspaces/missing",
+  "status": 500,
+}
+`;
+
+exports[`missing entities > are reported by 'GET' '/api/workspaces/[workspaceId]/members' 1`] = `
+{
+  "body": [],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/workspaces/missing/members",
+  "status": 200,
+}
+`;
+
+exports[`routing > DELETE /api/me/folders 1`] = `
+{
+  "body": null,
+  "headers": {
+    "allow": "GET, POST",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/me/folders",
+  "status": 405,
+}
+`;
+
+exports[`routing > GET /api/does-not-exist 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Not found",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+  },
+  "request": "GET /api/does-not-exist",
+  "status": 404,
+}
+`;
+
+exports[`routing > GET /api/files/%E0%A4%A 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/%E0%A4%A",
+  "status": 403,
+}
+`;
+
+exports[`routing > GET /api/health/ 1`] = `
+{
+  "body": {
+    "status": "ok",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/health/",
+  "status": 200,
+}
+`;
+
+exports[`routing > GET /not-an-api-path 1`] = `
+{
+  "body": null,
+  "headers": {},
+  "request": "GET /not-an-api-path",
+  "status": 404,
+}
+`;
+
+exports[`routing > OPTIONS /api/users 1`] = `
+{
+  "body": null,
+  "headers": {
+    "allow": "GET, POST",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "OPTIONS /api/users",
+  "status": 405,
+}
+`;
+
+exports[`routing > POST /api/health 1`] = `
+{
+  "body": null,
+  "headers": {
+    "allow": "GET",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/health",
+  "status": 405,
+}
+`;

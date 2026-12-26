@@ -1,0 +1,4579 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`api keys > are managed by administrators 1`] = `
+{
+  "body": {
+    "createdAt": "<date>",
+    "description": "Issued",
+    "enabled": 1,
+    "expiresAt": null,
+    "id": "<id:1>",
+    "key": "<issued-key>",
+    "provisioned": false,
+    "scope": null,
+    "userId": "<bob>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/users/<bob>/apiKeys",
+  "status": 201,
+}
+`;
+
+exports[`api keys > are managed by administrators 2`] = `
+{
+  "body": [
+    {
+      "createdAt": "<date>",
+      "description": "Issued",
+      "enabled": 1,
+      "expiresAt": null,
+      "id": "<id:1>",
+      "key": "<hidden>",
+      "provisioned": false,
+      "scope": null,
+      "userId": "<bob>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/users/<bob>/apiKeys",
+  "status": 200,
+}
+`;
+
+exports[`api keys > are managed by administrators 3`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/users/<bob>/apiKeys/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`api keys > are managed by administrators 4`] = `
+{
+  "body": [],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/users/<bob>/apiKeys",
+  "status": 200,
+}
+`;
+
+exports[`api keys > authenticate until they are deleted 1`] = `
+{
+  "body": {
+    "createdAt": "<date>",
+    "description": "CI",
+    "enabled": 1,
+    "expiresAt": null,
+    "id": "<id:1>",
+    "key": "<api-key>",
+    "provisioned": false,
+    "scope": [
+      "chat:read",
+    ],
+    "userId": "<alice>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/me/apikeys",
+  "status": 201,
+}
+`;
+
+exports[`api keys > authenticate until they are deleted 2`] = `
+{
+  "body": [
+    {
+      "createdAt": "<date>",
+      "description": "CI",
+      "enabled": 1,
+      "expiresAt": null,
+      "id": "<id:1>",
+      "key": "<hidden>",
+      "provisioned": false,
+      "scope": [
+        "chat:read",
+      ],
+      "userId": "<alice>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/apikeys",
+  "status": 200,
+}
+`;
+
+exports[`api keys > authenticate until they are deleted 3`] = `
+{
+  "body": {
+    "error": {
+      "message": "Access limited to admios",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/users",
+  "status": 403,
+}
+`;
+
+exports[`api keys > authenticate until they are deleted 4`] = `
+{
+  "body": {
+    "error": {
+      "message": "Can't delete a non owned api key",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/me/apikeys/<id:1>",
+  "status": 403,
+}
+`;
+
+exports[`api keys > authenticate until they are deleted 5`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/me/apikeys/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`api keys > authenticate until they are deleted 6`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid Api Key",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/apikeys",
+  "status": 401,
+}
+`;
+
+exports[`api keys > expire 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Api Key is expired",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/profile",
+  "status": 401,
+}
+`;
+
+exports[`api keys > reject a malformed credential 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid Api Key",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/profile",
+  "status": 401,
+}
+`;
+
+exports[`api keys > reject a not bearer credential 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Unsupported auth scheme (use Bearer <api-key>)",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/profile",
+  "status": 401,
+}
+`;
+
+exports[`api keys > reject a unknown credential 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid Api Key",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/profile",
+  "status": 401,
+}
+`;
+
+exports[`own profile > cannot escalate privileges 1`] = `204`;
+
+exports[`own profile > changes the password only with the current one 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Your current password is incorrect",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/me/password",
+  "status": 403,
+}
+`;
+
+exports[`own profile > changes the password only with the current one 2`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/me/password",
+  "status": 204,
+}
+`;
+
+exports[`own profile > is read and updated 1`] = `
+{
+  "body": {
+    "assistants": [],
+    "createdAt": "<date>",
+    "email": "alice@example.com",
+    "id": "<alice>",
+    "image": null,
+    "lastUsedAssistant": null,
+    "name": "Alice",
+    "pinnedAssistants": [],
+    "preferences": {},
+    "properties": {},
+    "provisioned": false,
+    "role": "USER",
+    "ssoUser": false,
+    "updatedAt": "<date>",
+    "workspaces": [],
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/profile",
+  "status": 200,
+}
+`;
+
+exports[`own profile > is read and updated 2`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/me/profile",
+  "status": 204,
+}
+`;
+
+exports[`own profile > is read and updated 3`] = `
+{
+  "body": {
+    "assistants": [],
+    "createdAt": "<date>",
+    "email": "alice@example.com",
+    "id": "<alice>",
+    "image": "/api/images/<id:1>",
+    "lastUsedAssistant": null,
+    "name": "Alice Liddell",
+    "pinnedAssistants": [],
+    "preferences": {},
+    "properties": {},
+    "provisioned": false,
+    "role": "USER",
+    "ssoUser": false,
+    "updatedAt": "<date>",
+    "workspaces": [],
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/profile",
+  "status": 200,
+}
+`;
+
+exports[`own profile > is read and updated 4`] = `
+{
+  "body": "<68 bytes>",
+  "headers": {
+    "content-disposition": "inline",
+    "content-type": "image/png",
+    "x-content-type-options": "nosniff",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/images/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`own profile > stores preferences 1`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/me/preferences",
+  "status": 204,
+}
+`;
+
+exports[`personal data > keeps prompts private to their owner 1`] = `
+{
+  "body": {
+    "content": "Hello {{name}}",
+    "description": "Greeting",
+    "id": "<id:1>",
+    "name": "Greet",
+    "ownerId": "<alice>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/me/prompts",
+  "status": 201,
+}
+`;
+
+exports[`personal data > keeps prompts private to their owner 2`] = `
+{
+  "body": [
+    {
+      "content": "Hello {{name}}",
+      "description": "Greeting",
+      "id": "<id:1>",
+      "name": "Greet",
+      "ownerId": "<alice>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/prompts",
+  "status": 200,
+}
+`;
+
+exports[`personal data > keeps prompts private to their owner 3`] = `
+{
+  "body": {
+    "content": "Hello {{name}}",
+    "description": "Greeting",
+    "id": "<id:1>",
+    "name": "Greet",
+    "ownerId": "<alice>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/prompts/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`personal data > keeps prompts private to their owner 4`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/me/prompts/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`personal data > keeps prompts private to their owner 5`] = `
+{
+  "body": {
+    "error": {
+      "message": "Can't access the prompt of another user",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/prompts/<id:1>",
+  "status": 403,
+}
+`;
+
+exports[`personal data > keeps prompts private to their owner 6`] = `
+{
+  "body": {
+    "error": {
+      "message": "Can't overwrite the prompt of another user",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/me/prompts/<id:1>",
+  "status": 403,
+}
+`;
+
+exports[`personal data > keeps prompts private to their owner 7`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/me/prompts/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`personal data > keeps prompts private to their owner 8`] = `
+{
+  "body": {
+    "error": {
+      "message": "blabla",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/prompts/<id:1>",
+  "status": 404,
+}
+`;
+
+exports[`personal data > never returns stored secrets 1`] = `
+{
+  "body": {
+    "context": "backend-1",
+    "id": "<id:1>",
+    "label": "My key",
+    "readable": true,
+    "type": "backend-credentials",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/me/secrets",
+  "status": 201,
+}
+`;
+
+exports[`personal data > never returns stored secrets 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "Secret already exists for this context and type",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/me/secrets",
+  "status": 409,
+}
+`;
+
+exports[`personal data > never returns stored secrets 3`] = `
+{
+  "body": [
+    {
+      "context": "backend-1",
+      "id": "<id:1>",
+      "label": "My key",
+      "readable": true,
+      "type": "backend-credentials",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/secrets",
+  "status": 200,
+}
+`;
+
+exports[`personal data > never returns stored secrets 4`] = `
+[
+  {
+    "context": "backend-1",
+    "label": "My key",
+    "type": "backend-credentials",
+    "userId": "<alice>",
+  },
+]
+`;
+
+exports[`personal data > never returns stored secrets 5`] = `
+{
+  "body": {
+    "error": {
+      "message": "Secret not found",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/me/secrets/<id:1>",
+  "status": 404,
+}
+`;
+
+exports[`personal data > never returns stored secrets 6`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/me/secrets/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`personal data > organises folders 1`] = `
+{
+  "body": {
+    "id": "<id:1>",
+    "name": "A",
+    "ownerId": "<alice>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/me/folders",
+  "status": 201,
+}
+`;
+
+exports[`personal data > organises folders 2`] = `
+{
+  "body": [
+    {
+      "id": "<id:1>",
+      "name": "A",
+      "ownerId": "<alice>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/folders",
+  "status": 200,
+}
+`;
+
+exports[`personal data > organises folders 3`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/me/folders/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`personal data > organises folders 4`] = `
+{
+  "body": {
+    "id": "<id:1>",
+    "name": "B",
+    "ownerId": "<alice>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/folders/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`personal data > organises folders 5`] = `
+{
+  "body": {
+    "error": {
+      "message": "You are not authorized",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/folders/<id:1>",
+  "status": 403,
+}
+`;
+
+exports[`personal data > organises folders 6`] = `
+{
+  "body": {
+    "error": {
+      "message": "Can't update a non-owned folder",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/me/folders/<id:1>",
+  "status": 403,
+}
+`;
+
+exports[`personal data > organises folders 7`] = `
+{
+  "body": {
+    "error": {
+      "message": "Can't delete a non-owned folder",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/me/folders/<id:1>",
+  "status": 403,
+}
+`;
+
+exports[`personal data > organises folders 8`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/me/folders/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`personal data > organises folders 9`] = `
+{
+  "body": {
+    "error": {
+      "message": "There is no folder with id <id:1> for the session user",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/folders/<id:1>",
+  "status": 404,
+}
+`;
+
+exports[`personal data > reports rate limits 1`] = `
+{
+  "body": {
+    "enabled": false,
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/token-rate-limit",
+  "status": 200,
+}
+`;
+
+exports[`public endpoints > describe the service 1`] = `
+{
+  "body": {
+    "status": "ok",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/health",
+  "status": 200,
+}
+`;
+
+exports[`public endpoints > describe the service 2`] = `
+{
+  "body": "<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Logicle Apis</title>
+    <meta name="description" content="Logicle Apis" />
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="https://raw.githubusercontent.com/blomqma/next-rest-framework/main/docs/static/img/favicon.ico"
+    />
+    <meta property="og:title" content="Next REST Framework" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://next-rest-framework.vercel.app" />
+    <meta
+      property="og:image"
+      content="https://raw.githubusercontent.com/blomqma/next-rest-framework/d02224b38d07ede85257b22ed50159a947681f99/packages/next-rest-framework/logo.svg"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/swagger-ui-dist@4.5.0/swagger-ui.css"
+    />
+    <style>
+      .topbar-wrapper img {
+        content: url('https://raw.githubusercontent.com/blomqma/next-rest-framework/d02224b38d07ede85257b22ed50159a947681f99/packages/next-rest-framework/logo.svg');
+      }
+    </style>
+  </head>
+  <body>
+    <div id="swagger-ui"></div>
+    <script
+      src="https://unpkg.com/swagger-ui-dist@4.5.0/swagger-ui-bundle.js"
+      crossorigin
+    ></script>
+    <script
+      src="https://unpkg.com/swagger-ui-dist@4.5.0/swagger-ui-standalone-preset.js"
+      crossorigin
+    ></script>
+    <script>
+      window.onload = () => {
+        document.title = 'Logicle Apis';
+        window.ui = SwaggerUIBundle({
+          url: '/openapi.yaml',
+          dom_id: '#swagger-ui',
+          presets: [SwaggerUIBundle.presets.apis, SwaggerUIStandalonePreset],
+          layout: 'StandaloneLayout',
+          deepLinking: true,
+          displayOperationId: true,
+          displayRequestDuration: true,
+          filter: true,
+        });
+      };
+    </script>
+  </body>
+</html>",
+  "headers": {
+    "content-type": "text/html; charset=utf-8",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/v1",
+  "status": 200,
+}
+`;
+
+exports[`public endpoints > describe the service 3`] = `
+{
+  "body": {
+    "appDisplayName": "Logicle",
+    "appUrl": "<origin>",
+    "appVersion": "0.0.0",
+    "backendConfigLock": false,
+    "enableApiKeysUi": false,
+    "enableAssistantDuplicate": false,
+    "enableAssistantInfo": false,
+    "enableAutoSummary": false,
+    "enableChatFolders": true,
+    "enableChatSharing": true,
+    "enableChatTreeNavigation": false,
+    "enableSatellitesUi": true,
+    "enableShowToolResult": true,
+    "enableSignup": false,
+    "faviconPath": "/favicon.ico",
+    "maxAttachmentSize": 50000000,
+    "maxImgAttachmentDimPx": 2048,
+    "models": [
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": false,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 1050000,
+        "defaultReasoning": "low",
+        "description": "Fast model for visual reasoning, computer use, and writing",
+        "id": "gpt-5-latest",
+        "maxOutputTokens": 128000,
+        "model": "gpt-6.1-terra",
+        "name": "Gpt latest (6.1 Terra)",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+        ],
+        "tags": [
+          "latest",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 400000,
+        "defaultReasoning": "medium",
+        "description": "A smarter, more conversational ChatGPT",
+        "id": "<id:1>",
+        "model": "chat-latest",
+        "name": "Gpt chat latest",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "medium",
+        ],
+        "tags": [
+          "latest",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": false,
+        },
+        "context_length": 16385,
+        "description": "Currently points to gpt-3.5-turbo",
+        "id": "gpt-3.5-turbo",
+        "model": "gpt-3.5-turbo",
+        "name": "GPT-3.5 Turbo",
+        "owned_by": "openai",
+        "provider": "openai",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1047576,
+        "description": "GPT-4.1",
+        "id": "gpt-4.1",
+        "model": "gpt-4.1",
+        "name": "GPT-4.1",
+        "owned_by": "openai",
+        "provider": "openai",
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1047576,
+        "description": "GPT-4.1 Mini",
+        "id": "gpt-4.1-mini",
+        "model": "gpt-4.1-mini",
+        "name": "GPT-4.1 Mini",
+        "owned_by": "openai",
+        "provider": "openai",
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1047576,
+        "description": "GPT-4.1 Nano",
+        "id": "gpt-4.1-nano",
+        "model": "gpt-4.1-nano",
+        "name": "GPT-4.1 Nano",
+        "owned_by": "openai",
+        "provider": "openai",
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+        },
+        "context_length": 128000,
+        "description": "Our most advanced, multimodal flagship model that’s cheaper and faster than GPT-4 Turbo. Currently points to gpt-4o-2024-05-13.",
+        "id": "gpt-4o",
+        "model": "gpt-4o",
+        "name": "GPT-4o",
+        "owned_by": "openai",
+        "provider": "openai",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+        },
+        "context_length": 128000,
+        "description": "GPT-4o mini (“o” for “omni”) is our most advanced model in the small models category, and our cheapest model yet. It is multimodal (accepting text or image inputs and outputting text), has higher intelligence than gpt-3.5-turbo but is just as fast. It is meant to be used for smaller tasks, including vision tasks.",
+        "id": "gpt-4o-mini",
+        "model": "gpt-4o-mini",
+        "name": "GPT-4o mini",
+        "owned_by": "openai",
+        "provider": "openai",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+        },
+        "context_length": 128000,
+        "description": "GPT-4 Turbo with Vision. The latest GPT-4 Turbo model with vision capabilities. Vision requests can now use JSON mode and function calling. Currently points to gpt-4-turbo-2024-04-09",
+        "id": "gpt-4-turbo",
+        "model": "gpt-4-turbo",
+        "name": "GPT-4 Turbo",
+        "owned_by": "openai",
+        "provider": "openai",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": false,
+        },
+        "context_length": 8192,
+        "description": "Currently points to gpt-4",
+        "id": "gpt-4",
+        "model": "gpt-4",
+        "name": "GPT-4",
+        "owned_by": "openai",
+        "provider": "openai",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 400000,
+        "defaultReasoning": "low",
+        "description": "Flagship GPT-5 model for coding and agentic tasks; supports deep reasoning with API controls like reasoning_effort.",
+        "id": "gpt-5",
+        "model": "gpt-5",
+        "name": "GPT-5",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 400000,
+        "defaultReasoning": "low",
+        "description": "Smaller, faster, more cost-efficient GPT-5 for well-defined tasks; supports reasoning controls.",
+        "id": "gpt-5-mini",
+        "model": "gpt-5-mini",
+        "name": "GPT-5 Mini",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 400000,
+        "defaultReasoning": "low",
+        "description": "Ultra-light GPT-5 variant optimized for speed and cost; reasoning controls available.",
+        "id": "gpt-5-nano",
+        "model": "gpt-5-nano",
+        "name": "GPT-5 Nano",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 400000,
+        "defaultReasoning": "medium",
+        "description": "A smarter, more conversational ChatGPT",
+        "id": "gpt-5-chat",
+        "model": "gpt-5-chat-latest",
+        "name": "GPT-5 Chat",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 400000,
+        "defaultReasoning": "low",
+        "description": "A smarter, more conversational ChatGPT",
+        "id": "gpt-5.1",
+        "model": "gpt-5.1",
+        "name": "GPT-5.1",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 400000,
+        "defaultReasoning": "medium",
+        "description": "A smarter, more conversational ChatGPT",
+        "id": "gpt-5.1-chat",
+        "model": "gpt-5.1-chat-latest",
+        "name": "GPT-5.1 Chat",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 400000,
+        "defaultReasoning": "low",
+        "description": "The best model for coding and agentic tasks across industries",
+        "id": "gpt-5.2",
+        "model": "gpt-5.2",
+        "name": "GPT-5.2",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 400000,
+        "defaultReasoning": "low",
+        "description": "Version of GPT-5.2 that produces smarter and more precise responses",
+        "id": "gpt-5.2-pro",
+        "model": "gpt-5.2-pro",
+        "name": "GPT-5.2 Pro",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 400000,
+        "defaultReasoning": "low",
+        "description": "The best model for coding and agentic tasks across industries",
+        "id": "gpt-5.4",
+        "model": "gpt-5.4",
+        "name": "GPT-5.4",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": false,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 400000,
+        "defaultReasoning": "low",
+        "description": "GPT-5.5, available via Chat Completions and Responses APIs",
+        "id": "gpt-5.5",
+        "model": "gpt-5.5",
+        "name": "GPT-5.5",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": false,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 400000,
+        "description": "GPT-5.5 Pro, available via Responses API only; supports Batch API; reasoning effort is fixed at highest level",
+        "id": "gpt-5.5-pro",
+        "model": "gpt-5.5-pro",
+        "name": "GPT-5.5 Pro",
+        "owned_by": "openai",
+        "provider": "openai",
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": false,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 400000,
+        "defaultReasoning": "low",
+        "description": "GPT-5.6 Terra, available via Chat Completions and Responses APIs",
+        "id": "gpt-5.6-terra",
+        "model": "gpt-5.6-terra",
+        "name": "GPT-5.6 Terra",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": false,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 1050000,
+        "defaultReasoning": "medium",
+        "description": "GPT-5.6 Luna, optimized for cost-sensitive, high-volume workloads",
+        "id": "gpt-5.6-luna",
+        "maxOutputTokens": 128000,
+        "model": "gpt-5.6-luna",
+        "name": "GPT-5.6 Luna",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": false,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 1050000,
+        "defaultReasoning": "medium",
+        "description": "Efficient model for cost-sensitive, high-volume workloads",
+        "id": "gpt-6-luna",
+        "maxOutputTokens": 128000,
+        "model": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": false,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 1050000,
+        "defaultReasoning": "low",
+        "description": "Fast model for visual reasoning, computer use, and writing",
+        "id": "gpt-6.1-terra",
+        "maxOutputTokens": 128000,
+        "model": "gpt-6.1-terra",
+        "name": "GPT-6.1 Terra",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+        },
+        "context_length": 128000,
+        "description": "A high-performance reasoning model optimized for complex problem-solving in science, coding, and mathematics. Currently points to o1-2024-12-05.",
+        "id": "o1",
+        "model": "o1",
+        "name": "O1",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": false,
+        },
+        "context_length": 64000,
+        "description": "A cost-effective reasoning model tailored for STEM applications, excelling in math and coding tasks. Currently points to o1-mini-2024-09-12.",
+        "id": "o1-mini",
+        "model": "o1-mini",
+        "name": "O1 Mini",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+        },
+        "context_length": 200000,
+        "description": "A powerful reasoning model, trained to think longer before responding with full tool access",
+        "id": "o3",
+        "model": "o3",
+        "name": "O3",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": false,
+        },
+        "context_length": 200000,
+        "description": "Small reasoning model, providing high intelligence at the same cost and latency targets of o1-mini",
+        "id": "o3-mini",
+        "model": "o3-mini",
+        "name": "O3 Mini",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "knowledge": false,
+          "supportedMedia": [
+            "text/html",
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "OpenAI o3-based Deep Research model for multi-step web research and synthesis via the Responses API (web_search, Python, MCP, background tasks).",
+        "id": "<id:2>",
+        "model": "o3-deep-research",
+        "name": "O3 Deep Research",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "Small reasoning model, providing high intelligence at the same cost and latency targets of o1-mini",
+        "id": "o4-mini",
+        "model": "o4-mini",
+        "name": "O4 Mini",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "knowledge": false,
+          "supportedMedia": [
+            "text/html",
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 200000,
+        "description": "Lightweight Deep Research model based on o4-mini for faster, lower-cost agentic research via the Responses API.",
+        "id": "<id:3>",
+        "model": "<id:3>",
+        "name": "O4 Mini Deep Research",
+        "owned_by": "openai",
+        "provider": "openai",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": false,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 1050000,
+        "defaultReasoning": "low",
+        "description": "Fast model for visual reasoning, computer use, and writing",
+        "id": "gpt-5-latest",
+        "maxOutputTokens": 128000,
+        "model": "gpt-6.1-terra",
+        "name": "Gpt latest (6.1 Terra)",
+        "owned_by": "openai",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+        ],
+        "tags": [
+          "latest",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": false,
+        },
+        "context_length": 16385,
+        "description": "Currently points to gpt-3.5-turbo",
+        "id": "gpt-3.5-turbo",
+        "model": "gpt-3.5-turbo",
+        "name": "GPT-3.5 Turbo",
+        "owned_by": "openai",
+        "provider": "logiclecloud",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+        },
+        "context_length": 128000,
+        "description": "Our most advanced, multimodal flagship model that’s cheaper and faster than GPT-4 Turbo. Currently points to gpt-4o-2024-05-13.",
+        "id": "gpt-4o",
+        "model": "gpt-4o",
+        "name": "GPT-4o",
+        "owned_by": "openai",
+        "provider": "logiclecloud",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+        },
+        "context_length": 128000,
+        "description": "GPT-4o mini (“o” for “omni”) is our most advanced model in the small models category, and our cheapest model yet. It is multimodal (accepting text or image inputs and outputting text), has higher intelligence than gpt-3.5-turbo but is just as fast. It is meant to be used for smaller tasks, including vision tasks.",
+        "id": "gpt-4o-mini",
+        "model": "gpt-4o-mini",
+        "name": "GPT-4o mini",
+        "owned_by": "openai",
+        "provider": "logiclecloud",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1047576,
+        "description": "GPT-4.1",
+        "id": "gpt-4.1",
+        "model": "gpt-4.1",
+        "name": "GPT-4.1",
+        "owned_by": "openai",
+        "provider": "logiclecloud",
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1047576,
+        "description": "GPT-4.1 Mini",
+        "id": "gpt-4.1-mini",
+        "model": "gpt-4.1-mini",
+        "name": "GPT-4.1 Mini",
+        "owned_by": "openai",
+        "provider": "logiclecloud",
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 400000,
+        "defaultReasoning": "low",
+        "description": "Flagship GPT-5 model for coding and agentic tasks; supports deep reasoning with API controls like reasoning_effort.",
+        "id": "gpt-5",
+        "model": "gpt-5",
+        "name": "GPT-5",
+        "owned_by": "openai",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 400000,
+        "defaultReasoning": "low",
+        "description": "Smaller, faster, more cost-efficient GPT-5 for well-defined tasks; supports reasoning controls.",
+        "id": "gpt-5-mini",
+        "model": "gpt-5-mini",
+        "name": "GPT-5 Mini",
+        "owned_by": "openai",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 400000,
+        "defaultReasoning": "low",
+        "description": "A smarter, more conversational ChatGPT",
+        "id": "gpt-5.1",
+        "model": "gpt-5.1",
+        "name": "GPT-5.1",
+        "owned_by": "openai",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 400000,
+        "defaultReasoning": "low",
+        "description": "The best model for coding and agentic tasks across industries",
+        "id": "gpt-5.2",
+        "model": "gpt-5.2",
+        "name": "GPT-5.2",
+        "owned_by": "openai",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 400000,
+        "defaultReasoning": "low",
+        "description": "The best model for coding and agentic tasks across industries",
+        "id": "gpt-5.4",
+        "model": "gpt-5.4",
+        "name": "GPT-5.4",
+        "owned_by": "openai",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": false,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 400000,
+        "defaultReasoning": "low",
+        "description": "GPT-5.6 Terra, available via Chat Completions and Responses APIs",
+        "id": "gpt-5.6-terra",
+        "model": "gpt-5.6-terra",
+        "name": "GPT-5.6 Terra",
+        "owned_by": "openai",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": false,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 1050000,
+        "defaultReasoning": "medium",
+        "description": "Efficient model for cost-sensitive, high-volume workloads",
+        "id": "gpt-6-luna",
+        "maxOutputTokens": 128000,
+        "model": "gpt-6-luna",
+        "name": "GPT-6 Luna",
+        "owned_by": "openai",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": false,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 1050000,
+        "defaultReasoning": "low",
+        "description": "Fast model for visual reasoning, computer use, and writing",
+        "id": "gpt-6.1-terra",
+        "maxOutputTokens": 128000,
+        "model": "gpt-6.1-terra",
+        "name": "GPT-6.1 Terra",
+        "owned_by": "openai",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 400000,
+        "defaultReasoning": "medium",
+        "description": "A smarter, more conversational ChatGPT",
+        "id": "<id:1>",
+        "model": "chat-latest",
+        "name": "Gpt chat latest",
+        "owned_by": "openai",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "medium",
+        ],
+        "tags": [
+          "latest",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+        },
+        "context_length": 128000,
+        "description": "A high-performance reasoning model optimized for complex problem-solving in science, coding, and mathematics. Currently points to o1-2024-12-05.",
+        "id": "o1",
+        "model": "o1",
+        "name": "O1",
+        "owned_by": "openai",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": false,
+        },
+        "context_length": 64000,
+        "description": "A cost-effective reasoning model tailored for STEM applications, excelling in math and coding tasks. Currently points to o1-mini-2024-09-12.",
+        "id": "o1-mini",
+        "model": "o1-mini",
+        "name": "O1 Mini",
+        "owned_by": "openai",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+        },
+        "context_length": 200000,
+        "description": "A powerful reasoning model, trained to think longer before responding with full tool access",
+        "id": "o3",
+        "model": "o3",
+        "name": "O3",
+        "owned_by": "openai",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "knowledge": false,
+          "supportedMedia": [
+            "text/html",
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "OpenAI o3-based Deep Research model for multi-step web research and synthesis via the Responses API (web_search, Python, MCP, background tasks).",
+        "id": "<id:2>",
+        "model": "o3-deep-research",
+        "name": "O3 Deep Research",
+        "owned_by": "openai",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": false,
+        },
+        "context_length": 200000,
+        "description": "Small reasoning model, providing high intelligence at the same cost and latency targets of o1-mini",
+        "id": "o3-mini",
+        "model": "o3-mini",
+        "name": "O3 Mini",
+        "owned_by": "openai",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "Small reasoning model, providing high intelligence at the same cost and latency targets of o1-mini",
+        "id": "o4-mini",
+        "model": "o4-mini",
+        "name": "O4 Mini",
+        "owned_by": "openai",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "knowledge": false,
+          "supportedMedia": [
+            "text/html",
+            "application/pdf",
+            "image/png",
+            "image/jpeg",
+          ],
+          "vision": true,
+        },
+        "context_length": 200000,
+        "description": "Lightweight Deep Research model based on o4-mini for faster, lower-cost agentic research via the Responses API.",
+        "id": "<id:3>",
+        "model": "<id:3>",
+        "name": "O4 Mini Deep Research",
+        "owned_by": "openai",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+        },
+        "context_length": 200000,
+        "description": "Balance of intelligence and speed",
+        "id": "claude-3-sonnet",
+        "maxOutputTokens": 4096,
+        "model": "claude-3-sonnet-20240229",
+        "name": "Claude 3 Sonnet",
+        "owned_by": "anthropic",
+        "provider": "logiclecloud",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+        },
+        "context_length": 200000,
+        "description": "Fastest and most compact model for near-instant responsiveness",
+        "id": "claude-3-haiku",
+        "maxOutputTokens": 4096,
+        "model": "claude-3-haiku-20240307",
+        "name": "Claude 3 Haiku",
+        "owned_by": "anthropic",
+        "provider": "logiclecloud",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "Most intelligent model yet",
+        "id": "<id:4>",
+        "maxOutputTokens": 8192,
+        "model": "claude-3-5-sonnet-latest",
+        "name": "Claude 3.5 Sonnet",
+        "owned_by": "anthropic",
+        "provider": "logiclecloud",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": false,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "Anthropic fastest model",
+        "id": "<id:5>",
+        "maxOutputTokens": 8192,
+        "model": "claude-3-5-haiku-latest",
+        "name": "Claude 3.5 Haiku",
+        "owned_by": "anthropic",
+        "provider": "logiclecloud",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+        },
+        "context_length": 200000,
+        "description": "Powerful model for highly complex tasks",
+        "id": "claude-3-opus",
+        "maxOutputTokens": 4096,
+        "model": "claude-3-opus-latest",
+        "name": "Claude 3 Opus",
+        "owned_by": "anthropic",
+        "provider": "logiclecloud",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "Hybrid reasoning model with extended thinking mode and advanced coding capabilities.",
+        "id": "<id:6>",
+        "maxOutputTokens": 8192,
+        "model": "claude-3-7-sonnet-latest",
+        "name": "Claude 3.7 Sonnet",
+        "owned_by": "anthropic",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "High-performance hybrid reasoning model with exceptional efficiency, enhanced coding and memory capabilities, and support for extended thinking mode.",
+        "id": "claude-sonnet-4",
+        "maxOutputTokens": 64000,
+        "model": "claude-sonnet-4-20250514",
+        "name": "Claude 4 Sonnet",
+        "owned_by": "anthropic",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "Most capable hybrid reasoning model with advanced coding prowess, sustained autonomous operation for multi-hour tasks, and extended thinking mode.",
+        "id": "claude-opus-4",
+        "maxOutputTokens": 32000,
+        "model": "claude-opus-4-20250514",
+        "name": "Claude 4 Opus",
+        "owned_by": "anthropic",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "Most capable hybrid reasoning model with advanced coding prowess, sustained autonomous operation for multi-hour tasks, and extended thinking mode.",
+        "id": "claude-opus-4-1",
+        "maxOutputTokens": 32000,
+        "model": "claude-opus-4-1",
+        "name": "Claude 4.1 Opus",
+        "owned_by": "anthropic",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "Hybrid reasoning large language model. The model has a combination of speed and intelligence that make it particularly effective at coding tasks and computer use",
+        "id": "<id:7>",
+        "maxOutputTokens": 64000,
+        "model": "claude-haiku-4-5",
+        "name": "Claude 4.5 Haiku",
+        "owned_by": "anthropic",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "High-performance hybrid reasoning model with exceptional efficiency, enhanced coding and memory capabilities, and support for extended thinking mode.",
+        "id": "<id:8>",
+        "maxOutputTokens": 64000,
+        "model": "claude-sonnet-4-5",
+        "name": "Claude 4.5 Sonnet",
+        "owned_by": "anthropic",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "High-performance hybrid reasoning model with exceptional efficiency, enhanced coding capabilities, and support for extended/adaptive thinking.",
+        "id": "<id:9>",
+        "maxOutputTokens": 64000,
+        "model": "claude-sonnet-4-6",
+        "name": "Claude 4.6 Sonnet",
+        "owned_by": "anthropic",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "Hybrid reasoning model that pushes the frontier for coding and AI agents",
+        "id": "claude-opus-4-5",
+        "maxOutputTokens": 64000,
+        "model": "claude-opus-4-5",
+        "name": "Claude 4.5 Opus",
+        "owned_by": "anthropic",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "temperature": false,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "High-performance hybrid reasoning model with exceptional efficiency, enhanced coding capabilities, and support for extended/adaptive thinking.",
+        "id": "claude-sonnet-5",
+        "maxOutputTokens": 64000,
+        "model": "claude-sonnet-5",
+        "name": "Claude 5 Sonnet",
+        "owned_by": "anthropic",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "temperature": false,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Fast model for coding, visual understanding, and agentic tool use",
+        "id": "<id:10>",
+        "maxOutputTokens": 128000,
+        "model": "claude-sonnet-5-5",
+        "name": "Claude Sonnet 5.5",
+        "owned_by": "anthropic",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "temperature": false,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Fast model for coding, visual understanding, and agentic tool use",
+        "id": "claude-sonnet-latest",
+        "maxOutputTokens": 128000,
+        "model": "claude-sonnet-5-5",
+        "name": "Claude Sonnet latest (5.5)",
+        "owned_by": "anthropic",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [],
+        "tags": [
+          "latest",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+        },
+        "context_length": 2000000,
+        "description": "Vertex",
+        "id": "gemini-1.5-pro",
+        "model": "gemini-2.5-pro",
+        "name": "Gemini 1.5 Pro",
+        "owned_by": "google",
+        "provider": "logiclecloud",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+        },
+        "context_length": 1000000,
+        "description": "Vertex",
+        "id": "gemini-1.5-flash",
+        "model": "gemini-2.5-flash",
+        "name": "Gemini 1.5 Flash",
+        "owned_by": "google",
+        "provider": "logiclecloud",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+        },
+        "context_length": 2097152,
+        "description": "An experimental Gemini 2.0 model optimized for complex tasks and coding, featuring a 2M token context window and enhanced reasoning capabilities.",
+        "id": "gemini-2.0-pro",
+        "model": "gemini-2.5-pro",
+        "name": "Gemini 2.0 Pro",
+        "owned_by": "google",
+        "provider": "logiclecloud",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+        },
+        "context_length": 1048576,
+        "description": "A Gemini 2.0 Flash model delivering enhanced multimodal capabilities, native tool use, and low latency for agentic applications.",
+        "id": "gemini-2.0-flash",
+        "model": "gemini-2.5-flash",
+        "name": "Gemini 2.0 Flash",
+        "owned_by": "google",
+        "provider": "logiclecloud",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": false,
+        },
+        "context_length": 1048576,
+        "description": "A Gemini 2.0 Flash model optimized for cost efficiency and low latency",
+        "id": "gemini-2.0-flash-lite",
+        "model": "gemini-2.5-flash-lite",
+        "name": "Gemini 2.0 Flash Lite",
+        "owned_by": "google",
+        "provider": "logiclecloud",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's latest large-scale model, offering advanced reasoning capabilities, multimodal understanding, and improved performance across a wide range of tasks",
+        "id": "gemini-2.5-pro",
+        "model": "gemini-2.5-pro",
+        "name": "Gemini 2.5 Pro",
+        "owned_by": "google",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+        },
+        "context_length": 1000000,
+        "description": "Google first hybrid reasoning model, merging the speed and cost‑efficiency of 2.0 Flash with adjustable thinking budgets",
+        "id": "gemini-2.5-flash",
+        "model": "gemini-2.5-flash",
+        "name": "Gemini 2.5 Flash",
+        "owned_by": "google",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-3.0-pro",
+        "model": "gemini-3.1-pro-preview",
+        "name": "Gemini 3.0 Pro",
+        "owned_by": "google",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-pro-latest",
+        "model": "gemini-3.1-pro-preview",
+        "name": "Gemini pro latest (3.1)",
+        "owned_by": "google",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tags": [
+          "latest",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-flash-latest",
+        "model": "gemini-3.7-flash",
+        "name": "Gemini flash latest (3.7)",
+        "owned_by": "google",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tags": [
+          "latest",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-3.1-flash-lite",
+        "model": "gemini-3.1-flash-lite",
+        "name": "Gemini 3.1 Flash lite",
+        "owned_by": "google",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-3.1-pro",
+        "model": "gemini-3.1-pro-preview",
+        "name": "Gemini 3.1 Pro",
+        "owned_by": "google",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-3.5-flash",
+        "model": "gemini-3.5-flash",
+        "name": "Gemini 3.5 Flash",
+        "owned_by": "google",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-3.6-flash",
+        "model": "gemini-3.6-flash",
+        "name": "Gemini 3.6 Flash",
+        "owned_by": "google",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-3.7-flash",
+        "model": "gemini-3.7-flash",
+        "name": "Gemini 3.7 Flash",
+        "owned_by": "google",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": false,
+          "knowledge": false,
+          "vision": false,
+        },
+        "context_length": 200000,
+        "description": "Premier search offering with search grounding, supporting advanced queries and follow-ups",
+        "id": "sonar-latest",
+        "model": "sonar-pro",
+        "name": "Sonar latest (Pro)",
+        "owned_by": "perplexity",
+        "provider": "logiclecloud",
+        "tags": [
+          "latest",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": false,
+          "knowledge": false,
+          "vision": false,
+        },
+        "context_length": 131072,
+        "description": "Lightweight offering with search grounding, quicker and cheaper than Sonar Pro",
+        "id": "sonar",
+        "model": "sonar",
+        "name": "Sonar",
+        "owned_by": "perplexity",
+        "provider": "logiclecloud",
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": false,
+          "knowledge": false,
+          "vision": false,
+        },
+        "context_length": 200000,
+        "description": "Premier search offering with search grounding, supporting advanced queries and follow-ups",
+        "id": "sonar-pro",
+        "model": "sonar-pro",
+        "name": "Sonar Pro",
+        "owned_by": "perplexity",
+        "provider": "logiclecloud",
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": false,
+          "knowledge": false,
+          "vision": false,
+        },
+        "context_length": 131072,
+        "description": "Lightweight reasoning offering powered by reasoning models trained with DeepSeek R1",
+        "id": "sonar-reasoning",
+        "model": "sonar-reasoning",
+        "name": "Sonar Reasoning",
+        "owned_by": "perplexity",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": false,
+          "knowledge": false,
+          "vision": false,
+        },
+        "context_length": 131072,
+        "description": "Premier reasoning offering powered by DeepSeek",
+        "id": "sonar-reasoning-pro",
+        "model": "sonar-reasoning-pro",
+        "name": "Sonar Reasoning Pro",
+        "owned_by": "perplexity",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": false,
+          "knowledge": false,
+          "vision": false,
+        },
+        "context_length": 131072,
+        "description": "Deep Research conducts comprehensive, expert-level research and synthesizes it into accessible, actionable reports",
+        "id": "sonar-deep-research",
+        "model": "sonar-deep-research",
+        "name": "Sonar Deep Research",
+        "owned_by": "perplexity",
+        "provider": "logiclecloud",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "temperature": false,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Fast model for coding, visual understanding, and agentic tool use",
+        "id": "claude-sonnet-latest",
+        "maxOutputTokens": 128000,
+        "model": "claude-sonnet-5-5",
+        "name": "Claude Sonnet latest (5.5)",
+        "owned_by": "anthropic",
+        "provider": "anthropic",
+        "supportedReasoningEfforts": [],
+        "tags": [
+          "latest",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+        },
+        "context_length": 200000,
+        "description": "Powerful model for highly complex tasks",
+        "id": "claude-3-opus",
+        "maxOutputTokens": 4096,
+        "model": "claude-3-opus-latest",
+        "name": "Claude 3 Opus",
+        "owned_by": "anthropic",
+        "provider": "anthropic",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+        },
+        "context_length": 200000,
+        "description": "Balance of intelligence and speed",
+        "id": "claude-3-sonnet",
+        "maxOutputTokens": 4096,
+        "model": "claude-3-sonnet-20240229",
+        "name": "Claude 3 Sonnet",
+        "owned_by": "anthropic",
+        "provider": "anthropic",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+        },
+        "context_length": 200000,
+        "description": "Fastest and most compact model for near-instant responsiveness",
+        "id": "claude-3-haiku",
+        "maxOutputTokens": 4096,
+        "model": "claude-3-haiku-20240307",
+        "name": "Claude 3 Haiku",
+        "owned_by": "anthropic",
+        "provider": "anthropic",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "Most intelligent model yet",
+        "id": "<id:4>",
+        "maxOutputTokens": 8192,
+        "model": "claude-3-5-sonnet-latest",
+        "name": "Claude 3.5 Sonnet",
+        "owned_by": "anthropic",
+        "provider": "anthropic",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": false,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "Anthropic fastest model",
+        "id": "<id:5>",
+        "maxOutputTokens": 8192,
+        "model": "claude-3-5-haiku-latest",
+        "name": "Claude 3.5 Haiku",
+        "owned_by": "anthropic",
+        "provider": "anthropic",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "Hybrid reasoning model with extended thinking mode and advanced coding capabilities.",
+        "id": "<id:6>",
+        "maxOutputTokens": 8192,
+        "model": "claude-3-7-sonnet-latest",
+        "name": "Claude 3.7 Sonnet",
+        "owned_by": "anthropic",
+        "provider": "anthropic",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "High-performance hybrid reasoning model with exceptional efficiency, enhanced coding and memory capabilities, and support for extended thinking mode.",
+        "id": "claude-sonnet-4",
+        "maxOutputTokens": 64000,
+        "model": "claude-sonnet-4-20250514",
+        "name": "Claude 4 Sonnet",
+        "owned_by": "anthropic",
+        "provider": "anthropic",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "Most capable hybrid reasoning model with advanced coding prowess, sustained autonomous operation for multi-hour tasks, and extended thinking mode.",
+        "id": "claude-opus-4",
+        "maxOutputTokens": 32000,
+        "model": "claude-opus-4-20250514",
+        "name": "Claude 4 Opus",
+        "owned_by": "anthropic",
+        "provider": "anthropic",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "Most capable hybrid reasoning model with advanced coding prowess, sustained autonomous operation for multi-hour tasks, and extended thinking mode.",
+        "id": "claude-opus-4-1",
+        "maxOutputTokens": 32000,
+        "model": "claude-opus-4-1",
+        "name": "Claude 4.1 Opus",
+        "owned_by": "anthropic",
+        "provider": "anthropic",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "Hybrid reasoning large language model. The model has a combination of speed and intelligence that make it particularly effective at coding tasks and computer use",
+        "id": "<id:7>",
+        "maxOutputTokens": 64000,
+        "model": "claude-haiku-4-5",
+        "name": "Claude 4.5 Haiku",
+        "owned_by": "anthropic",
+        "provider": "anthropic",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "High-performance hybrid reasoning model with exceptional efficiency, enhanced coding and memory capabilities, and support for extended thinking mode.",
+        "id": "<id:8>",
+        "maxOutputTokens": 64000,
+        "model": "claude-sonnet-4-5",
+        "name": "Claude 4.5 Sonnet",
+        "owned_by": "anthropic",
+        "provider": "anthropic",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "Hybrid reasoning model that pushes the frontier for coding and AI agents",
+        "id": "claude-opus-4-5",
+        "maxOutputTokens": 64000,
+        "model": "claude-opus-4-5",
+        "name": "Claude 4.5 Opus",
+        "owned_by": "anthropic",
+        "provider": "anthropic",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 200000,
+        "description": "High-performance hybrid reasoning model with exceptional efficiency, enhanced coding capabilities, and support for extended/adaptive thinking.",
+        "id": "<id:9>",
+        "maxOutputTokens": 64000,
+        "model": "claude-sonnet-4-6",
+        "name": "Claude 4.6 Sonnet",
+        "owned_by": "anthropic",
+        "provider": "anthropic",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "temperature": false,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "High-performance hybrid reasoning model with exceptional efficiency, enhanced coding capabilities, and support for extended/adaptive thinking.",
+        "id": "claude-sonnet-5",
+        "maxOutputTokens": 64000,
+        "model": "claude-sonnet-5",
+        "name": "Claude 5 Sonnet",
+        "owned_by": "anthropic",
+        "provider": "anthropic",
+        "supportedReasoningEfforts": [],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "nativePdfPageLimit": 100,
+          "promptCaching": true,
+          "supportedMedia": [
+            "application/pdf",
+          ],
+          "temperature": false,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Fast model for coding, visual understanding, and agentic tool use",
+        "id": "<id:10>",
+        "maxOutputTokens": 128000,
+        "model": "claude-sonnet-5-5",
+        "name": "Claude Sonnet 5.5",
+        "owned_by": "anthropic",
+        "provider": "anthropic",
+        "supportedReasoningEfforts": [],
+        "tokenizer": "anthropic_heuristic",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-pro-latest",
+        "model": "gemini-3.1-pro-preview",
+        "name": "Gemini pro latest (3.1)",
+        "owned_by": "google",
+        "provider": "gcp-vertex",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tags": [
+          "latest",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-flash-latest",
+        "model": "gemini-3.7-flash",
+        "name": "Gemini flash latest (3.7)",
+        "owned_by": "google",
+        "provider": "gcp-vertex",
+        "supportedReasoningEfforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tags": [
+          "latest",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+        },
+        "context_length": 2000000,
+        "description": "Vertex",
+        "id": "gemini-1.5-pro",
+        "model": "gemini-2.5-pro",
+        "name": "Gemini 1.5 Pro",
+        "owned_by": "google",
+        "provider": "gcp-vertex",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+        },
+        "context_length": 1000000,
+        "description": "Vertex",
+        "id": "gemini-1.5-flash",
+        "model": "gemini-2.5-flash",
+        "name": "Gemini 1.5 Flash",
+        "owned_by": "google",
+        "provider": "gcp-vertex",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+        },
+        "context_length": 2097152,
+        "description": "An experimental Gemini 2.0 model optimized for complex tasks and coding, featuring a 2M token context window and enhanced reasoning capabilities.",
+        "id": "gemini-2.0-pro",
+        "model": "gemini-2.5-pro",
+        "name": "Gemini 2.0 Pro",
+        "owned_by": "google",
+        "provider": "gcp-vertex",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+        },
+        "context_length": 1048576,
+        "description": "A Gemini 2.0 Flash model delivering enhanced multimodal capabilities, native tool use, and low latency for agentic applications.",
+        "id": "gemini-2.0-flash",
+        "model": "gemini-2.5-flash",
+        "name": "Gemini 2.0 Flash",
+        "owned_by": "google",
+        "provider": "gcp-vertex",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": false,
+        },
+        "context_length": 1048576,
+        "description": "A Gemini 2.0 Flash model optimized for cost efficiency and low latency",
+        "id": "gemini-2.0-flash-lite",
+        "model": "gemini-2.5-flash-lite",
+        "name": "Gemini 2.0 Flash Lite",
+        "owned_by": "google",
+        "provider": "gcp-vertex",
+        "tags": [
+          "obsolete",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's latest large-scale model, offering advanced reasoning capabilities, multimodal understanding, and improved performance across a wide range of tasks",
+        "id": "gemini-2.5-pro",
+        "model": "gemini-2.5-pro",
+        "name": "Gemini 2.5 Pro",
+        "owned_by": "google",
+        "provider": "gcp-vertex",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+        },
+        "context_length": 1000000,
+        "description": "Google first hybrid reasoning model, merging the speed and cost‑efficiency of 2.0 Flash with adjustable thinking budgets",
+        "id": "gemini-2.5-flash",
+        "model": "gemini-2.5-flash",
+        "name": "Gemini 2.5 Flash",
+        "owned_by": "google",
+        "provider": "gcp-vertex",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-3.0-pro",
+        "model": "gemini-3.1-pro-preview",
+        "name": "Gemini 3.0 Pro",
+        "owned_by": "google",
+        "provider": "gcp-vertex",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-3.1-flash-lite",
+        "model": "gemini-3.1-flash-lite",
+        "name": "Gemini 3.1 Flash lite",
+        "owned_by": "google",
+        "provider": "gcp-vertex",
+        "supportedReasoningEfforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-3.1-pro",
+        "model": "gemini-3.1-pro-preview",
+        "name": "Gemini 3.1 Pro",
+        "owned_by": "google",
+        "provider": "gcp-vertex",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-3.5-flash",
+        "model": "gemini-3.5-flash",
+        "name": "Gemini 3.5 Flash",
+        "owned_by": "google",
+        "provider": "gcp-vertex",
+        "supportedReasoningEfforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-3.6-flash",
+        "model": "gemini-3.6-flash",
+        "name": "Gemini 3.6 Flash",
+        "owned_by": "google",
+        "provider": "gcp-vertex",
+        "supportedReasoningEfforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-3.7-flash",
+        "model": "gemini-3.7-flash",
+        "name": "Gemini 3.7 Flash",
+        "owned_by": "google",
+        "provider": "gcp-vertex",
+        "supportedReasoningEfforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": false,
+          "knowledge": false,
+          "vision": false,
+        },
+        "context_length": 200000,
+        "description": "Premier search offering with search grounding, supporting advanced queries and follow-ups",
+        "id": "sonar-latest",
+        "model": "sonar-pro",
+        "name": "Sonar latest (Pro)",
+        "owned_by": "perplexity",
+        "provider": "perplexity",
+        "tags": [
+          "latest",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": false,
+          "knowledge": false,
+          "vision": false,
+        },
+        "context_length": 131072,
+        "description": "Lightweight offering with search grounding, quicker and cheaper than Sonar Pro",
+        "id": "sonar",
+        "model": "sonar",
+        "name": "Sonar",
+        "owned_by": "perplexity",
+        "provider": "perplexity",
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": false,
+          "knowledge": false,
+          "vision": false,
+        },
+        "context_length": 200000,
+        "description": "Premier search offering with search grounding, supporting advanced queries and follow-ups",
+        "id": "sonar-pro",
+        "model": "sonar-pro",
+        "name": "Sonar Pro",
+        "owned_by": "perplexity",
+        "provider": "perplexity",
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": false,
+          "knowledge": false,
+          "vision": false,
+        },
+        "context_length": 131072,
+        "description": "Lightweight reasoning offering powered by reasoning models trained with DeepSeek R1",
+        "id": "sonar-reasoning",
+        "model": "sonar-reasoning",
+        "name": "Sonar Reasoning",
+        "owned_by": "perplexity",
+        "provider": "perplexity",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": false,
+          "knowledge": false,
+          "vision": false,
+        },
+        "context_length": 131072,
+        "description": "Premier reasoning offering powered by DeepSeek",
+        "id": "sonar-reasoning-pro",
+        "model": "sonar-reasoning-pro",
+        "name": "Sonar Reasoning Pro",
+        "owned_by": "perplexity",
+        "provider": "perplexity",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": false,
+          "knowledge": false,
+          "vision": false,
+        },
+        "context_length": 131072,
+        "description": "Deep Research conducts comprehensive, expert-level research and synthesizes it into accessible, actionable reports",
+        "id": "sonar-deep-research",
+        "model": "sonar-deep-research",
+        "name": "Sonar Deep Research",
+        "owned_by": "perplexity",
+        "provider": "perplexity",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "cl100k_base",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+        },
+        "context_length": 1000000,
+        "description": "Google first hybrid reasoning model, merging the speed and cost‑efficiency of 2.0 Flash with adjustable thinking budgets",
+        "id": "gemini-2.5-flash",
+        "model": "gemini-2.5-flash",
+        "name": "Gemini 2.5 Flash",
+        "owned_by": "google",
+        "provider": "google-ai-studio",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's latest large-scale model, offering advanced reasoning capabilities, multimodal understanding, and improved performance across a wide range of tasks",
+        "id": "gemini-2.5-pro",
+        "model": "gemini-2.5-pro",
+        "name": "Gemini 2.5 Pro",
+        "owned_by": "google",
+        "provider": "google-ai-studio",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-3.0-pro",
+        "model": "gemini-3.1-pro-preview",
+        "name": "Gemini 3.0 Pro",
+        "owned_by": "google",
+        "provider": "google-ai-studio",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-3.1-flash-lite",
+        "model": "gemini-3.1-flash-lite",
+        "name": "Gemini 3.1 Flash lite",
+        "owned_by": "google",
+        "provider": "google-ai-studio",
+        "supportedReasoningEfforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-3.1-pro",
+        "model": "gemini-3.1-pro-preview",
+        "name": "Gemini 3.1 Pro",
+        "owned_by": "google",
+        "provider": "google-ai-studio",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-3.5-flash",
+        "model": "gemini-3.5-flash",
+        "name": "Gemini 3.5 Flash",
+        "owned_by": "google",
+        "provider": "google-ai-studio",
+        "supportedReasoningEfforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-3.6-flash",
+        "model": "gemini-3.6-flash",
+        "name": "Gemini 3.6 Flash",
+        "owned_by": "google",
+        "provider": "google-ai-studio",
+        "supportedReasoningEfforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-3.7-flash",
+        "model": "gemini-3.7-flash",
+        "name": "Gemini 3.7 Flash",
+        "owned_by": "google",
+        "provider": "google-ai-studio",
+        "supportedReasoningEfforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-pro-latest",
+        "model": "gemini-3.1-pro-preview",
+        "name": "Gemini pro latest (3.1)",
+        "owned_by": "google",
+        "provider": "google-ai-studio",
+        "supportedReasoningEfforts": [
+          "low",
+          "medium",
+          "high",
+        ],
+        "tags": [
+          "latest",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": true,
+          "web_search": true,
+        },
+        "context_length": 1000000,
+        "description": "Google's most intelligent model family to date, built on a foundation of state-of-the-art reasoning",
+        "id": "gemini-flash-latest",
+        "model": "gemini-3.7-flash",
+        "name": "Gemini flash latest (3.7)",
+        "owned_by": "google",
+        "provider": "google-ai-studio",
+        "supportedReasoningEfforts": [
+          "minimal",
+          "low",
+          "medium",
+          "high",
+        ],
+        "tags": [
+          "latest",
+        ],
+        "tokenizer": "approx_4chars",
+      },
+      {
+        "capabilities": {
+          "function_calling": true,
+          "vision": false,
+        },
+        "context_length": 128000,
+        "description": "A mock model for integration testing. Echoes the last user message.",
+        "id": "mock-echo",
+        "model": "mock-echo",
+        "name": "Mock Echo",
+        "owned_by": "openai",
+        "provider": "mock",
+        "tokenizer": "cl100k_base",
+      },
+    ],
+    "parameters": [],
+    "sessionRefreshIntervalMinutes": 30,
+    "sessionRefreshThrottleMinutes": 0.5,
+    "ssoConfigLock": false,
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/environment",
+  "status": 200,
+}
+`;
+
+exports[`public endpoints > describe the service 4`] = `
+{
+  "body": {
+    "enableSignup": false,
+    "identityProviders": [],
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/auth/login",
+  "status": 200,
+}
+`;
+
+exports[`sessions > can be listed and revoked individually 1`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/auth/sessions/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`sessions > can be listed and revoked individually 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "Not authenticated",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/profile",
+  "status": 401,
+}
+`;
+
+exports[`sessions > can be listed and revoked individually 3`] = `
+{
+  "body": [
+    {
+      "authMethod": "password",
+      "createdAt": "<date>",
+      "expiresAt": "<date>",
+      "id": "<id:2>",
+      "idpConnectionId": null,
+      "ipAddress": null,
+      "isCurrent": true,
+      "lastSeenAt": "<date>",
+      "userAgent": "logicle-contract-suite",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/auth/sessions",
+  "status": 200,
+}
+`;
+
+exports[`sessions > reject invalid email 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [],
+        "email": {
+          "_errors": [
+            "Invalid email address",
+          ],
+        },
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/auth/login",
+  "status": 400,
+}
+`;
+
+exports[`sessions > reject missing password 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Invalid body",
+      "values": {
+        "_errors": [],
+        "password": {
+          "_errors": [
+            "Invalid input: expected string, received undefined",
+          ],
+        },
+      },
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/auth/login",
+  "status": 400,
+}
+`;
+
+exports[`sessions > reject unknown user 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "invalid-credentials",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/auth/login",
+  "status": 400,
+}
+`;
+
+exports[`sessions > reject wrong password 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "invalid-credentials",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/auth/login",
+  "status": 400,
+}
+`;
+
+exports[`sessions > start with a cookie and end at logout 1`] = `
+{
+  "body": null,
+  "headers": {
+    "set-cookie": [
+      "session=<value>; Path=/; Expires=<date>; Max-Age=~10080min; HttpOnly; SameSite=lax",
+    ],
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/auth/login",
+  "status": 204,
+}
+`;
+
+exports[`sessions > start with a cookie and end at logout 2`] = `
+{
+  "body": {
+    "expiresAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "set-cookie": [
+      "session=<value>; Path=/; Expires=<date>; Max-Age=~10080min; HttpOnly; SameSite=lax",
+    ],
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/auth/refresh",
+  "status": 200,
+}
+`;
+
+exports[`sessions > start with a cookie and end at logout 3`] = `
+{
+  "body": null,
+  "headers": {
+    "set-cookie": [
+      "session=; Path=/; Expires=<date>; Max-Age=0",
+    ],
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/auth/logout",
+  "status": 204,
+}
+`;
+
+exports[`sessions > start with a cookie and end at logout 4`] = `
+{
+  "body": {
+    "error": {
+      "message": "Not authenticated",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/profile",
+  "status": 401,
+}
+`;
+
+exports[`sessions > store client metadata 1`] = `
+[
+  {
+    "authMethod": "password",
+    "ipAddress": null,
+    "userAgent": "logicle-contract-suite",
+    "userId": "<alice>",
+  },
+]
+`;
+
+exports[`sign up > is closed once an administrator exists 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Signup is not enabled",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/auth/join",
+  "status": 400,
+}
+`;
+
+exports[`sign up > reports an existing email 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "An user with this email already exists.",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/auth/join",
+  "status": 400,
+}
+`;
+
+exports[`user administration > covers the whole lifecycle 1`] = `
+{
+  "body": {
+    "createdAt": "<date>",
+    "email": "frank@example.com",
+    "enabled": true,
+    "id": "<id:1>",
+    "image": null,
+    "name": "Frank",
+    "preferences": "{}",
+    "properties": {},
+    "provisioned": false,
+    "role": "USER",
+    "ssoUser": false,
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/users",
+  "status": 201,
+}
+`;
+
+exports[`user administration > covers the whole lifecycle 2`] = `
+{
+  "body": {
+    "createdAt": "<date>",
+    "email": "frank@example.com",
+    "enabled": true,
+    "id": "<id:1>",
+    "image": null,
+    "name": "Frank",
+    "preferences": "{}",
+    "properties": {},
+    "provisioned": false,
+    "role": "USER",
+    "ssoUser": false,
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/users/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`user administration > covers the whole lifecycle 3`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/users/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`user administration > covers the whole lifecycle 4`] = `
+{
+  "body": {
+    "createdAt": "<date>",
+    "email": "frank@example.com",
+    "enabled": true,
+    "id": "<id:1>",
+    "image": null,
+    "name": "Frank II",
+    "preferences": "{}",
+    "properties": {},
+    "provisioned": false,
+    "role": "ADMIN",
+    "ssoUser": false,
+    "updatedAt": "<date>",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/users/<id:1>",
+  "status": 200,
+}
+`;
+
+exports[`user administration > covers the whole lifecycle 5`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/users/<id:1>/password",
+  "status": 204,
+}
+`;
+
+exports[`user administration > covers the whole lifecycle 6`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/users/<id:1>/password",
+  "status": 204,
+}
+`;
+
+exports[`user administration > covers the whole lifecycle 7`] = `
+{
+  "body": {
+    "error": {
+      "message": "authentication method not supported for this user",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/auth/login",
+  "status": 400,
+}
+`;
+
+exports[`user administration > covers the whole lifecycle 8`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/users/<id:1>",
+  "status": 204,
+}
+`;
+
+exports[`user administration > covers the whole lifecycle 9`] = `
+{
+  "body": {
+    "error": {
+      "message": "There is no user with id <id:1>",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/users/<id:1>",
+  "status": 404,
+}
+`;
+
+exports[`user administration > lists everybody 1`] = `
+{
+  "body": [
+    {
+      "createdAt": "<date>",
+      "email": "admin@example.com",
+      "enabled": true,
+      "id": "<admin>",
+      "image": null,
+      "name": "Admin",
+      "preferences": "{}",
+      "properties": {},
+      "provisioned": false,
+      "role": "ADMIN",
+      "ssoUser": false,
+      "updatedAt": "<date>",
+    },
+    {
+      "createdAt": "<date>",
+      "email": "alice@example.com",
+      "enabled": true,
+      "id": "<alice>",
+      "image": "/api/images/<id:1>",
+      "name": "Alice Liddell",
+      "preferences": "{"language":"it","showIconsInChatbar":false}",
+      "properties": {},
+      "provisioned": false,
+      "role": "USER",
+      "ssoUser": false,
+      "updatedAt": "<date>",
+    },
+    {
+      "createdAt": "<date>",
+      "email": "bob@example.com",
+      "enabled": true,
+      "id": "<bob>",
+      "image": null,
+      "name": "Bob",
+      "preferences": "{}",
+      "properties": {},
+      "provisioned": false,
+      "role": "USER",
+      "ssoUser": false,
+      "updatedAt": "<date>",
+    },
+    {
+      "createdAt": "<date>",
+      "email": "carol@example.com",
+      "enabled": true,
+      "id": "<id:2>",
+      "image": null,
+      "name": "Carol",
+      "preferences": "{}",
+      "properties": {},
+      "provisioned": false,
+      "role": "USER",
+      "ssoUser": false,
+      "updatedAt": "<date>",
+    },
+    {
+      "createdAt": "<date>",
+      "email": "dave@example.com",
+      "enabled": true,
+      "id": "<id:3>",
+      "image": null,
+      "name": "Dave",
+      "preferences": "{}",
+      "properties": {},
+      "provisioned": false,
+      "role": "USER",
+      "ssoUser": false,
+      "updatedAt": "<date>",
+    },
+  ],
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/users",
+  "status": 200,
+}
+`;
+
+exports[`user administration > locks out disabled users immediately 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "User is disabled",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/me/profile",
+  "status": 401,
+}
+`;
+
+exports[`user administration > locks out disabled users immediately 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "user-disabled",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/auth/login",
+  "status": 403,
+}
+`;
+
+exports[`user administration > protects the acting administrator 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Can't disable own account",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/users/<admin>",
+  "status": 403,
+}
+`;
+
+exports[`user administration > protects the acting administrator 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "Can't update self role",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PATCH /api/users/<admin>",
+  "status": 403,
+}
+`;
+
+exports[`user administration > protects the acting administrator 3`] = `
+{
+  "body": {
+    "error": {
+      "message": "You cannot delete your own account",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "DELETE /api/users/<admin>",
+  "status": 403,
+}
+`;
+
+exports[`user administration > reports a duplicate email 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "Internal server error",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/users",
+  "status": 500,
+}
+`;

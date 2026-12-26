@@ -49,6 +49,12 @@ navigation and large-list behavior in Playwright; see
 `e2e/chatbar-infinite-scroll.spec.ts` for the split. The coverage report still
 targets only `packages/core/src/**` and `apps/backend/lib/**`.
 
+**The contract suite under `contract/`** (run via `pnpm run test:contract`)
+fixes the externally observable behavior of the backend: it never imports
+backend code, so it can verify another implementation of the same API. Extend
+it when a route, a stored format or an outgoing provider request changes. See
+[`backend-contract-suite.md`](backend-contract-suite.md).
+
 ## What NOT to chase for coverage
 
 A large share of the lowest-covered files in the current report are not
