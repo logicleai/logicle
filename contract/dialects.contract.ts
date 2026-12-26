@@ -143,3 +143,16 @@ it.each(['-question', 'zzzzz-question'])(
     expect(listed.json().map(({ role }: any) => role)).toEqual(['user', 'assistant'])
   }
 )
+
+it('dates keep their milliseconds, trailing zeros included', async () => {
+  const id = await createConversation(world.alice, assistantId, 'Milliseconds')
+  const dates = ['17.000Z', '17.001Z', '17.090Z', '17.099Z', '17.880Z', '17.885Z', '17.900Z'].map(
+    (seconds) => `2024-01-01T00:00:${seconds}`
+  )
+  for (const [index, sentAt] of dates.entries()) {
+    await world.alice.post('/api/chat', userMessage(id, `digits-${index}`, 'Hello', { sentAt }))
+  }
+  const listed = (await world.alice.get(`/api/conversations/${id}/messages`)).json()
+  const questions = listed.filter(({ role }: any) => role === 'user')
+  expect(questions.map(({ sentAt }: any) => sentAt)).toEqual(dates)
+})

@@ -5,8 +5,13 @@ import { SqliteDialect, PostgresDialect, type Dialect } from 'kysely'
 import env from '../../../packages/core/src/env.ts'
 import { logger } from '../lib/logging.ts'
 
+/**
+ * PostgreSQL leaves out trailing zeros. Written back to three digits, as SQLite and
+ * toISOString() have them, dates can be compared as text: "17.88Z" would follow "17.885Z".
+ */
 const toIsoTimestamp = (value: string) => {
-  return `${value.replace(' ', 'T')}Z`
+  const [seconds, fraction = ''] = value.replace(' ', 'T').split('.')
+  return `${seconds}.${fraction.padEnd(3, '0')}Z`
 }
 
 async function createDialect() {
