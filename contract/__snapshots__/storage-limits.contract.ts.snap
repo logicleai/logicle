@@ -1,0 +1,80 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`an upload > happens once 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "File content has already been uploaded",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/files/<id:1>/content",
+  "status": 400,
+}
+`;
+
+exports[`an upload > happens once 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "Requested data is not available",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/files/missing/content",
+  "status": 404,
+}
+`;
+
+exports[`an upload > may be empty 1`] = `
+{
+  "body": null,
+  "headers": {
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/files/<id:1>/content",
+  "status": 204,
+}
+`;
+
+exports[`an upload > may not exceed the maximum size, declared or not 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "File exceeds the maximum upload size",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/files/<id:1>/content",
+  "status": 400,
+}
+`;
+
+exports[`an upload > may not exceed the maximum size, declared or not 2`] = `
+{
+  "body": {
+    "error": {
+      "message": "Upload failure",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "PUT /api/files/<id:1>/content",
+  "status": 500,
+}
+`;

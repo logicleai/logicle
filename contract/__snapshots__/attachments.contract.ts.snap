@@ -1,0 +1,774 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`'anthropic' > receives the files of a tool 1`] = `
+[
+  {
+    "content": [
+      {
+        "text": "Fetch",
+        "type": "text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "content": [
+      {
+        "id": "call-1",
+        "input": {},
+        "name": "fetch",
+        "type": "tool_use",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "content": [
+      {
+        "content": [
+          {
+            "text": "Two files",
+            "type": "text",
+          },
+          {
+            "text": "Attachment 1: dot.png (id <id:1>, image/png, 68 bytes)",
+            "type": "text",
+          },
+          {
+            "source": {
+              "data": "<dot.png in base64>",
+              "media_type": "image/png",
+              "type": "base64",
+            },
+            "type": "image",
+          },
+          {
+            "text": "Attachment 2: basic.pdf (id <id:2>, application/pdf, 74656 bytes)",
+            "type": "text",
+          },
+          {
+            "source": {
+              "data": "<basic.pdf in base64>",
+              "media_type": "application/pdf",
+              "type": "base64",
+            },
+            "type": "document",
+          },
+          {
+            "text": "Attachment 3: note.txt (id <id:3>, text/plain, 12 bytes)",
+            "type": "text",
+          },
+          {
+            "text": "Here is the text content of the file "note.txt" with id <id:3>
+a plain note",
+            "type": "text",
+          },
+        ],
+        "tool_use_id": "call-1",
+        "type": "tool_result",
+      },
+      {
+        "text": "And?",
+        "type": "text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`'anthropic' > receives the files of the user 1`] = `
+[
+  {
+    "content": [
+      {
+        "text": "Look",
+        "type": "text",
+      },
+      {
+        "text": "Attachment 1: dot.png (id <id:1>, image/png, 68 bytes)",
+        "type": "text",
+      },
+      {
+        "source": {
+          "data": "<dot.png in base64>",
+          "media_type": "image/png",
+          "type": "base64",
+        },
+        "type": "image",
+      },
+      {
+        "text": "Attachment 2: drawing.svg (id <id:2>, image/svg+xml, 41 bytes)",
+        "type": "text",
+      },
+      {
+        "text": "The content of the file "drawing.svg" with id <id:2> could not be extracted. It is possible that some tools can return the content on demand",
+        "type": "text",
+      },
+      {
+        "text": "Attachment 3: basic.pdf (id <id:3>, application/pdf, 74656 bytes)",
+        "type": "text",
+      },
+      {
+        "source": {
+          "data": "<basic.pdf in base64>",
+          "media_type": "application/pdf",
+          "type": "base64",
+        },
+        "title": "basic.pdf",
+        "type": "document",
+      },
+      {
+        "text": "Attachment 4: note.txt (id <id:4>, text/plain, 12 bytes)",
+        "type": "text",
+      },
+      {
+        "text": "Here is the text content of the file "note.txt" with id <id:4>
+a plain note",
+        "type": "text",
+      },
+      {
+        "text": "Attachment 5: archive.zip (id <id:5>, application/zip, 8 bytes)",
+        "type": "text",
+      },
+      {
+        "text": "The content of the file "archive.zip" with id <id:5> could not be extracted. It is possible that some tools can return the content on demand",
+        "type": "text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`'google' > receives the files of a tool 1`] = `
+[
+  {
+    "parts": [
+      {
+        "text": "Fetch",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "parts": [
+      {
+        "functionCall": {
+          "args": {},
+          "name": "fetch",
+        },
+      },
+    ],
+    "role": "model",
+  },
+  {
+    "parts": [
+      {
+        "functionResponse": {
+          "name": "fetch",
+          "response": {
+            "content": "Two files",
+            "name": "fetch",
+          },
+        },
+      },
+      {
+        "functionResponse": {
+          "name": "fetch",
+          "response": {
+            "content": "Attachment 1: dot.png (id <id:1>, image/png, 68 bytes)",
+            "name": "fetch",
+          },
+        },
+      },
+      {
+        "inlineData": {
+          "data": "<dot.png in base64>",
+          "mimeType": "image/png",
+        },
+      },
+      {
+        "text": "Tool executed successfully and returned this image as a response",
+      },
+      {
+        "functionResponse": {
+          "name": "fetch",
+          "response": {
+            "content": "Attachment 2: basic.pdf (id <id:2>, application/pdf, 74656 bytes)",
+            "name": "fetch",
+          },
+        },
+      },
+      {
+        "functionResponse": {
+          "name": "fetch",
+          "response": {
+            "content": "Here is the text content of the file "basic.pdf" with id <id:2>
+Sample Document for PDF Testing
+Introduction
+This is a simple document created to test basic PDF functionality. It includes various text formatting
+options to ensure proper rendering in PDF readers.
+Text Formatting Examples
+1. Bold text is used for emphasis.
+2. Italic text can be used for titles or subtle emphasis.
+3. Strikethrough is used to show deleted text.
+Lists
+Here's an example of an unordered list:
+Item 1
+Item 2
+Item 3
+And here's an ordered list:
+1. First item
+2. Second item
+3. Third item
+Quote
+This is an example of a block quote. It can be used to highlight important information or
+citations.
+Table
+Header 1 Header 2 Header 3
+Row 1, Col 1 Row 1, Col 2 Row 1, Col 3
+Row 2, Col 1 Row 2, Col 2 Row 2, Col 3
+This document demonstrates various formatting options that should translate well to PDF format.
+This sample PDF file is provided by Sample-Files.com. Visit us for more sample files and resources.",
+            "name": "fetch",
+          },
+        },
+      },
+      {
+        "functionResponse": {
+          "name": "fetch",
+          "response": {
+            "content": "Attachment 3: note.txt (id <id:3>, text/plain, 12 bytes)",
+            "name": "fetch",
+          },
+        },
+      },
+      {
+        "functionResponse": {
+          "name": "fetch",
+          "response": {
+            "content": "Here is the text content of the file "note.txt" with id <id:3>
+a plain note",
+            "name": "fetch",
+          },
+        },
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "parts": [
+      {
+        "text": "And?",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`'google' > receives the files of the user 1`] = `
+[
+  {
+    "parts": [
+      {
+        "text": "Look",
+      },
+      {
+        "text": "Attachment 1: dot.png (id <id:1>, image/png, 68 bytes)",
+      },
+      {
+        "inlineData": {
+          "data": "<dot.png in base64>",
+          "mimeType": "image/png",
+        },
+      },
+      {
+        "text": "Attachment 2: drawing.svg (id <id:2>, image/svg+xml, 41 bytes)",
+      },
+      {
+        "text": "The content of the file "drawing.svg" with id <id:2> could not be extracted. It is possible that some tools can return the content on demand",
+      },
+      {
+        "text": "Attachment 3: basic.pdf (id <id:3>, application/pdf, 74656 bytes)",
+      },
+      {
+        "text": "Here is the text content of the file "basic.pdf" with id <id:3>
+Sample Document for PDF Testing
+Introduction
+This is a simple document created to test basic PDF functionality. It includes various text formatting
+options to ensure proper rendering in PDF readers.
+Text Formatting Examples
+1. Bold text is used for emphasis.
+2. Italic text can be used for titles or subtle emphasis.
+3. Strikethrough is used to show deleted text.
+Lists
+Here's an example of an unordered list:
+Item 1
+Item 2
+Item 3
+And here's an ordered list:
+1. First item
+2. Second item
+3. Third item
+Quote
+This is an example of a block quote. It can be used to highlight important information or
+citations.
+Table
+Header 1 Header 2 Header 3
+Row 1, Col 1 Row 1, Col 2 Row 1, Col 3
+Row 2, Col 1 Row 2, Col 2 Row 2, Col 3
+This document demonstrates various formatting options that should translate well to PDF format.
+This sample PDF file is provided by Sample-Files.com. Visit us for more sample files and resources.",
+      },
+      {
+        "text": "Attachment 4: note.txt (id <id:4>, text/plain, 12 bytes)",
+      },
+      {
+        "text": "Here is the text content of the file "note.txt" with id <id:4>
+a plain note",
+      },
+      {
+        "text": "Attachment 5: archive.zip (id <id:5>, application/zip, 8 bytes)",
+      },
+      {
+        "text": "The content of the file "archive.zip" with id <id:5> could not be extracted. It is possible that some tools can return the content on demand",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`'litellm' > receives the files of a tool 1`] = `
+[
+  {
+    "content": "Fetch",
+    "role": "user",
+  },
+  {
+    "content": "",
+    "role": "assistant",
+    "tool_calls": [
+      {
+        "function": {
+          "arguments": "{}",
+          "name": "fetch",
+        },
+        "id": "call-1",
+        "type": "function",
+      },
+    ],
+  },
+  {
+    "content": "{"type":"content","value":[{"type":"text","text":"Two files"},{"type":"text","text":"Attachment 1: dot.png (id <id:1>, image/png, 68 bytes)"},{"type":"text","text":"The tool returned a file attachment \\"dot.png\\" (image/png, id <id:1>) that is available in the UI, but this provider cannot receive binary tool attachments."},{"type":"text","text":"Attachment 2: basic.pdf (id <id:2>, application/pdf, 74656 bytes)"},{"type":"text","text":"The tool returned a file attachment \\"basic.pdf\\" (application/pdf, id <id:2>) that is available in the UI, but this provider cannot receive binary tool attachments."},{"type":"text","text":"Attachment 3: note.txt (id <id:3>, text/plain, 12 bytes)"},{"type":"text","text":"The tool returned a file attachment \\"note.txt\\" (text/plain, id <id:3>) that is available in the UI, but this provider cannot receive binary tool attachments."}]}",
+    "role": "tool",
+    "tool_call_id": "call-1",
+  },
+  {
+    "content": "And?",
+    "role": "user",
+  },
+]
+`;
+
+exports[`'litellm' > receives the files of the user 1`] = `
+[
+  {
+    "content": [
+      {
+        "text": "Look",
+        "type": "text",
+      },
+      {
+        "text": "Attachment 1: dot.png (id <id:1>, image/png, 68 bytes)",
+        "type": "text",
+      },
+      {
+        "text": "The content of the file "dot.png" with id <id:1> could not be extracted. It is possible that some tools can return the content on demand",
+        "type": "text",
+      },
+      {
+        "text": "Attachment 2: drawing.svg (id <id:2>, image/svg+xml, 41 bytes)",
+        "type": "text",
+      },
+      {
+        "text": "The content of the file "drawing.svg" with id <id:2> could not be extracted. It is possible that some tools can return the content on demand",
+        "type": "text",
+      },
+      {
+        "text": "Attachment 3: basic.pdf (id <id:3>, application/pdf, 74656 bytes)",
+        "type": "text",
+      },
+      {
+        "text": "Here is the text content of the file "basic.pdf" with id <id:3>
+Sample Document for PDF Testing
+Introduction
+This is a simple document created to test basic PDF functionality. It includes various text formatting
+options to ensure proper rendering in PDF readers.
+Text Formatting Examples
+1. Bold text is used for emphasis.
+2. Italic text can be used for titles or subtle emphasis.
+3. Strikethrough is used to show deleted text.
+Lists
+Here's an example of an unordered list:
+Item 1
+Item 2
+Item 3
+And here's an ordered list:
+1. First item
+2. Second item
+3. Third item
+Quote
+This is an example of a block quote. It can be used to highlight important information or
+citations.
+Table
+Header 1 Header 2 Header 3
+Row 1, Col 1 Row 1, Col 2 Row 1, Col 3
+Row 2, Col 1 Row 2, Col 2 Row 2, Col 3
+This document demonstrates various formatting options that should translate well to PDF format.
+This sample PDF file is provided by Sample-Files.com. Visit us for more sample files and resources.",
+        "type": "text",
+      },
+      {
+        "text": "Attachment 4: note.txt (id <id:4>, text/plain, 12 bytes)",
+        "type": "text",
+      },
+      {
+        "text": "Here is the text content of the file "note.txt" with id <id:4>
+a plain note",
+        "type": "text",
+      },
+      {
+        "text": "Attachment 5: archive.zip (id <id:5>, application/zip, 8 bytes)",
+        "type": "text",
+      },
+      {
+        "text": "The content of the file "archive.zip" with id <id:5> could not be extracted. It is possible that some tools can return the content on demand",
+        "type": "text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`'openai without vision' > receives the files of a tool 1`] = `
+[
+  {
+    "content": [
+      {
+        "text": "Fetch",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "arguments": "{}",
+    "call_id": "call-1",
+    "name": "fetch",
+    "type": "function_call",
+  },
+  {
+    "call_id": "call-1",
+    "output": [
+      {
+        "text": "Two files",
+        "type": "input_text",
+      },
+      {
+        "text": "Attachment 1: dot.png (id <id:1>, image/png, 68 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "The content of the file "dot.png" with id <id:1> could not be extracted. It is possible that some tools can return the content on demand",
+        "type": "input_text",
+      },
+      {
+        "text": "Attachment 2: basic.pdf (id <id:2>, application/pdf, 74656 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "basic.pdf" with id <id:2>
+Sample Document for PDF Testing
+Introduction
+This is a simple document created to test basic PDF functionality. It includes various text formatting
+options to ensure proper rendering in PDF readers.
+Text Formatting Examples
+1. Bold text is used for emphasis.
+2. Italic text can be used for titles or subtle emphasis.
+3. Strikethrough is used to show deleted text.
+Lists
+Here's an example of an unordered list:
+Item 1
+Item 2
+Item 3
+And here's an ordered list:
+1. First item
+2. Second item
+3. Third item
+Quote
+This is an example of a block quote. It can be used to highlight important information or
+citations.
+Table
+Header 1 Header 2 Header 3
+Row 1, Col 1 Row 1, Col 2 Row 1, Col 3
+Row 2, Col 1 Row 2, Col 2 Row 2, Col 3
+This document demonstrates various formatting options that should translate well to PDF format.
+This sample PDF file is provided by Sample-Files.com. Visit us for more sample files and resources.",
+        "type": "input_text",
+      },
+      {
+        "text": "Attachment 3: note.txt (id <id:3>, text/plain, 12 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "note.txt" with id <id:3>
+a plain note",
+        "type": "input_text",
+      },
+    ],
+    "type": "function_call_output",
+  },
+  {
+    "content": [
+      {
+        "text": "And?",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`'openai without vision' > receives the files of the user 1`] = `
+[
+  {
+    "content": [
+      {
+        "text": "Look",
+        "type": "input_text",
+      },
+      {
+        "text": "Attachment 1: dot.png (id <id:1>, image/png, 68 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "The content of the file "dot.png" with id <id:1> could not be extracted. It is possible that some tools can return the content on demand",
+        "type": "input_text",
+      },
+      {
+        "text": "Attachment 2: drawing.svg (id <id:2>, image/svg+xml, 41 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "The content of the file "drawing.svg" with id <id:2> could not be extracted. It is possible that some tools can return the content on demand",
+        "type": "input_text",
+      },
+      {
+        "text": "Attachment 3: basic.pdf (id <id:3>, application/pdf, 74656 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "basic.pdf" with id <id:3>
+Sample Document for PDF Testing
+Introduction
+This is a simple document created to test basic PDF functionality. It includes various text formatting
+options to ensure proper rendering in PDF readers.
+Text Formatting Examples
+1. Bold text is used for emphasis.
+2. Italic text can be used for titles or subtle emphasis.
+3. Strikethrough is used to show deleted text.
+Lists
+Here's an example of an unordered list:
+Item 1
+Item 2
+Item 3
+And here's an ordered list:
+1. First item
+2. Second item
+3. Third item
+Quote
+This is an example of a block quote. It can be used to highlight important information or
+citations.
+Table
+Header 1 Header 2 Header 3
+Row 1, Col 1 Row 1, Col 2 Row 1, Col 3
+Row 2, Col 1 Row 2, Col 2 Row 2, Col 3
+This document demonstrates various formatting options that should translate well to PDF format.
+This sample PDF file is provided by Sample-Files.com. Visit us for more sample files and resources.",
+        "type": "input_text",
+      },
+      {
+        "text": "Attachment 4: note.txt (id <id:4>, text/plain, 12 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "note.txt" with id <id:4>
+a plain note",
+        "type": "input_text",
+      },
+      {
+        "text": "Attachment 5: archive.zip (id <id:5>, application/zip, 8 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "The content of the file "archive.zip" with id <id:5> could not be extracted. It is possible that some tools can return the content on demand",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`'openai' > receives the files of a tool 1`] = `
+[
+  {
+    "content": [
+      {
+        "text": "Fetch",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+  {
+    "arguments": "{}",
+    "call_id": "call-1",
+    "name": "fetch",
+    "type": "function_call",
+  },
+  {
+    "call_id": "call-1",
+    "output": [
+      {
+        "text": "Two files",
+        "type": "input_text",
+      },
+      {
+        "text": "Attachment 1: dot.png (id <id:1>, image/png, 68 bytes)",
+        "type": "input_text",
+      },
+      {
+        "image_url": "data:image/png;base64,<dot.png in base64>",
+        "type": "input_image",
+      },
+      {
+        "text": "Attachment 2: basic.pdf (id <id:2>, application/pdf, 74656 bytes)",
+        "type": "input_text",
+      },
+      {
+        "file_data": "data:application/pdf;base64,<basic.pdf in base64>",
+        "filename": "data",
+        "type": "input_file",
+      },
+      {
+        "text": "Attachment 3: note.txt (id <id:3>, text/plain, 12 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "note.txt" with id <id:3>
+a plain note",
+        "type": "input_text",
+      },
+    ],
+    "type": "function_call_output",
+  },
+  {
+    "content": [
+      {
+        "text": "And?",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`'openai' > receives the files of the user 1`] = `
+[
+  {
+    "content": [
+      {
+        "text": "Look",
+        "type": "input_text",
+      },
+      {
+        "text": "Attachment 1: dot.png (id <id:1>, image/png, 68 bytes)",
+        "type": "input_text",
+      },
+      {
+        "image_url": "data:image/png;base64,<dot.png in base64>",
+        "type": "input_image",
+      },
+      {
+        "text": "Attachment 2: drawing.svg (id <id:2>, image/svg+xml, 41 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "The content of the file "drawing.svg" with id <id:2> could not be extracted. It is possible that some tools can return the content on demand",
+        "type": "input_text",
+      },
+      {
+        "text": "Attachment 3: basic.pdf (id <id:3>, application/pdf, 74656 bytes)",
+        "type": "input_text",
+      },
+      {
+        "file_data": "data:application/pdf;base64,<basic.pdf in base64>",
+        "filename": "basic.pdf",
+        "type": "input_file",
+      },
+      {
+        "text": "Attachment 4: note.txt (id <id:4>, text/plain, 12 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "Here is the text content of the file "note.txt" with id <id:4>
+a plain note",
+        "type": "input_text",
+      },
+      {
+        "text": "Attachment 5: archive.zip (id <id:5>, application/zip, 8 bytes)",
+        "type": "input_text",
+      },
+      {
+        "text": "The content of the file "archive.zip" with id <id:5> could not be extracted. It is possible that some tools can return the content on demand",
+        "type": "input_text",
+      },
+    ],
+    "role": "user",
+  },
+]
+`;
+
+exports[`a document with too many pages is not sent 1`] = `
+[
+  {
+    "text": "Read",
+    "type": "text",
+  },
+  {
+    "text": "Attachment 1: 101.pdf (id <id:1>, application/pdf, 9828 bytes)",
+    "type": "text",
+  },
+  {
+    "text": "The file "101.pdf" with id <id:1> could not be sent as an attachment: it has too many pages (101 pages, limit is 100). It is possible that some tools can return the content on demand",
+    "type": "text",
+  },
+]
+`;
+
+exports[`a file that is no longer in the storage is reported 1`] = `
+"id: 1
+data: {"type":"message","msg":{"id":"<id:1>","role":"assistant","parts":[],"conversationId":"<id:2>","parent":"lost","sentAt":"<date>"}}
+
+id: 2
+data: {"type":"part","part":{"type":"error","error":"Internal error"}}
+
+"
+`;

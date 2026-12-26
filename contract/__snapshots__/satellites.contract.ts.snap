@@ -1,5 +1,1048 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`calls to a satellite > are not made while it is offline 1`] = `
+[
+  {
+    "parts": [
+      {
+        "error": "Satellite "Offline" is currently offline",
+        "type": "error",
+      },
+    ],
+    "role": "assistant",
+  },
+]
+`;
+
+exports[`calls to a satellite > fail when it disconnects 1`] = `
+[
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite disconnected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Gone__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "error-json",
+          "value": {
+            "error": "Error: Satellite "<id:2>" is not connected",
+          },
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Gone__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": undefined,
+    "role": "user-request",
+  },
+]
+`;
+
+exports[`calls to a satellite > return every kind of content 1`] = `
+[
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Contents__echo",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "content",
+          "value": [
+            {
+              "text": "some text",
+              "type": "text",
+            },
+            {
+              "id": "<id:3>",
+              "mimetype": "image/png",
+              "name": "tool-output.png",
+              "size": 68,
+              "type": "file",
+            },
+            {
+              "id": "<id:4>",
+              "mimetype": "image/png",
+              "name": "dot.png",
+              "size": 68,
+              "type": "file",
+            },
+            {
+              "text": "a resource",
+              "type": "text",
+            },
+            {
+              "text": "{"type":"audio","mimeType":"audio/wav","data":"UklGRg=="}",
+              "type": "text",
+            },
+            {
+              "text": "{"total":5}",
+              "type": "text",
+            },
+          ],
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Contents__echo",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "text": "Echo: Go [tool result: some textAttachment 1: tool-output.png (id <id:3>, image/png, 68 bytes)The content of the file "tool-output.png" with id <id:3> could not be extracted. It is possible that some tools can return the content on demandAttachment 2: dot.png (id <id:4>, image/png, 68 bytes)The content of the file "dot.png" with id <id:4> could not be extracted. It is possible that some tools can return the content on demanda resource{"type":"audio","mimeType":"audio/wav","data":"UklGRg=="}{"total":5}]",
+        "type": "text",
+      },
+    ],
+    "role": "assistant",
+  },
+]
+`;
+
+exports[`calls to a satellite > survive messages it does not understand, and new tools 1`] = `
+[
+  {
+    "parts": [
+      {
+        "args": {
+          "input": "mock",
+        },
+        "toolCallId": "<id:1>",
+        "toolId": "<id:2>",
+        "toolName": "Noisy__renamed",
+        "type": "tool-call",
+      },
+    ],
+    "role": "assistant",
+  },
+  {
+    "parts": [
+      {
+        "result": {
+          "type": "content",
+          "value": [
+            {
+              "text": "called renamed",
+              "type": "text",
+            },
+          ],
+        },
+        "toolCallId": "<id:1>",
+        "toolName": "Noisy__renamed",
+        "type": "tool-result",
+      },
+    ],
+    "role": "tool",
+  },
+  {
+    "parts": [
+      {
+        "text": "Echo: Go [tool result: called renamed]",
+        "type": "text",
+      },
+    ],
+    "role": "assistant",
+  },
+]
+`;
+
 exports[`satellite management > covers the whole lifecycle 1`] = `
 {
   "body": {

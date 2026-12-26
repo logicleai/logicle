@@ -1,0 +1,1019 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`claude-sonnet-4-5 > counts every part 1`] = `
+{
+  "estimate": {
+    "assistant": 74,
+    "messages": 5698,
+    "total": 5772,
+  },
+  "history": [
+    {
+      "messageId": "m1",
+      "parts": [
+        {
+          "algorithm": "anthropic_heuristic",
+          "params": {
+            "source": "content",
+          },
+          "tokens": 4,
+          "type": "text",
+        },
+        {
+          "algorithm": "anthropic_heuristic",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 18,
+          "type": "text",
+        },
+        {
+          "algorithm": "anthropic_native_image",
+          "id": "file-small.png",
+          "mimetype": "image/png",
+          "name": "small.png",
+          "params": {
+            "height": 50,
+            "width": 100,
+          },
+          "tokens": 7,
+          "type": "attachment",
+        },
+        {
+          "algorithm": "anthropic_heuristic",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 18,
+          "type": "text",
+        },
+        {
+          "algorithm": "anthropic_native_image",
+          "id": "file-wide.png",
+          "mimetype": "image/png",
+          "name": "wide.png",
+          "params": {
+            "height": 300,
+            "width": 2000,
+          },
+          "tokens": 492,
+          "type": "attachment",
+        },
+      ],
+      "role": "user",
+    },
+    {
+      "messageId": "m2",
+      "parts": [
+        {
+          "algorithm": "anthropic_heuristic",
+          "params": {
+            "source": "assistant_reasoning",
+          },
+          "tokens": 6,
+          "type": "reasoning",
+        },
+        {
+          "algorithm": "anthropic_heuristic",
+          "params": {
+            "source": "assistant_text",
+          },
+          "tokens": 4,
+          "type": "text",
+        },
+        {
+          "algorithm": "anthropic_heuristic",
+          "tokens": 20,
+          "toolCallId": "c1",
+          "toolName": "tool",
+          "type": "tool_call",
+        },
+        {
+          "algorithm": "anthropic_heuristic",
+          "tokens": 15,
+          "toolCallId": "c2",
+          "toolName": "tool",
+          "type": "tool_call",
+        },
+      ],
+      "role": "assistant",
+    },
+    {
+      "messageId": "m3",
+      "parts": [
+        {
+          "algorithm": "anthropic_heuristic",
+          "tokens": 20,
+          "toolCallId": "c1",
+          "toolName": "tool",
+          "type": "tool_result",
+        },
+        {
+          "algorithm": "anthropic_heuristic",
+          "tokens": 1610,
+          "toolCallId": "c2",
+          "toolName": "tool",
+          "type": "tool_result",
+        },
+      ],
+      "role": "tool",
+    },
+    {
+      "messageId": "m4",
+      "parts": [
+        {
+          "algorithm": "anthropic_heuristic",
+          "params": {
+            "source": "assistant_text",
+          },
+          "tokens": 2,
+          "type": "text",
+        },
+      ],
+      "role": "assistant",
+    },
+    {
+      "messageId": "m5",
+      "parts": [
+        {
+          "algorithm": "anthropic_heuristic",
+          "params": {
+            "source": "content",
+          },
+          "tokens": 3,
+          "type": "text",
+        },
+        {
+          "algorithm": "anthropic_heuristic",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 21,
+          "type": "text",
+        },
+        {
+          "algorithm": "pdf_native",
+          "id": "file-basic.pdf",
+          "mimetype": "application/pdf",
+          "name": "basic.pdf",
+          "params": {
+            "pageCount": 1,
+            "textTokenCount": 244,
+            "visionPageCount": 0,
+          },
+          "tokens": 1862,
+          "type": "attachment",
+        },
+        {
+          "algorithm": "anthropic_heuristic",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 18,
+          "type": "text",
+        },
+        {
+          "algorithm": "text_fallback",
+          "id": "file-note.txt",
+          "mimetype": "text/plain",
+          "name": "note.txt",
+          "tokens": 26,
+          "type": "attachment",
+        },
+        {
+          "algorithm": "anthropic_heuristic",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 19,
+          "type": "text",
+        },
+        {
+          "algorithm": "anthropic_native_image",
+          "id": "file-large.png",
+          "mimetype": "image/png",
+          "name": "large.png",
+          "params": {
+            "height": 1500,
+            "width": 1500,
+          },
+          "tokens": 1533,
+          "type": "attachment",
+        },
+      ],
+      "role": "user",
+    },
+  ],
+  "tokenizer": "anthropic_heuristic",
+}
+`;
+
+exports[`gemini-2.5-pro > counts every part 1`] = `
+{
+  "estimate": {
+    "assistant": 73,
+    "messages": 7972,
+    "total": 8045,
+  },
+  "history": [
+    {
+      "messageId": "m1",
+      "parts": [
+        {
+          "algorithm": "approx_4chars",
+          "params": {
+            "source": "content",
+          },
+          "tokens": 4,
+          "type": "text",
+        },
+        {
+          "algorithm": "approx_4chars",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 16,
+          "type": "text",
+        },
+        {
+          "algorithm": "gemini_native_image",
+          "id": "file-small.png",
+          "mimetype": "image/png",
+          "name": "small.png",
+          "params": {
+            "height": 50,
+            "width": 100,
+          },
+          "tokens": 258,
+          "type": "attachment",
+        },
+        {
+          "algorithm": "approx_4chars",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 16,
+          "type": "text",
+        },
+        {
+          "algorithm": "gemini_native_image",
+          "id": "file-wide.png",
+          "mimetype": "image/png",
+          "name": "wide.png",
+          "params": {
+            "height": 300,
+            "width": 2000,
+          },
+          "tokens": 5160,
+          "type": "attachment",
+        },
+      ],
+      "role": "user",
+    },
+    {
+      "messageId": "m2",
+      "parts": [
+        {
+          "algorithm": "approx_4chars",
+          "params": {
+            "source": "assistant_reasoning",
+          },
+          "tokens": 6,
+          "type": "reasoning",
+        },
+        {
+          "algorithm": "approx_4chars",
+          "params": {
+            "source": "assistant_text",
+          },
+          "tokens": 4,
+          "type": "text",
+        },
+        {
+          "algorithm": "approx_4chars",
+          "tokens": 16,
+          "toolCallId": "c1",
+          "toolName": "tool",
+          "type": "tool_call",
+        },
+        {
+          "algorithm": "approx_4chars",
+          "tokens": 12,
+          "toolCallId": "c2",
+          "toolName": "tool",
+          "type": "tool_call",
+        },
+      ],
+      "role": "assistant",
+    },
+    {
+      "messageId": "m3",
+      "parts": [
+        {
+          "algorithm": "approx_4chars",
+          "tokens": 18,
+          "toolCallId": "c1",
+          "toolName": "tool",
+          "type": "tool_result",
+        },
+        {
+          "algorithm": "approx_4chars",
+          "tokens": 1102,
+          "toolCallId": "c2",
+          "toolName": "tool",
+          "type": "tool_result",
+        },
+      ],
+      "role": "tool",
+    },
+    {
+      "messageId": "m4",
+      "parts": [
+        {
+          "algorithm": "approx_4chars",
+          "params": {
+            "source": "assistant_text",
+          },
+          "tokens": 2,
+          "type": "text",
+        },
+      ],
+      "role": "assistant",
+    },
+    {
+      "messageId": "m5",
+      "parts": [
+        {
+          "algorithm": "approx_4chars",
+          "params": {
+            "source": "content",
+          },
+          "tokens": 3,
+          "type": "text",
+        },
+        {
+          "algorithm": "approx_4chars",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 19,
+          "type": "text",
+        },
+        {
+          "algorithm": "pdf_text_fallback",
+          "id": "file-basic.pdf",
+          "mimetype": "application/pdf",
+          "name": "basic.pdf",
+          "tokens": 247,
+          "type": "attachment",
+        },
+        {
+          "algorithm": "approx_4chars",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 16,
+          "type": "text",
+        },
+        {
+          "algorithm": "text_fallback",
+          "id": "file-note.txt",
+          "mimetype": "text/plain",
+          "name": "note.txt",
+          "tokens": 24,
+          "type": "attachment",
+        },
+        {
+          "algorithm": "approx_4chars",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 17,
+          "type": "text",
+        },
+        {
+          "algorithm": "gemini_native_image",
+          "id": "file-large.png",
+          "mimetype": "image/png",
+          "name": "large.png",
+          "params": {
+            "height": 1500,
+            "width": 1500,
+          },
+          "tokens": 1032,
+          "type": "attachment",
+        },
+      ],
+      "role": "user",
+    },
+  ],
+  "tokenizer": "approx_4chars",
+}
+`;
+
+exports[`gpt-3.5-turbo > counts every part 1`] = `
+{
+  "estimate": {
+    "assistant": 58,
+    "messages": 664,
+    "total": 722,
+  },
+  "history": [
+    {
+      "messageId": "m1",
+      "parts": [
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "content",
+          },
+          "tokens": 3,
+          "type": "text",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 19,
+          "type": "text",
+        },
+        {
+          "algorithm": "text_fallback",
+          "id": "file-small.png",
+          "mimetype": "image/png",
+          "name": "small.png",
+          "tokens": 31,
+          "type": "attachment",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 19,
+          "type": "text",
+        },
+        {
+          "algorithm": "text_fallback",
+          "id": "file-wide.png",
+          "mimetype": "image/png",
+          "name": "wide.png",
+          "tokens": 31,
+          "type": "attachment",
+        },
+      ],
+      "role": "user",
+    },
+    {
+      "messageId": "m2",
+      "parts": [
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "assistant_reasoning",
+          },
+          "tokens": 6,
+          "type": "reasoning",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "assistant_text",
+          },
+          "tokens": 4,
+          "type": "text",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "tokens": 20,
+          "toolCallId": "c1",
+          "toolName": "tool",
+          "type": "tool_call",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "tokens": 17,
+          "toolCallId": "c2",
+          "toolName": "tool",
+          "type": "tool_call",
+        },
+      ],
+      "role": "assistant",
+    },
+    {
+      "messageId": "m3",
+      "parts": [
+        {
+          "algorithm": "cl100k_base",
+          "tokens": 27,
+          "toolCallId": "c1",
+          "toolName": "tool",
+          "type": "tool_result",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "tokens": 112,
+          "toolCallId": "c2",
+          "toolName": "tool",
+          "type": "tool_result",
+        },
+      ],
+      "role": "tool",
+    },
+    {
+      "messageId": "m4",
+      "parts": [
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "assistant_text",
+          },
+          "tokens": 2,
+          "type": "text",
+        },
+      ],
+      "role": "assistant",
+    },
+    {
+      "messageId": "m5",
+      "parts": [
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "content",
+          },
+          "tokens": 3,
+          "type": "text",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 20,
+          "type": "text",
+        },
+        {
+          "algorithm": "pdf_text_fallback",
+          "id": "file-basic.pdf",
+          "mimetype": "application/pdf",
+          "name": "basic.pdf",
+          "tokens": 253,
+          "type": "attachment",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 19,
+          "type": "text",
+        },
+        {
+          "algorithm": "text_fallback",
+          "id": "file-note.txt",
+          "mimetype": "text/plain",
+          "name": "note.txt",
+          "tokens": 27,
+          "type": "attachment",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 20,
+          "type": "text",
+        },
+        {
+          "algorithm": "text_fallback",
+          "id": "file-large.png",
+          "mimetype": "image/png",
+          "name": "large.png",
+          "tokens": 31,
+          "type": "attachment",
+        },
+      ],
+      "role": "user",
+    },
+  ],
+  "tokenizer": "cl100k_base",
+}
+`;
+
+exports[`gpt-4o > counts every part 1`] = `
+{
+  "estimate": {
+    "assistant": 58,
+    "messages": 6684,
+    "total": 6742,
+  },
+  "history": [
+    {
+      "messageId": "m1",
+      "parts": [
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "content",
+          },
+          "tokens": 3,
+          "type": "text",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 19,
+          "type": "text",
+        },
+        {
+          "algorithm": "openai_tile_image",
+          "id": "file-small.png",
+          "mimetype": "image/png",
+          "name": "small.png",
+          "params": {
+            "height": 50,
+            "width": 100,
+          },
+          "tokens": 1105,
+          "type": "attachment",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 19,
+          "type": "text",
+        },
+        {
+          "algorithm": "openai_tile_image",
+          "id": "file-wide.png",
+          "mimetype": "image/png",
+          "name": "wide.png",
+          "params": {
+            "height": 300,
+            "width": 2000,
+          },
+          "tokens": 3485,
+          "type": "attachment",
+        },
+      ],
+      "role": "user",
+    },
+    {
+      "messageId": "m2",
+      "parts": [
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "assistant_reasoning",
+          },
+          "tokens": 6,
+          "type": "reasoning",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "assistant_text",
+          },
+          "tokens": 4,
+          "type": "text",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "tokens": 20,
+          "toolCallId": "c1",
+          "toolName": "tool",
+          "type": "tool_call",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "tokens": 17,
+          "toolCallId": "c2",
+          "toolName": "tool",
+          "type": "tool_call",
+        },
+      ],
+      "role": "assistant",
+    },
+    {
+      "messageId": "m3",
+      "parts": [
+        {
+          "algorithm": "cl100k_base",
+          "tokens": 27,
+          "toolCallId": "c1",
+          "toolName": "tool",
+          "type": "tool_result",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "tokens": 846,
+          "toolCallId": "c2",
+          "toolName": "tool",
+          "type": "tool_result",
+        },
+      ],
+      "role": "tool",
+    },
+    {
+      "messageId": "m4",
+      "parts": [
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "assistant_text",
+          },
+          "tokens": 2,
+          "type": "text",
+        },
+      ],
+      "role": "assistant",
+    },
+    {
+      "messageId": "m5",
+      "parts": [
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "content",
+          },
+          "tokens": 3,
+          "type": "text",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 20,
+          "type": "text",
+        },
+        {
+          "algorithm": "pdf_native",
+          "id": "file-basic.pdf",
+          "mimetype": "application/pdf",
+          "name": "basic.pdf",
+          "params": {
+            "pageCount": 1,
+            "textTokenCount": 223,
+            "visionPageCount": 0,
+          },
+          "tokens": 277,
+          "type": "attachment",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 19,
+          "type": "text",
+        },
+        {
+          "algorithm": "text_fallback",
+          "id": "file-note.txt",
+          "mimetype": "text/plain",
+          "name": "note.txt",
+          "tokens": 27,
+          "type": "attachment",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 20,
+          "type": "text",
+        },
+        {
+          "algorithm": "openai_tile_image",
+          "id": "file-large.png",
+          "mimetype": "image/png",
+          "name": "large.png",
+          "params": {
+            "height": 1500,
+            "width": 1500,
+          },
+          "tokens": 765,
+          "type": "attachment",
+        },
+      ],
+      "role": "user",
+    },
+  ],
+  "tokenizer": "cl100k_base",
+}
+`;
+
+exports[`gpt-5 > counts every part 1`] = `
+{
+  "estimate": {
+    "assistant": 58,
+    "messages": 6684,
+    "total": 6742,
+  },
+  "history": [
+    {
+      "messageId": "m1",
+      "parts": [
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "content",
+          },
+          "tokens": 3,
+          "type": "text",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 19,
+          "type": "text",
+        },
+        {
+          "algorithm": "openai_tile_image",
+          "id": "file-small.png",
+          "mimetype": "image/png",
+          "name": "small.png",
+          "params": {
+            "height": 50,
+            "width": 100,
+          },
+          "tokens": 1105,
+          "type": "attachment",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 19,
+          "type": "text",
+        },
+        {
+          "algorithm": "openai_tile_image",
+          "id": "file-wide.png",
+          "mimetype": "image/png",
+          "name": "wide.png",
+          "params": {
+            "height": 300,
+            "width": 2000,
+          },
+          "tokens": 3485,
+          "type": "attachment",
+        },
+      ],
+      "role": "user",
+    },
+    {
+      "messageId": "m2",
+      "parts": [
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "assistant_reasoning",
+          },
+          "tokens": 6,
+          "type": "reasoning",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "assistant_text",
+          },
+          "tokens": 4,
+          "type": "text",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "tokens": 20,
+          "toolCallId": "c1",
+          "toolName": "tool",
+          "type": "tool_call",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "tokens": 17,
+          "toolCallId": "c2",
+          "toolName": "tool",
+          "type": "tool_call",
+        },
+      ],
+      "role": "assistant",
+    },
+    {
+      "messageId": "m3",
+      "parts": [
+        {
+          "algorithm": "cl100k_base",
+          "tokens": 27,
+          "toolCallId": "c1",
+          "toolName": "tool",
+          "type": "tool_result",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "tokens": 846,
+          "toolCallId": "c2",
+          "toolName": "tool",
+          "type": "tool_result",
+        },
+      ],
+      "role": "tool",
+    },
+    {
+      "messageId": "m4",
+      "parts": [
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "assistant_text",
+          },
+          "tokens": 2,
+          "type": "text",
+        },
+      ],
+      "role": "assistant",
+    },
+    {
+      "messageId": "m5",
+      "parts": [
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "content",
+          },
+          "tokens": 3,
+          "type": "text",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 20,
+          "type": "text",
+        },
+        {
+          "algorithm": "pdf_native",
+          "id": "file-basic.pdf",
+          "mimetype": "application/pdf",
+          "name": "basic.pdf",
+          "params": {
+            "pageCount": 1,
+            "textTokenCount": 223,
+            "visionPageCount": 0,
+          },
+          "tokens": 277,
+          "type": "attachment",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 19,
+          "type": "text",
+        },
+        {
+          "algorithm": "text_fallback",
+          "id": "file-note.txt",
+          "mimetype": "text/plain",
+          "name": "note.txt",
+          "tokens": 27,
+          "type": "attachment",
+        },
+        {
+          "algorithm": "cl100k_base",
+          "params": {
+            "source": "attachment_descriptor",
+          },
+          "tokens": 20,
+          "type": "text",
+        },
+        {
+          "algorithm": "openai_tile_image",
+          "id": "file-large.png",
+          "mimetype": "image/png",
+          "name": "large.png",
+          "params": {
+            "height": 1500,
+            "width": 1500,
+          },
+          "tokens": 765,
+          "type": "attachment",
+        },
+      ],
+      "role": "user",
+    },
+  ],
+  "tokenizer": "cl100k_base",
+}
+`;

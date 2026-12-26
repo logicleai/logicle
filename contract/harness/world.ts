@@ -47,12 +47,17 @@ export const createUser = async (admin: Client, name: string) => {
 export const useWorld = (
   env: Record<string, string> | (() => Record<string, string>) = {},
   /** The id of admin@example.com when the configuration already creates that user. */
-  provisioned: { adminId?: string } = {}
+  provisioned: { adminId?: string } = {},
+  cwd?: string
 ) => {
   const world = {} as World
 
   beforeAll(async () => {
-    const backend = await startBackend(typeof env === 'function' ? env() : env)
+    const backend = await startBackend(
+      typeof env === 'function' ? env() : env,
+      undefined,
+      cwd
+    )
     const anonymous = new Client(backend.origin)
     let { adminId } = provisioned
     if (!adminId) {

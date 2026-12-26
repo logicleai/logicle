@@ -192,6 +192,26 @@ exports[`OIDC login > redirects to the provider with PKCE 1`] = `
 }
 `;
 
+exports[`OIDC login > refuses a disabled user 1`] = `
+{
+  "body": {
+    "error": {
+      "message": "user-disabled",
+      "values": {},
+    },
+  },
+  "headers": {
+    "content-type": "application/json",
+    "set-cookie": [
+      "sso_flow_session=; Path=/; Max-Age=0; HttpOnly; SameSite=none",
+    ],
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/oauth/oidc?code=c&state=<state>",
+  "status": 403,
+}
+`;
+
 exports[`OIDC login > rejects a forged state 1`] = `
 {
   "body": {

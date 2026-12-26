@@ -18,6 +18,8 @@ export interface UpstreamReply {
   status?: number
   headers?: Record<string, string>
   body?: string | Uint8Array
+  /** Drops the connection after the body, or never ends the answer. */
+  ending?: 'dropped' | 'never'
 }
 
 type Responder = (request: UpstreamRequest) => UpstreamReply | Promise<UpstreamReply>
@@ -53,9 +55,13 @@ const playback =
     const reply = await Promise.resolve(request)
       .then(respond)
       .catch((error): UpstreamReply => ({ status: 599, body: `Broken script: ${error}` }))
-    const { status = 200, headers = {}, body } = reply
+    const { status = 200, headers = {}, body, ending } = reply
     res.writeHead(status, { 'content-type': 'application/json', ...headers })
-    res.end(body)
+    if (!ending) return res.end(body)
+    res.write(body ?? '', () => {
+      // The client must have read the body before it learns that the rest is missing.
+      if (ending === 'dropped') setTimeout(() => res.destroy(), 50)
+    })
   }
 
 /** A service on localhost that records what it receives and plays back a script. */

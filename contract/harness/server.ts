@@ -39,7 +39,7 @@ const freePort = () =>
  */
 const serverCommand = () =>
   process.env.CONTRACT_SERVER_COMMAND ??
-  `"${process.execPath}" --enable-source-maps dist-server/server.js`
+  `"${process.execPath}" --enable-source-maps "${path.join(repoRoot, 'dist-server/server.js')}"`
 
 /**
  * Only an explicit allowlist reaches the server, so a developer's exported
@@ -85,7 +85,8 @@ export const createStorage = async (): Promise<Storage> => {
 /** Starts a server on the given storage, or on a new one that stop() removes. */
 export async function startBackend(
   overrides: Record<string, string> = {},
-  existing?: Storage
+  existing?: Storage,
+  cwd = repoRoot
 ): Promise<Backend> {
   const port = await freePort()
   const origin = `http://localhost:${port}`
@@ -96,7 +97,7 @@ export async function startBackend(
 
   // A process group lets stop() reach the real server behind wrapper processes.
   const child = spawn(serverCommand(), {
-    cwd: repoRoot,
+    cwd,
     shell: true,
     detached: true,
     stdio: ['ignore', logFd, logFd],

@@ -5,6 +5,7 @@ import {
   createConversation,
   createMockBackend,
   eventually,
+  PNG_DATA_URI,
   publishAssistant,
   userMessage,
 } from './harness/fixtures'
@@ -153,5 +154,135 @@ describe('satellite protocol', () => {
       const connected = await world.alice.get('/api/me/satellites/connected')
       return connected.text.includes(id) ? undefined : true
     })
+  })
+  const register = async (token: string, message: Record<string, unknown> = {}) => {
+    const connection = connect(token)
+    await connection.opened
+    connection.socket.send(JSON.stringify({ type: 'register', name: 'X', tools: [echoTool], ...message }))
+    return connection
+  }
+
+  it('refuses a satellite that is not its own', async () => {
+    const mine = await createSatellite('Mine')
+    const other = await createSatellite('Other')
+    const connection = await register(mine.token, { satelliteId: other.satellite.id })
+    expect(await connection.closed).toBe(1008)
+  })
+
+  it('refuses a second connection', async () => {
+    const { token } = await createSatellite('Single')
+    const first = await register(token)
+    await first.received('registered')
+    const second = await register(token)
+    expect(await second.closed).toBe(1008)
+    expect(first.socket.readyState).toBe(WebSocket.OPEN)
+  })
+
+  it('accepts an API key', async () => {
+    const createKey = async (scope: string[] | null) => {
+      const request = { description: 'satellite', expiresAt: null, scope }
+      const reply = await world.alice.post('/api/me/apikeys', request)
+      const { id, key } = reply.json()
+      return key.includes('.') ? key : `${id}.${key}`
+    }
+    const forbidden = await register(await createKey(['chat:read']))
+    expect(await forbidden.closed).toBe(1008)
+    const limited = await register(await createKey(['satellite:connect']))
+    await limited.received('registered')
+
+    const key = await createKey(null)
+    const temporary = await register(key)
+    expect((await temporary.received('registered')).satelliteId).toMatch(/^ephemeral_/)
+
+    const { satellite } = await createSatellite('By key')
+    const registered = await register(key, { satelliteId: satellite.id })
+    expect((await registered.received('registered')).name).toBe('By key')
+
+    const unknown = await register(key, { satelliteId: 'unknown' })
+    expect(await unknown.closed).toBe(1008)
+  })
+})
+
+describe('calls to a satellite', () => {
+  let backendId: string
+  const ask = async (assistantId: string) => {
+    const conversationId = await createConversation(world.alice, assistantId)
+    const message = userMessage(conversationId, `call-${conversationId}`, 'Go')
+    const reply = await world.alice.post('/api/chat', message)
+    expect(reply.status).toBe(200)
+    const messages = (await world.alice.get(`/api/conversations/${conversationId}/messages`)).json()
+    return world.normalizer.value(messages.slice(1).map(({ role, parts }: any) => ({ role, parts })))
+  }
+
+  /** A connected satellite, and an assistant that uses it. */
+  const prepare = async (name: string, onCall: (socket: WebSocket, call: any) => void) => {
+    backendId ??= await createMockBackend(world.admin)
+    const { satellite, token } = await createSatellite(name)
+    const assistantId = await publishAssistant(world.alice, backendId, { satellites: [satellite.id] })
+    const connection = connect(token)
+    await connection.opened
+    connection.socket.on('message', (data) => {
+      const call = JSON.parse(String(data))
+      if (call.type === 'tool-call') onCall(connection.socket, call)
+    })
+    connection.socket.send(JSON.stringify({ type: 'register', name, tools: [echoTool] }))
+    await connection.received('registered')
+    return { connection, assistantId }
+  }
+
+  it('return every kind of content', async () => {
+    const png = PNG_DATA_URI.split(',')[1]
+    const { assistantId } = await prepare('Contents', (socket, { id }) =>
+      socket.send(
+        JSON.stringify({
+          type: 'tool-result',
+          id,
+          structuredContent: { total: 5 },
+          content: [
+            { type: 'text', text: 'some text' },
+            { type: 'image', mimeType: 'image/png', data: png },
+            { type: 'resource', resource: { uri: 'dot.png', mimeType: 'image/png', blob: png } },
+            { type: 'resource', resource: { uri: 'a', text: 'a resource' } },
+            { type: 'audio', mimeType: 'audio/wav', data: 'UklGRg==' },
+          ],
+        })
+      )
+    )
+    expect(await ask(assistantId)).toMatchSnapshot()
+  })
+
+  it('survive messages it does not understand, and new tools', async () => {
+    const { connection, assistantId } = await prepare('Noisy', (socket, { id, method }) => {
+      const content = [{ type: 'text', text: `called ${method}` }]
+      socket.send(JSON.stringify({ type: 'tool-result', id, content }))
+    })
+    const tools = [{ ...echoTool, name: 'renamed' }]
+    for (const noise of [
+      'not json',
+      '{"type":"dance"}',
+      '{"type":"tool-result","id":"999"}',
+      // Registering again replaces the tools, without an answer.
+      JSON.stringify({ type: 'register', name: 'X', tools }),
+    ]) {
+      connection.socket.send(noise)
+    }
+    await new Promise((resolve) => setTimeout(resolve, 200))
+    expect(await ask(assistantId)).toMatchSnapshot()
+  })
+
+  it('fail when it disconnects', async () => {
+    const { assistantId } = await prepare('Gone', (socket) => socket.terminate())
+    expect(await ask(assistantId)).toMatchSnapshot()
+  })
+
+  it('are not made while it is offline', async () => {
+    const { connection, assistantId } = await prepare('Offline', () => {})
+    connection.socket.close()
+    await connection.closed
+    await eventually(async () => {
+      const connected = await world.alice.get('/api/me/satellites/connected')
+      return connected.text.includes('Offline') ? undefined : true
+    })
+    expect(await ask(assistantId)).toMatchSnapshot()
   })
 })
