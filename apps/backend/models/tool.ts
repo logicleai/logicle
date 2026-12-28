@@ -1,9 +1,12 @@
 import { db } from 'db/database'
 import * as dto from '@/types/dto'
+import type { Kysely } from 'kysely'
 import { nanoid } from 'nanoid'
 import {
+  announceKnowledgeBoxChange,
   deleteKnowledgeBox,
   isKnowledgeBoxType,
+  storeKnowledgeBoxConfiguration,
   syncKnowledgeBoxConfiguration,
 } from '@/backend/lib/knowledge/lifecycle'
 import * as schema from '@/db/schema'
@@ -140,10 +143,10 @@ export const createToolWithId = async (
     for (const secret of secrets) {
       await upsertToolSecret(id, secret.key, secret.value, trx)
     }
-    return undefined
+    await transferFilesToToolOwner(id, tool.configuration, ownerUserId, trx)
+    await storeKnowledgeBoxConfiguration(id, tool.type, tool.configuration, trx)
   })
-  await transferFilesToToolOwner(id, tool.configuration, ownerUserId)
-  await syncKnowledgeBoxConfiguration(id, tool.type, tool.configuration)
+  announceKnowledgeBoxChange(id, tool.type)
   const created = await getTool(id)
   if (!created) {
     throw new Error('Creation failed')
@@ -154,7 +157,8 @@ export const createToolWithId = async (
 const transferFilesToToolOwner = async (
   toolId: string,
   configuration: Record<string, unknown>,
-  ownerUserId?: string
+  ownerUserId?: string,
+  executor: Kysely<schema.DB> = db
 ) => {
   const rawFiles = configuration.files
   if (!Array.isArray(rawFiles) || rawFiles.length === 0) return
@@ -163,7 +167,7 @@ const transferFilesToToolOwner = async (
     .filter((id): id is string => typeof id === 'string' && id.length > 0)
   if (fileIds.length === 0) return
 
-  let query = db
+  let query = executor
     .updateTable('File')
     .set({ ownerType: 'TOOL', ownerId: toolId })
     .where('id', 'in', [...new Set(fileIds)])

@@ -158,3 +158,12 @@ export const cloneFilesForOwner = async ({
 
   return idMap
 }
+
+/** Forgets the files of an owner that could not be created. Their content is shared and stays. */
+export const deleteFilesOfOwner = async ({ ownerType, ownerId }: dto.FileOwner): Promise<void> => {
+  await db
+    .deleteFrom('File')
+    .where('ownerType', '=', ownerType)
+    .where('ownerId', '=', ownerId)
+    .execute()
+}
