@@ -128,6 +128,29 @@ it('code and formulas keep their content', async () => {
   expect(blocks).toMatchSnapshot()
 })
 
+it('code without a known language is text in paragraphs', async () => {
+  const markdown = 'Before\n\n```\nfirst\n\nthird\n```\n\n```nonsense\nfourth\n```\n\nAfter'
+  const { blocks } = await exportAs(world.alice, markdown)
+  const lines = blocks.map((block) => JSON.stringify(block))
+  const text = ['Before', 'first', 'third', 'fourth', 'After']
+  const positions = text.map((word) => lines.findIndex((line) => line.includes(word)))
+  expect(positions).toEqual([...positions].sort((a, b) => a - b))
+  expect(positions).not.toContain(-1)
+})
+
+it('an integral keeps every letter of its operand', async () => {
+  const markdown = '$$\\int_0^1 x \\, dy$$\n\nInline $\\sum_i ab$'
+  const url = `/api/conversations/${conversationId}/export/docx`
+  const reply = await world.alice.post(url, { markdown })
+  const archive = await JSZip.loadAsync(reply.bytes)
+  const document = parse((await archive.file('word/document.xml')?.async('string')) as string)
+  const formulas = [...document.getElementsByTagName('m:oMath')]
+  // Word shows only the text that is in a run.
+  const visible = (formula: Element) =>
+    [...formula.getElementsByTagName('m:t')].map((node) => node.textContent?.trim()).join('')
+  expect(formulas.map(visible)).toEqual(['01xdy', 'iab'])
+})
+
 it('pictures and files of the user are included', async () => {
   const picture = await uploadFile(world.alice, 'dot.png', 'image/png', PNG)
   const document = await uploadFile(world.alice, 'data.csv', 'text/csv', 'a,b')
@@ -151,5 +174,14 @@ it.each([
   const result = reply.status === 200 ? await describeWord(reply.bytes) : { text: reply.text }
   if ('pictures' in result) expect(result.pictures).toEqual([])
   expect(world.normalizer.value({ status: reply.status, ...result })).toMatchSnapshot()
+})
+it('an unreadable picture does not prevent the export', async () => {
+  const broken = await uploadFile(world.alice, 'broken.png', 'image/png', Buffer.from('not a png'))
+  const { blocks, pictures } = await exportAs(
+    world.alice,
+    `Before\n\n![x](/api/files/${broken}/content)\n\n![dot](${PNG_DATA_URI})\n\nAfter`
+  )
+  expect(pictures).toHaveLength(1)
+  for (const text of ['Before', 'After']) expect(JSON.stringify(blocks)).toContain(text)
 })
 const foreign = () => uploadFile(world.bob, 'private.png', 'image/png', PNG)
