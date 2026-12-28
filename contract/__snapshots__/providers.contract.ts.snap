@@ -2224,6 +2224,7 @@ exports[`'logiclecloud perplexity' > sends the conversation and translates the a
     },
     {
       "data": {
+        "finishReason": "stop",
         "type": "finish",
       },
       "id": "6",
@@ -2231,9 +2232,9 @@ exports[`'logiclecloud perplexity' > sends the conversation and translates the a
     {
       "data": {
         "inputTokenDetails": {},
-        "inputTokens": 0,
-        "outputTokens": 0,
-        "totalTokens": 0,
+        "inputTokens": 11,
+        "outputTokens": 7,
+        "totalTokens": 18,
         "type": "usage",
       },
       "id": "7",
@@ -2336,7 +2337,7 @@ exports[`'logiclecloud perplexity' > sends the conversation and translates the a
     "tokenDetails": {
       "json": {},
     },
-    "tokens": 0,
+    "tokens": 11,
     "type": "user",
   },
   {
@@ -2345,7 +2346,7 @@ exports[`'logiclecloud perplexity' > sends the conversation and translates the a
     "tokenDetails": {
       "json": {},
     },
-    "tokens": 0,
+    "tokens": 11,
     "type": "user",
   },
   {
@@ -2354,7 +2355,7 @@ exports[`'logiclecloud perplexity' > sends the conversation and translates the a
     "tokenDetails": {
       "json": {},
     },
-    "tokens": 0,
+    "tokens": 7,
     "type": "assistant",
   },
   {
@@ -2363,7 +2364,7 @@ exports[`'logiclecloud perplexity' > sends the conversation and translates the a
     "tokenDetails": {
       "json": {},
     },
-    "tokens": 0,
+    "tokens": 7,
     "type": "assistant",
   },
 ]
