@@ -33,7 +33,7 @@ export const GET = operation({
     }
     try {
       const openIdClientConfig = await getClientConfig(idpConnection.config)
-      const currentUrl = new URL(`${env.appUrl}/${url.pathname}${url.search}`)
+      const currentUrl = new URL(`${env.appUrl}${url.pathname}${url.search}`)
       const tokenSet = await client.authorizationCodeGrant(openIdClientConfig, currentUrl, {
         pkceCodeVerifier: session.code_verifier,
         expectedState: session.state,

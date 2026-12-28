@@ -141,7 +141,6 @@ exports[`OIDC login > creates the user on first login 1`] = `
 
 exports[`OIDC login > creates the user on first login 2`] = `
 {
-  "client_id": "contract-client",
   "code": "code-1",
   "grant_type": "authorization_code",
 }
