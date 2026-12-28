@@ -16,6 +16,8 @@ const world = useWorld({
   MEILI_HOST: engine.origin,
   MEILI_API_KEY: 'search-key',
   SEARCH_SYNC_SLEEP_MS: '50',
+  // The index is verified in ranges. Small ones show whether they line up.
+  HEAL_BATCH_SIZE: '3',
 })
 let assistantId: string
 beforeAll(async () => {
@@ -77,4 +79,30 @@ it('follows renamed and deleted conversations', async () => {
     return titles.includes('After') ? undefined : true
   })
   expect(await search(world.alice, 'After')).toEqual([])
+})
+
+it('keeps every conversation while it verifies the index', async () => {
+  // The ids mix upper and lower case, which databases do not all sort alike.
+  for (let i = 0; i < 20; i++) {
+    const id = await createConversation(world.alice, assistantId, `Many ${i}`)
+    await world.alice.post('/api/chat', userMessage(id, `many-${i}`, 'Text'))
+  }
+  await indexed('Many 19')
+  const verifications = () =>
+    engine.requests.filter(({ path, body }) => /\/search$/.test(path) && body?.q == null)
+  // Each round starts from the lowest id.
+  const countRounds = () => {
+    const filters = verifications().map(({ body }) => body.filter as string)
+    const start = [...filters].sort()[0]
+    return filters.filter((filter) => filter === start).length
+  }
+  const roundsAfter = async (rounds: number) => {
+    const from = countRounds()
+    await eventually(async () => (countRounds() >= from + rounds ? true : undefined))
+  }
+  await roundsAfter(2)
+  engine.requests.length = 0
+  await roundsAfter(2)
+  const changes = engine.requests.filter(({ path }) => /\/documents/.test(path))
+  expect(changes.map(({ path }) => path)).toEqual([])
 })
