@@ -1,6 +1,7 @@
 import { db } from '@/db/database'
 import { sql } from 'kysely'
 import { canAccessFile, canWriteFile } from '@/backend/lib/files/authorization'
+import { contentDispositionFor } from '@/backend/lib/files/contentDisposition'
 import {
   error,
   noBody,
@@ -197,16 +198,6 @@ export const PUT = operation({
     return noBody()
   },
 })
-
-// Image types every browser can render safely inline. SVG is intentionally excluded
-// (it can carry scripts). For these, serve the file inline so links open it in a new
-// tab instead of downloading it; anything else stays an attachment.
-const INLINE_VIEWABLE_TYPES = ['image/jpeg', 'image/png', 'image/webp']
-
-function contentDispositionFor(type: string, name: string): string {
-  const disposition = INLINE_VIEWABLE_TYPES.includes(type) ? 'inline' : 'attachment'
-  return `${disposition}; filename="${name.replace(/[\\"\r\n]/g, '_')}"`
-}
 
 function parseRangeHeader(
   header: string,

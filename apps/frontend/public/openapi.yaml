@@ -5485,14 +5485,18 @@ components:
           type: object
           properties:
             ownerType:
-              type: string
-              enum:
-                - USER
-                - CHAT
-                - ASSISTANT
-                - TOOL
+              anyOf:
+                - type: string
+                  enum:
+                    - USER
+                    - CHAT
+                    - ASSISTANT
+                    - TOOL
+                - type: "null"
             ownerId:
-              type: string
+              anyOf:
+                - type: string
+                - type: "null"
             ownerName:
               anyOf:
                 - type: string

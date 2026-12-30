@@ -1,5 +1,153 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`files > are downloaded with a dash in the name 1`] = `
+{
+  "body": "hello world",
+  "headers": {
+    "accept-ranges": "bytes",
+    "content-disposition": "attachment; filename="Offerta _ finale.docx"; filename*=UTF-8''Offerta%20%E2%80%94%20finale.docx",
+    "content-type": "text/plain",
+    "x-content-type-options": "nosniff",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 200,
+}
+`;
+
+exports[`files > are downloaded with a dash in the name 2`] = `
+{
+  "body": "hello",
+  "headers": {
+    "accept-ranges": "bytes",
+    "content-disposition": "attachment; filename="Offerta _ finale.docx"; filename*=UTF-8''Offerta%20%E2%80%94%20finale.docx",
+    "content-range": "bytes 0-4/11",
+    "content-type": "text/plain",
+    "x-content-type-options": "nosniff",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 206,
+}
+`;
+
+exports[`files > are downloaded with an emoji in the name 1`] = `
+{
+  "body": "hello world",
+  "headers": {
+    "accept-ranges": "bytes",
+    "content-disposition": "attachment; filename="l'idea _ (1).txt"; filename*=UTF-8''l%27idea%20%F0%9F%92%A1%20%281%29.txt",
+    "content-type": "text/plain",
+    "x-content-type-options": "nosniff",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 200,
+}
+`;
+
+exports[`files > are downloaded with an emoji in the name 2`] = `
+{
+  "body": "hello",
+  "headers": {
+    "accept-ranges": "bytes",
+    "content-disposition": "attachment; filename="l'idea _ (1).txt"; filename*=UTF-8''l%27idea%20%F0%9F%92%A1%20%281%29.txt",
+    "content-range": "bytes 0-4/11",
+    "content-type": "text/plain",
+    "x-content-type-options": "nosniff",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 206,
+}
+`;
+
+exports[`files > are downloaded with quotes and lines in the name 1`] = `
+{
+  "body": "hello world",
+  "headers": {
+    "accept-ranges": "bytes",
+    "content-disposition": "attachment; filename="a _b__c__d.txt"",
+    "content-type": "text/plain",
+    "x-content-type-options": "nosniff",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 200,
+}
+`;
+
+exports[`files > are downloaded with quotes and lines in the name 2`] = `
+{
+  "body": "hello",
+  "headers": {
+    "accept-ranges": "bytes",
+    "content-disposition": "attachment; filename="a _b__c__d.txt"",
+    "content-range": "bytes 0-4/11",
+    "content-type": "text/plain",
+    "x-content-type-options": "nosniff",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 206,
+}
+`;
+
+exports[`files > are downloaded with separate accents in the name 1`] = `
+{
+  "body": "hello world",
+  "headers": {
+    "accept-ranges": "bytes",
+    "content-disposition": "attachment; filename="citta_.txt"; filename*=UTF-8''citta%CC%80.txt",
+    "content-type": "text/plain",
+    "x-content-type-options": "nosniff",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 200,
+}
+`;
+
+exports[`files > are downloaded with separate accents in the name 2`] = `
+{
+  "body": "hello",
+  "headers": {
+    "accept-ranges": "bytes",
+    "content-disposition": "attachment; filename="citta_.txt"; filename*=UTF-8''citta%CC%80.txt",
+    "content-range": "bytes 0-4/11",
+    "content-type": "text/plain",
+    "x-content-type-options": "nosniff",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>/content",
+  "status": 206,
+}
+`;
+
+exports[`files > written before files had an owner are described 1`] = `
+{
+  "body": {
+    "blob": null,
+    "createdAt": "<date>",
+    "id": "<id:1>",
+    "name": "old.txt",
+    "owner": {
+      "ownerId": null,
+      "ownerName": null,
+      "ownerType": null,
+    },
+    "path": "<id:2>-old-txt",
+    "type": "text/plain",
+  },
+  "headers": {
+    "content-type": "application/json",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "GET /api/files/<id:1>",
+  "status": 200,
+}
+`;
+
 exports[`files in PGP encrypted storage > are analysed after upload 1`] = `
 {
   "body": {
