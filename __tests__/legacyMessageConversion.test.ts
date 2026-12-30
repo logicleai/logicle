@@ -130,4 +130,36 @@ describe('legacy tool message conversion', () => {
       ],
     })
   })
+
+  const row = {
+    id: 'message',
+    conversationId: 'conv',
+    role: 'tool' as const,
+    parent: 'parent',
+    sentAt: '2026-02-04T10:00:00.000Z',
+  }
+
+  it('reads version-3 tool messages without attachments', () => {
+    const parts = [
+      {
+        type: 'tool-result',
+        toolCallId: 'call-1',
+        toolName: 'lookup',
+        result: { type: 'json', value: { found: 1 } },
+      },
+    ]
+    const content = JSON.stringify({ parts })
+    expect(dtoMessageFromDbMessage({ ...row, version: 3, content })).toMatchObject({
+      role: 'tool',
+      parts,
+    })
+  })
+
+  it('reads null-version tool messages without parts', () => {
+    const content = JSON.stringify({ content: 'Found it', attachments: [] })
+    expect(dtoMessageFromDbMessage({ ...row, version: null, content })).toMatchObject({
+      role: 'tool',
+      parts: [],
+    })
+  })
 })
