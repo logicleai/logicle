@@ -238,7 +238,8 @@ const convertV2ToV3 = (msg: MessageV2): MessageV3 => {
   if (msg.role === 'tool') {
     const toolMsg = {
       ...msg,
-      parts: msg.parts.map(convertToolPartV2toV3),
+      // The first tool messages had only a text, and no parts.
+      parts: (msg.parts ?? []).map(convertToolPartV2toV3),
     } satisfies ToolMessageV3
     return toolMsg
   }
@@ -284,6 +285,8 @@ const convertV3ToV4 = (msg: MessageV3): dto.Message => {
     return mapped
   }
   if (msg.role === 'tool') {
+    // The last servers that wrote version 3 left the attachments out.
+    const attachments = msg.attachments ?? []
     const mapped = {
       id: msg.id,
       conversationId: msg.conversationId,
@@ -295,7 +298,7 @@ const convertV3ToV4 = (msg: MessageV3): dto.Message => {
         if (part.type !== 'tool-result') {
           return part
         }
-        if (msg.attachments.length === 0) return part
+        if (attachments.length === 0) return part
 
         if (part.result.type === 'content') {
           return {
@@ -304,7 +307,7 @@ const convertV3ToV4 = (msg: MessageV3): dto.Message => {
               ...part.result,
               value: [
                 ...part.result.value,
-                ...msg.attachments.map((attachment) => attachmentToContentFile(attachment)),
+                ...attachments.map((attachment) => attachmentToContentFile(attachment)),
               ],
             },
           }
@@ -318,7 +321,7 @@ const convertV3ToV4 = (msg: MessageV3): dto.Message => {
                   type: 'text',
                   text: part.result.value,
                 },
-                ...msg.attachments.map((attachment) => attachmentToContentFile(attachment)),
+                ...attachments.map((attachment) => attachmentToContentFile(attachment)),
               ],
             },
           }
@@ -332,7 +335,7 @@ const convertV3ToV4 = (msg: MessageV3): dto.Message => {
                 type: 'text',
                 text: JSON.stringify(part.result.value),
               },
-              ...msg.attachments.map(attachmentToContentFile),
+              ...attachments.map(attachmentToContentFile),
             ],
           },
         }

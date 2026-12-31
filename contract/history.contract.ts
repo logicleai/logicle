@@ -83,6 +83,14 @@ describe('messages written by older versions', () => {
         ['error', { content: 'Something broke', attachments: [] }],
       ],
     },
+    'a tool that only wrote a text': {
+      version: null,
+      rows: () => [
+        ['user', { content: 'Look it up', attachments: [] }],
+        ['tool', { content: 'Found it', attachments: [] }],
+        ['assistant', { content: 'It is there', attachments: [] }],
+      ],
+    },
     'messages in parts': {
       version: 2,
       rows: () => [
@@ -137,6 +145,21 @@ describe('messages written by older versions', () => {
             { attachments: [file], parts: [{ type: 'tool-result', ...call, result }] },
           ]
         ),
+      ],
+    },
+    'no attachments at all': {
+      version: 3,
+      rows: () => [
+        ['user', { content: 'Look it up', attachments: [] }],
+        ['assistant', { parts: [{ type: 'tool-call', ...call, args: { key: 'a' } }] }],
+        ['tool-auth-request', { ...call, args: { key: 'a' } }],
+        ['tool-auth-response', { allow: true }],
+        ...[
+          { type: 'text', value: 'as text' },
+          { type: 'json', value: { found: 1 } },
+          { type: 'content', value: [{ type: 'text', text: 'as content' }] },
+        ].map((result): Row => ['tool', { parts: [{ type: 'tool-result', ...call, result }] }]),
+        ['assistant', { parts: [{ type: 'text', text: 'It is there' }] }],
       ],
     },
   }
