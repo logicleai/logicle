@@ -24,7 +24,10 @@ export const fileDetailsSchema = z.object({
   path: z.string(),
   type: z.string(),
   createdAt: iso8601UtcDateTimeSchema,
-  owner: fileOwnerSchema.extend({
+  // All null for a file of an older version, from before files had an owner.
+  owner: z.object({
+    ownerType: fileOwnerSchema.shape.ownerType.nullable(),
+    ownerId: z.string().nullable(),
     ownerName: z.string().nullable(),
   }),
   blob: z

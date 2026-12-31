@@ -152,3 +152,29 @@ describe.each([
     expectReply(world, await world.bob.get('/api/files/images'), 200)
   })
 })
+
+describe('files', () => {
+  const world = useWorld()
+
+  it.each([
+    ['a dash', 'Offerta — finale.docx'],
+    ['an emoji', "l'idea 💡 (1).txt"],
+    ['separate accents', 'citta\u0300.txt'],
+    ['quotes and lines', 'a "b"\\c\r\nd.txt'],
+  ])('are downloaded with %s in the name', async (_name, name) => {
+    const id = await uploadFile(world.alice, name, 'text/plain', 'hello world')
+    expectReply(world, await world.alice.get(`/api/files/${id}/content`), 200)
+    const partial = { headers: { range: 'bytes=0-4' } }
+    expectReply(world, await world.alice.get(`/api/files/${id}/content`, partial), 206)
+  })
+
+  it('written before files had an owner are described', async () => {
+    const id = await uploadFile(world.alice, 'old.txt', 'text/plain', 'an old file')
+    const { database } = world.backend
+    await database.change(
+      'update "File" set "ownerType" = null, "ownerId" = null where id = ?',
+      id
+    )
+    expectReply(world, await world.alice.get(`/api/files/${id}`), 200)
+  })
+})
