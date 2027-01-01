@@ -2,8 +2,11 @@ import { resolveFileOwner } from '@/backend/lib/tools/ownership'
 import { logger } from '@/lib/logging'
 import type { ToolInvokeParams } from '@/lib/chat/tools'
 import * as dto from '@/types/dto'
+import { createHash } from 'node:crypto'
+import { isDeepStrictEqual } from 'node:util'
 import { extension as mimeExtension } from 'mime-types'
 import { JSONValue } from 'ai'
+import { type FileHint, replaceBase64Files } from './base64-files'
 
 interface PersistFileLikeParams
   extends Pick<ToolInvokeParams, 'rootOwner' | 'conversationId' | 'userId' | 'assistantId'> {
@@ -63,6 +66,17 @@ interface NormalizeMcpOptions {
   resolveResourceLinks?: boolean
 }
 
+/** MCP asks servers to repeat `structuredContent` as a JSON text, for clients that ignore it. */
+const isRepeatedByText = (structuredContent: unknown, content: unknown[]): boolean =>
+  content.some((item: any) => {
+    if (item?.type !== 'text' || typeof item.text !== 'string') return false
+    try {
+      return isDeepStrictEqual(JSON.parse(item.text), structuredContent)
+    } catch {
+      return false
+    }
+  })
+
 export const normalizeMcpToolResult = async (
   result: any,
   params: Pick<ToolInvokeParams, 'rootOwner' | 'conversationId' | 'userId' | 'assistantId'>,
@@ -70,19 +84,45 @@ export const normalizeMcpToolResult = async (
 ): Promise<dto.ToolCallResultOutput> => {
   const { readResource, resolveResourceLinks = true } = options
   const contentParts: Extract<dto.ToolCallResultOutput, { type: 'content' }>['value'] = []
-  for (const item of Array.isArray(result?.content) ? result.content : []) {
+  const content: any[] = Array.isArray(result?.content) ? result.content : []
+
+  // By content, so that a file that is there more than once is attached only the first time.
+  const savedFiles = new Map<string, string>()
+  const hashOf = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex')
+  const save = async (content: Buffer, mimeType: string, nameHint?: string) => {
+    const saved = await saveFile({ ...params, content, mimeType, nameHint, source: 'MCP' })
+    const reference =
+      saved.type === 'file' ? `[content saved as file "${saved.name}" with id ${saved.id}]` : ''
+    savedFiles.set(hashOf(content), reference)
+    return { saved, reference }
+  }
+  const addText = async (text: string, hint?: FileHint) => {
+    const files: typeof contentParts = []
+    const remaining = await replaceBase64Files(
+      text,
+      async (file) => {
+        const known = savedFiles.get(hashOf(file.content))
+        if (known) return known
+        const { saved, reference } = await save(file.content, file.mimeType, file.name)
+        files.push(saved)
+        return reference
+      },
+      hint
+    )
+    // The file already says everything when there was nothing else.
+    const isOnlyFile = files.length === 1 && [...savedFiles.values()].at(-1) === remaining
+    if (!isOnlyFile) contentParts.push({ type: 'text', text: remaining })
+    contentParts.push(...files)
+  }
+
+  for (const item of content) {
     if (item?.type === 'text' && typeof item.text === 'string') {
-      contentParts.push({ type: 'text', text: item.text })
+      await addText(item.text)
       continue
     }
     if (item?.type === 'image' && typeof item.data === 'string') {
-      const persisted = await saveFile({
-        ...params,
-        content: Buffer.from(item.data, 'base64'),
-        mimeType: item.mimeType ?? defaultMimeType,
-        source: 'MCP',
-      })
-      contentParts.push(persisted)
+      const content = Buffer.from(item.data, 'base64')
+      contentParts.push((await save(content, item.mimeType ?? defaultMimeType)).saved)
       continue
     }
     if (item?.type === 'resource_link' && typeof item.uri === 'string') {
@@ -90,18 +130,16 @@ export const normalizeMcpToolResult = async (
         try {
           const contents = await readResource(item.uri)
           if (contents?.blob) {
-            const persisted = await saveFile({
-              ...params,
-              content: Buffer.from(contents.blob, 'base64'),
-              mimeType: contents.mimeType ?? item.mimeType ?? defaultMimeType,
-              nameHint: item.name,
-              source: 'MCP',
-            })
-            contentParts.push(persisted)
+            const content = Buffer.from(contents.blob, 'base64')
+            const mimeType = contents.mimeType ?? item.mimeType ?? defaultMimeType
+            contentParts.push((await save(content, mimeType, item.name)).saved)
             continue
           }
           if (contents?.text !== undefined) {
-            contentParts.push({ type: 'text', text: contents.text })
+            await addText(contents.text, {
+              mimeType: contents.mimeType ?? item.mimeType,
+              name: item.name,
+            })
             continue
           }
         } catch (e) {
@@ -110,28 +148,25 @@ export const normalizeMcpToolResult = async (
       }
     }
     if (item?.type === 'resource' && typeof item.resource?.blob === 'string') {
-      const persisted = await saveFile({
-        ...params,
-        content: Buffer.from(item.resource.blob, 'base64'),
-        mimeType: item.resource.mimeType ?? defaultMimeType,
-        nameHint: item.resource.name ?? item.resource.uri,
-        source: 'MCP',
-      })
-      contentParts.push(persisted)
+      const content = Buffer.from(item.resource.blob, 'base64')
+      const mimeType = item.resource.mimeType ?? defaultMimeType
+      const name = item.resource.name ?? item.resource.uri
+      contentParts.push((await save(content, mimeType, name)).saved)
       continue
     }
     if (item?.type === 'resource' && typeof item.resource?.text === 'string') {
-      contentParts.push({ type: 'text', text: item.resource.text })
+      await addText(item.resource.text, {
+        mimeType: item.resource.mimeType,
+        name: item.resource.name ?? item.resource.uri,
+      })
       continue
     }
-    contentParts.push({ type: 'text', text: JSON.stringify(item) })
+    await addText(JSON.stringify(item))
   }
 
-  if (result?.structuredContent !== undefined) {
-    contentParts.push({
-      type: 'text',
-      text: JSON.stringify(result.structuredContent),
-    })
+  const structuredContent = result?.structuredContent
+  if (structuredContent !== undefined && !isRepeatedByText(structuredContent, content)) {
+    await addText(JSON.stringify(structuredContent))
   }
 
   if (contentParts.length === 0) {

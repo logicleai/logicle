@@ -58,6 +58,14 @@ import {
 } from './summarizer'
 import { ToolSetupError, UserVisibleError } from './exceptions'
 import type { Usage } from './usage'
+import {
+  ensureRequestFitsModel,
+  explainLlmFailure,
+  lastAttemptError,
+  llmFailureText,
+  RequestTooLargeError,
+  withoutUselessRetries,
+} from './llm-failures'
 import { SatelliteTool } from '../tools/satellite/implementation'
 import type { PromptSegment } from './preamble'
 import { prefixToolFunctionNames } from './toolFunctionNames'
@@ -703,6 +711,7 @@ export class ChatAssistant {
     }
 
     const llmMessages = [...preambleSegments, ...historySegments].map((s) => s.message)
+    await ensureRequestFitsModel(this.llmModel, this.assistantParams.tokenLimit, llmMessages)
     const tools = await this.createAiTools(promptFunctions)
     const providerOptions = this.providerOptions(llmMessages, promptTools)
     const toolChoice = forcedToolChoice ? (this.forcedToolChoiceIndex++, forcedToolChoice) : 'auto'
@@ -719,7 +728,7 @@ export class ChatAssistant {
     }
     return ai.streamText({
       maxOutputTokens,
-      model: this.languageModel,
+      model: withoutUselessRetries(this.languageModel),
       messages: llmMessages,
       tools: this.llmModelCapabilities.function_calling ? { ...tools } : undefined,
       toolChoice:
@@ -974,12 +983,13 @@ export class ChatAssistant {
       message: error.message,
       conversationId: chatState.conversationId,
     }
-    if (ai.APICallError.isInstance(error)) {
+    const cause = lastAttemptError(error)
+    if (ai.APICallError.isInstance(cause)) {
       logger.error('LLM invocation failure', {
         ...base,
-        status_code: error.statusCode,
-        responseHeaders: error.responseHeaders,
-        responseBody: error.responseBody,
+        status_code: cause.statusCode,
+        responseHeaders: cause.responseHeaders,
+        responseBody: cause.responseBody,
       })
     } else {
       logger.error('LLM invocation failure', base)
@@ -1191,9 +1201,25 @@ export class ChatAssistant {
           }
           chatState.applyStreamPart({ type: 'part', part: errorPart })
           clientSink.enqueue({ type: 'part', part: errorPart })
+        } else if (e instanceof RequestTooLargeError) {
+          logger.error('LLM request not sent, it is too large', {
+            error_type: 'Request_Too_Large',
+            backend_type: this.providerConfig.providerType,
+            model: this.assistantParams.model,
+            estimatedTokens: e.estimatedTokens,
+            limit: e.limit,
+            conversationId: chatState.conversationId,
+          })
+          const errorPart: dto.ErrorPart = { type: 'error', error: llmFailureText.requestTooLarge }
+          chatState.applyStreamPart({ type: 'part', part: errorPart })
+          clientSink.enqueue({ type: 'part', part: errorPart })
         } else if (ai.AISDKError.isInstance(e)) {
           this.logLlmFailure(chatState, e)
-          const errorPart: dto.ErrorPart = { type: 'error', error: e.message }
+          const isBehindProxy = this.providerConfig.providerType === 'logiclecloud'
+          const errorPart: dto.ErrorPart = {
+            type: 'error',
+            error: explainLlmFailure(e, isBehindProxy),
+          }
           chatState.applyStreamPart({ type: 'part', part: errorPart })
           clientSink.enqueue({ type: 'part', part: errorPart })
         } else {

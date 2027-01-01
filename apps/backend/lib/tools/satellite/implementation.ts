@@ -9,7 +9,6 @@ import {
 } from '@/lib/chat/tools'
 import { UserVisibleError } from '@/backend/lib/chat/exceptions'
 import { LlmModel } from '@/lib/chat/models'
-import { saveFile } from '@/backend/lib/tools/file-output-normalization'
 import { normalizeMcpToolResult } from '@/backend/lib/tools/file-output-normalization'
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types'
 
@@ -17,61 +16,11 @@ const toToolResult = async (
   result: CallToolResult,
   invokeParams: ToolInvokeParams
 ): Promise<dto.ToolCallResultOutput> => {
-  const { content, structuredContent } = result
-  const toolResult: dto.ToolCallResultOutput = {
-    type: 'content',
-    value: [],
-  }
-
-  for (const item of content) {
-    if (item.type === 'image' && typeof item.data === 'string') {
-      const persisted = await saveFile({
-        rootOwner: invokeParams.rootOwner,
-        conversationId: invokeParams.conversationId,
-        userId: invokeParams.userId,
-        assistantId: invokeParams.assistantId,
-        content: Buffer.from(item.data, 'base64'),
-        mimeType: item.mimeType ?? 'application/octet-stream',
-        source: 'Satellite',
-      })
-      toolResult.value.push(persisted)
-      continue
-    }
-
-    if (item.type === 'resource') {
-      const normalized = await normalizeMcpToolResult(
-        { content: [item] },
-        {
-          rootOwner: invokeParams.rootOwner,
-          conversationId: invokeParams.conversationId,
-          userId: invokeParams.userId,
-          assistantId: invokeParams.assistantId,
-        }
-      )
-      if (normalized.type === 'content') {
-        toolResult.value.push(...normalized.value)
-      } else {
-        toolResult.value.push({ type: 'text', text: JSON.stringify(normalized.value) })
-      }
-      continue
-    }
-
-    if (item.type === 'text' && typeof item.text === 'string') {
-      toolResult.value.push({ type: 'text', text: item.text })
-      continue
-    }
-
-    toolResult.value.push({ type: 'text', text: JSON.stringify(item) })
-  }
-
-  if (structuredContent) {
-    toolResult.value.push({
-      type: 'text',
-      text: JSON.stringify(structuredContent),
-    })
-  }
-
-  return toolResult
+  const normalized = await normalizeMcpToolResult(
+    { content: result.content, structuredContent: result.structuredContent ?? undefined },
+    invokeParams
+  )
+  return normalized.type === 'content' ? normalized : { type: 'content', value: [] }
 }
 
 const createSatelliteToolFunction = (

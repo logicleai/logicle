@@ -218,6 +218,19 @@ describe.each(cases)('$name', (testCase) => {
   })
 })
 
+it('explains a request that is too large for the proxy, and sends it once', async () => {
+  const testCase = cases.find(({ name }) => name === 'logiclecloud anthropic') as (typeof cases)[number]
+  const use = "{'current_tpm': None, 'tpm_limit': 1000, 'current_rpm': None, 'rpm_limit': 10}"
+  const message = `litellm.RateLimitError: No deployments available for selected model. Passed model=m. Deployments={'secret-id': ${use}}`
+  respond = () => ({ status: 429, body: JSON.stringify({ error: { message, code: '429' } }) })
+  const id = await startChat(testCase)
+  upstream.requests.length = 0
+  const reply = await world.alice.post('/api/chat', userMessage(id, 'too-large', 'Read it all'))
+  expect(upstream.requests).toHaveLength(1)
+  expect(reply.text).not.toContain('secret-id')
+  expectReply(world, reply, 200)
+})
+
 // Anthropic refuses or ignores reasoning whose signature does not come back with it.
 it.each([
   ['ends with a word', 'Let me think'],
