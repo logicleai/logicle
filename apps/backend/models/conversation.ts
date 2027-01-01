@@ -289,8 +289,9 @@ export const getConversationsPage = async ({
 
   const decodedCursor = cursor ? decodeConversationCursor(cursor) : undefined
   if (decodedCursor) {
+    // The outer parentheses keep the OR from escaping the owner filter above.
     query = query.where(
-      sql<boolean>`(${conversationSortKey} < ${decodedCursor.sortKey}) OR (${conversationSortKey} = ${decodedCursor.sortKey} AND "Conversation"."id" < ${decodedCursor.id})`
+      sql<boolean>`((${conversationSortKey} < ${decodedCursor.sortKey}) OR (${conversationSortKey} = ${decodedCursor.sortKey} AND "Conversation"."id" < ${decodedCursor.id}))`
     )
   }
 

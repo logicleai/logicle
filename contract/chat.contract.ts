@@ -171,6 +171,19 @@ describe('conversations', () => {
     expectReply(world, await world.alice.get('/api/conversations?cursor=garbage'), 400)
   })
 
+  it('are only those of the owner on every page', async () => {
+    await createConversation(world.bob, await publishAssistant(world.bob, backendId))
+    const [theirs] = (await world.bob.get('/api/conversations')).json().conversations
+    const sortKey = theirs.lastMsgSentAt ?? theirs.createdAt
+    const cursor = Buffer.from(JSON.stringify({ sortKey, id: `${theirs.id}0` })).toString('base64url')
+    const idsOf = async (user: typeof world.bob) =>
+      (await user.get(`/api/conversations?cursor=${cursor}`))
+        .json()
+        .conversations.map(({ id }: { id: string }) => id)
+    expect(await idsOf(world.bob)).toContain(theirs.id)
+    expect(await idsOf(world.alice)).not.toContain(theirs.id)
+  })
+
   it('allow editing and deleting single messages', async () => {
     const id = await createConversation(world.alice, assistantId)
     const original = userMessage(id, 'edit-1', 'Before')
