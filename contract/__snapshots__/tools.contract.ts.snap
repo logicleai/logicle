@@ -1309,6 +1309,117 @@ exports[`MCP over HTTP > stores returned images 1`] = `
 }
 `;
 
+exports[`MCP over HTTP > takes a file out of a JSON text, and does not repeat the text 1`] = `
+[
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:1>",
+      "parent": "<id:3>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "args": {},
+      "toolCallId": "call_1",
+      "toolId": "<id:4>",
+      "toolName": "mcp__lookup",
+      "type": "tool-call",
+    },
+    "type": "part",
+  },
+  {
+    "finishReason": "tool-calls",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:5>",
+      "parent": "<id:1>",
+      "parts": [],
+      "role": "tool",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "result": {
+        "type": "content",
+        "value": [
+          {
+            "text": "{"name":"report.pdf","contentType":"application/pdf","contentBytes":"[content saved as file \\"report.pdf\\" with id <id:6>]"}",
+            "type": "text",
+          },
+          {
+            "id": "<id:6>",
+            "mimetype": "application/pdf",
+            "name": "report.pdf",
+            "size": 9009,
+            "type": "file",
+          },
+        ],
+      },
+      "toolCallId": "call_1",
+      "toolName": "mcp__lookup",
+      "type": "tool-result",
+    },
+    "type": "part",
+  },
+  {
+    "msg": {
+      "conversationId": "<id:2>",
+      "id": "<id:7>",
+      "parent": "<id:5>",
+      "parts": [],
+      "role": "assistant",
+      "sentAt": "<date>",
+    },
+    "type": "message",
+  },
+  {
+    "part": {
+      "text": "",
+      "type": "text",
+    },
+    "type": "part",
+  },
+  {
+    "text": "Done",
+    "type": "text",
+  },
+  {
+    "finishReason": "stop",
+    "type": "finish",
+  },
+  {
+    "inputTokenDetails": {
+      "cacheReadTokens": 4,
+      "noCacheTokens": 7,
+    },
+    "inputTokens": 11,
+    "outputTokens": 7,
+    "totalTokens": 18,
+    "type": "usage",
+  },
+]
+`;
+
 exports[`MCP over HTTP > understands every kind of content 1`] = `
 {
   "events": [

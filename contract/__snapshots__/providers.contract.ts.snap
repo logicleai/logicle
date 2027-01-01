@@ -1250,7 +1250,7 @@ exports[`'logiclecloud anthropic' > reports an upstream failure to the user 1`] 
     {
       "data": {
         "part": {
-          "error": "Bad Request",
+          "error": "chat-model-failure",
           "type": "error",
         },
         "type": "part",
@@ -1550,7 +1550,7 @@ exports[`'logiclecloud google' > reports an upstream failure to the user 1`] = `
     {
       "data": {
         "part": {
-          "error": "Bad Request",
+          "error": "chat-model-failure",
           "type": "error",
         },
         "type": "part",
@@ -1845,7 +1845,7 @@ exports[`'logiclecloud openai' > reports an upstream failure to the user 1`] = `
     {
       "data": {
         "part": {
-          "error": "bad request",
+          "error": "chat-model-failure",
           "type": "error",
         },
         "type": "part",
@@ -2154,7 +2154,7 @@ exports[`'logiclecloud perplexity' > reports an upstream failure to the user 1`]
     {
       "data": {
         "part": {
-          "error": "bad request",
+          "error": "chat-model-failure",
           "type": "error",
         },
         "type": "part",
@@ -3767,4 +3767,44 @@ exports[`'vertex' > sends the conversation and translates the answer 3`] = `
     "type": "assistant",
   },
 ]
+`;
+
+exports[`explains a request that is too large for the proxy, and sends it once 1`] = `
+{
+  "body": [
+    {
+      "data": {
+        "msg": {
+          "conversationId": "<id:2>",
+          "id": "<id:1>",
+          "parent": "too-large",
+          "parts": [],
+          "role": "assistant",
+          "sentAt": "<date>",
+        },
+        "type": "message",
+      },
+      "id": "1",
+    },
+    {
+      "data": {
+        "part": {
+          "error": "chat-request-too-large",
+          "type": "error",
+        },
+        "type": "part",
+      },
+      "id": "2",
+    },
+  ],
+  "headers": {
+    "cache-control": "no-cache",
+    "content-encoding": "none",
+    "content-type": "text/event-stream; charset=utf-8",
+    "x-accel-buffering": "no",
+    "x-robots-tag": "noindex, nofollow, noarchive",
+  },
+  "request": "POST /api/chat",
+  "status": 200,
+}
 `;

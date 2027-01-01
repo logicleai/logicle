@@ -138,7 +138,7 @@ export const o1Model: LlmModel = {
     'A high-performance reasoning model optimized for complex problem-solving in science, coding, and mathematics. Currently points to o1-2024-12-05.',
   provider: 'openai',
   owned_by: 'openai',
-  context_length: 128000,
+  context_length: 200000,
   capabilities: {
     vision: true,
     function_calling: true,
@@ -155,7 +155,7 @@ export const o1MiniModel: LlmModel = {
     'A cost-effective reasoning model tailored for STEM applications, excelling in math and coding tasks. Currently points to o1-mini-2024-09-12.',
   provider: 'openai',
   owned_by: 'openai',
-  context_length: 64000,
+  context_length: 128000,
   capabilities: {
     vision: false,
     function_calling: true,
@@ -425,7 +425,7 @@ export const gpt55Model: LlmModel = {
   description: 'GPT-5.5, available via Chat Completions and Responses APIs',
   provider: 'openai',
   owned_by: 'openai',
-  context_length: 400000,
+  context_length: 1_050_000,
   capabilities: {
     vision: true,
     function_calling: true,
@@ -444,7 +444,7 @@ export const gpt55ProModel: LlmModel = {
     'GPT-5.5 Pro, available via Responses API only; supports Batch API; reasoning effort is fixed at highest level',
   provider: 'openai',
   owned_by: 'openai',
-  context_length: 400000,
+  context_length: 1_050_000,
   capabilities: {
     vision: true,
     function_calling: true,
@@ -460,7 +460,7 @@ export const gpt54Model: LlmModel = {
   description: 'The best model for coding and agentic tasks across industries',
   provider: 'openai',
   owned_by: 'openai',
-  context_length: 400000, // ~272k in + 128k out
+  context_length: 1_050_000,
   capabilities: {
     vision: true,
     function_calling: true,
@@ -478,7 +478,7 @@ export const gpt56TerraModel: LlmModel = {
   description: 'GPT-5.6 Terra, available via Chat Completions and Responses APIs',
   provider: 'openai',
   owned_by: 'openai',
-  context_length: 400000,
+  context_length: 1_050_000,
   capabilities: {
     vision: true,
     function_calling: true,

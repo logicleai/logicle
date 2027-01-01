@@ -3357,7 +3357,7 @@ exports[`'litellm' > reports an error after half an answer 1`] = `
     {
       "data": {
         "part": {
-          "error": "Overloaded",
+          "error": "chat-model-failure",
           "type": "error",
         },
         "type": "part",
@@ -3384,7 +3384,7 @@ exports[`'litellm' > reports an error after half an answer 2`] = `
     "type": "text",
   },
   {
-    "error": "Overloaded",
+    "error": "chat-model-failure",
     "type": "error",
   },
 ]
@@ -3476,8 +3476,7 @@ exports[`'litellm' > sends something that is not JSON 1`] = `
     {
       "data": {
         "part": {
-          "error": "JSON parsing failed: Text: {"broken.
-Error message: Unterminated string in JSON at position 8 (line 1 column 9)",
+          "error": "chat-model-failure",
           "type": "error",
         },
         "type": "part",
@@ -4985,7 +4984,7 @@ exports[`a LiteLLM stream > may send a call without a name 1`] = `
     {
       "data": {
         "part": {
-          "error": "Expected 'function.name' to be a string.",
+          "error": "chat-model-failure",
           "type": "error",
         },
         "type": "part",
@@ -5025,7 +5024,7 @@ exports[`a LiteLLM stream > may send a call without a type 1`] = `
     {
       "data": {
         "part": {
-          "error": "Expected 'function' type.",
+          "error": "chat-model-failure",
           "type": "error",
         },
         "type": "part",
@@ -5065,7 +5064,7 @@ exports[`a LiteLLM stream > may send a call without an id 1`] = `
     {
       "data": {
         "part": {
-          "error": "Expected 'id' to be a string.",
+          "error": "chat-model-failure",
           "type": "error",
         },
         "type": "part",

@@ -430,6 +430,26 @@ describe('MCP over HTTP', () => {
     await expectCall(await assistantWith('mcp', configuration('mcp-contents')), 'lookup', {})
   })
 
+  it('takes a file out of a JSON text, and does not repeat the text', async () => {
+    const bytes = Buffer.concat([Buffer.from('%PDF-1.4\n'), Buffer.alloc(9000, 'text ')])
+    const structuredContent = {
+      name: 'report.pdf',
+      contentType: 'application/pdf',
+      contentBytes: bytes.toString('base64'),
+    }
+    const content = [{ type: 'text', text: JSON.stringify(structuredContent) }]
+    respond = serve(() => ({ content, structuredContent }))
+    const assistantId = await assistantWith('mcp', configuration('mcp-json-file'))
+    const run = await callTool(world.alice, upstream.requests, assistantId, 'lookup', {})
+    expect(world.normalizer.value(run.events)).toMatchSnapshot()
+    const file = await contentOfOutputFile(run.conversationId)
+    expect(Buffer.from(file.bytes).equals(bytes)).toBe(true)
+    // The model gets the document itself, and its base64 nowhere else.
+    const base64 = structuredContent.contentBytes
+    expect(JSON.stringify(run.output).split(base64)).toHaveLength(2)
+    expect(JSON.stringify(run.output)).toContain(`data:application/pdf;base64,${base64}`)
+  })
+
   it('returns an answer without content as it is', async () => {
     respond = serve(() => ({ content: [], isError: false }))
     await expectCall(await assistantWith('mcp', configuration('mcp-empty')), 'lookup', {})
